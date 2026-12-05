@@ -1385,6 +1385,56 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 #health .bp-mine { border-color: #4F8A72; }
 #health .req-env { background: #DCEADF; } #health .req-flap { background: #C9DFD1; } #health .req-stamp { background: #3C6B58; }
 @media (prefers-reduced-motion: reduce) { .hg, .kn-wave path { animation: none !important; } }
+
+/* ===== editorial spreads (lookbook, not boxes) ===== */
+.ed { --edc: var(--ink); margin: 34px 0 clamp(40px, 6vw, 72px); color: var(--ink); }
+.ed-top { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid currentColor; font-size: .78rem; letter-spacing: .02em; }
+.ed-no { font-weight: 600; }
+.ed-tl { color: var(--soft); text-align: right; }
+.ed-hero { position: relative; margin-top: 22px; min-height: clamp(300px, 42vw, 520px); }
+.ed-img { margin: 0; }
+.ed-hero > .ed-img, .ed-pair { position: absolute; right: 0; top: 0; bottom: 0; width: 62%; }
+.ed-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ed-hero > .ed-img img { position: absolute; inset: 0; }
+.ed-img figcaption { position: absolute; left: 0; bottom: -22px; font-size: .7rem; color: var(--soft); }
+.ed-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ed-pair .ed-img { position: relative; }
+.ed-pair .ed-img img { position: absolute; inset: 0; }
+.ed-word { position: absolute; left: -.04em; bottom: 6%; z-index: 2; margin: 0; font-family: var(--body); font-weight: 800; letter-spacing: -.055em; line-height: .82; font-size: clamp(3.6rem, 11.5vw, 10.5rem); color: var(--edc); mix-blend-mode: normal; }
+
+.ed-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 52px; border-top: 1px solid currentColor; }
+.ed-cols > div { padding: 14px 16px 6px 0; }
+.ed-cols > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.ed-cols span { display: block; font-size: .74rem; color: var(--soft); }
+.ed-cols b { display: block; font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1; margin: 10px 0 8px; color: var(--edc); }
+.ed-cols p { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--soft); }
+.ed-rows { margin-top: 26px; }
+.ed-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+.ed-row:last-child { border-bottom: 1px solid var(--line); }
+.ed-row b { font-size: .95rem; }
+.ed-row p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+.ed-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.ed-mark { font-family: var(--body); font-weight: 800; letter-spacing: -.05em; font-size: 1.15rem; text-transform: lowercase; }
+.ed-pg { background: var(--ink); color: #fff; font-size: .62rem; padding: 4px 10px; letter-spacing: .06em; }
+.ed-kona { --edc: #0E5C5C; } .ed-burberry { --edc: #2338B8; } .ed-health { --edc: #3C6B58; }
+.ed-kona .ed-word { color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.ed-kona .ed-word { left: auto; right: 2%; text-align: right; }
+@media (max-width: 760px) {
+  .ed-hero { min-height: 0; }
+  .ed-hero > .ed-img, .ed-pair { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+  .ed-word { position: relative; bottom: auto; margin-top: 52px; font-size: clamp(3.2rem, 17vw, 5rem); }
+  .ed-kona .ed-word { color: var(--edc); text-shadow: none; text-align: left; right: auto; }
+  .ed-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-cols > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ed-cols > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .ed-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ed-tl { display: none; }
+}
+/* unbox the rest: hooks run edge to edge like spreads, the request is a line, not a card */
+#kona .hook, #burberry .hook, #health .hook { border-radius: 0; margin-inline: calc(50% - 50vw); padding-inline: max(5vw, calc(50vw - 560px)); }
+.req { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 26px 0; }
+.rack-rail { padding-top: 34px; }
+#kona .kona-rail .frame { transform: none !important; border-radius: 0; }
 </style>
 
 <!-- reusable drawings -->
@@ -1666,16 +1716,14 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 
 </div>
-<svg class="kn-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q50 0 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 T900 20 T1000 20 T1100 20 T1200 20"/><path d="M0 32 Q50 12 100 32 T200 32 T300 32 T400 32 T500 32 T600 32 T700 32 T800 32 T900 32 T1000 32 T1100 32 T1200 32"/></svg>
-<div class="brief reveal" aria-label="Case brief">
-<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Win first-time luxury travelers for a resort most of them have <em>never heard of.</em></p><p class="bp-s">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · team of 5 · Fall 2026</p></div>
-<div class="bp bp-num"><span class="tag-hole" aria-hidden="true"></span><span class="bp-l">The gap</span><b class="bp-n">25%</b><p>of first-time prospects knew Kona Village existed.</p></div>
-<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">Guests don't trust the view. They trust what they can <em>check.</em></p><p class="bp-s"><b>55%</b> said a short video of a typical day would raise their booking confidence.</p></div>
-<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Show the stay.</p><ul><li>Guest-led <i>#ADayAtKonaVillage</i></li><li>A playbook of five service moments</li><li>“Beyond the Screen” with HIFF</li></ul></div>
-<div class="bp bp-img"><span class="bp-l">Greetings from Kona</span><span class="pc-stamp" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M20 40V18M20 18c-6-8-14-8-18-4 6-1 11 1 18 4zm0 0c6-8 14-8 18-4-6-1-11 1-18 4zm0 0c-3-9-1-15 4-18-1 6-3 11-4 18zm0 0c3-9 1-15-4-18 1 6 3 11 4 18z"/></svg></span><span class="pc-post" aria-hidden="true">KAILUA-KONA · HI</span><img src="img/kona-rec-1.jpg" alt="Recommendation 1 slide: guest content moodboard and activity calendar" loading="lazy"></div>
-<div class="bp bp-mine"><span class="bp-l">My part</span><p>Research with the team. <b>Recommendations on my own:</b> every visual made with AI, and the film festival partnership was my idea.</p></div>
-<div class="bp bp-method"><span class="bp-l">How we got there</span><ol><li><b>163</b> reviews coded</li><li><b>11</b> blind interviews</li><li><b>30</b> qualified survey respondents</li><li><b>5 → 3</b> findings into moves</li></ol></div>
+<div class="ed ed-kona reveal" aria-label="Case brief">
+<div class="ed-top"><span class="ed-no">01 / 03</span><span class="ed-tl">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · Fall 2026</span></div>
+<div class="ed-hero"><figure class="ed-img"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation" loading="lazy"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure><h3 class="ed-word" aria-label="Show the stay.">Show<br>the stay.</h3></div>
+<div class="ed-cols"><div><span>The gap</span><b>25%</b><p>of first-time prospects knew Kona Village existed.</p></div><div><span>The proof</span><b>55%</b><p>said a typical-day video would raise booking confidence.</p></div><div><span>The message</span><b>48%</b><p>picked a concrete service moment over the word “service.”</p></div><div><span>The idea</span><b>3 moves</b><p>guest-led content, a service playbook, a film festival partnership.</p></div></div>
+<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Win first-time luxury travelers for a resort most of them have never heard of.</p></div><div class="ed-row"><b>The insight</b><p>Guests don't trust the view. They trust what they can check.</p></div><div class="ed-row"><b>My part</b><p>Research with the team. The recommendations on my own: every visual made with AI, and the HIFF partnership was my idea.</p></div><div class="ed-row"><b>How we got there</b><p>163 reviews coded · 11 blind interviews · 30 qualified survey respondents · 5 findings into 3 moves.</p></div></div>
+<div class="ed-foot"><span class="ed-mark">avery liu</span><span class="ed-pg">01 / 03</span></div>
 </div>
+
 
 <figure class="reveal hero-fig viz">
 <div class="viz-head">
@@ -1759,15 +1807,14 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 <div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
 </div>
-<div class="brief reveal" aria-label="Case brief">
-<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Pick a struggling brand. Build the site that <em>brings it back.</em></p><p class="bp-s">Emerson College, Online Content &amp; Strategy · team of 5 · senior final</p></div>
-<div class="bp bp-num"><span class="bp-l">The problem</span><b class="bp-n">50%+</b><p>of Burberry's sales were coming from outlets: sold on discount, not desire.</p></div>
-<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">This generation respects heritage when it feels <em>personal,</em> not when it's behind glass.</p><p class="bp-s">Audience: 18–30, lapsed Burberry fans, and Bottega fans who followed Daniel Lee.</p></div>
-<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Rewritten Heritage.</p><ul><li>The trench and the check as raw material for self-expression</li><li>Creator collaborations and craft-led drops</li><li>Short-form, social-first storytelling</li></ul></div>
-<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/bb-look1.jpg" alt="Runway look in knight blue, the new direction" loading="lazy" style="object-position:center 30%"></div>
-<div class="bp bp-mine"><span class="bp-l">My part</span><p><b>The strategic angle</b> behind the whole project, <b>6 of the 10 pages</b> on the site, and the infographic.</p></div>
-<div class="bp bp-method"><span class="bp-l">What we shipped</span><ol class="plain"><li>A live Wix site</li><li>An original podcast</li><li>Press kit, blog and video</li><li>A 20–30 minute pitch</li></ol></div>
+<div class="ed ed-burberry reveal" aria-label="Case brief">
+<div class="ed-top"><span class="ed-no">02 / 03</span><span class="ed-tl">Brand revival concept · Emerson College, Online Content &amp; Strategy · team of 5</span></div>
+<div class="ed-hero"><div class="ed-pair"><figure class="ed-img"><img src="img/bb-trench.jpg" alt="The trench" loading="lazy"><figcaption>Then · the trench</figcaption></figure><figure class="ed-img"><img src="img/bb-look1.jpg" alt="Runway look in knight blue" loading="lazy"><figcaption>Now · knight blue</figcaption></figure></div><h3 class="ed-word" aria-label="Rewritten heritage.">Rewritten<br>heritage.</h3></div>
+<div class="ed-cols"><div><span>Heritage</span><b>Craft</b><p>170 years of the trench and the check.</p></div><div><span>Problem</span><b>50%+</b><p>of sales came from outlets: discount, not desire.</p></div><div><span>Opening</span><b>Daniel Lee</b><p>the director who made Bottega Veneta young again.</p></div><div><span>Audience</span><b>18–30</b><p>plus lapsed fans and Bottega followers.</p></div></div>
+<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Pick a struggling brand. Build the site that brings it back.</p></div><div class="ed-row"><b>The insight</b><p>This generation respects heritage when it feels personal, not when it's behind glass.</p></div><div class="ed-row"><b>My part</b><p>The strategic angle behind the whole project, 6 of the 10 pages on the site, and the infographic.</p></div><div class="ed-row"><b>What we shipped</b><p>A live Wix site · an original podcast · press kit, blog and video · a 20–30 minute pitch.</p></div></div>
+<div class="ed-foot"><span class="ed-mark">avery liu</span><span class="ed-pg">02 / 03</span></div>
 </div>
+
 <div class="rack reveal">
 <div class="rack-head"><span class="mono">The story my pages tell</span><h4>Heritage <em>→ rewritten</em></h4><p>Four icons the brand is built on, and the new direction under Daniel Lee. My pages walk a visitor from one rail to the other.</p></div>
 <div class="rack-rail" role="region" aria-label="Garment rail: heritage pieces and runway looks" tabindex="0"><span class="rack-rod" aria-hidden="true"></span><figure class="hg" style="--d:0"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-trench.jpg" alt="Then: The trench" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The trench</figcaption></figure><figure class="hg" style="--d:1"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-check.jpg" alt="Then: The check" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The check</figcaption></figure><figure class="hg" style="--d:2"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-scarf.jpg" alt="Then: The scarf" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The scarf</figcaption></figure><figure class="hg" style="--d:3"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-coat.jpg" alt="Then: The coat" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The coat</figcaption></figure><figure class="hg now" style="--d:4"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look1.jpg" alt="Now: Knight blue" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Knight blue</figcaption></figure><figure class="hg now" style="--d:5"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look2.jpg" alt="Now: Check, rescaled" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Check, rescaled</figcaption></figure><figure class="hg now" style="--d:6"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look3.jpg" alt="Now: The blanket" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>The blanket</figcaption></figure><figure class="hg now" style="--d:7"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look4.jpg" alt="Now: Check, reworn" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Check, reworn</figcaption></figure></div>
@@ -2401,15 +2448,14 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 
 </div>
-<div class="brief reveal" aria-label="Case brief">
-<div class="bp bp-brief"><span class="clip" aria-hidden="true"></span><span class="bp-l">Intake · the brief</span><p class="bp-t">Make readers care about a workforce they <em>never think about.</em></p><p class="bp-s">White paper and presentation · solo · April 2026 · 19 sources incl. BLS, AMTA, ABMP</p></div>
-<div class="bp bp-num"><span class="bp-l">The tension</span><b class="bp-n">15%</b><p>projected job growth for massage therapists, 2024–2034: five times the average.</p></div>
-<div class="bp bp-insight"><svg class="ins-ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 26h150l10-18 12 30 10-24 8 12h210"/></svg><span class="bp-l">The insight</span><p class="bp-t">A license proves the skill. It doesn't <em>protect the person.</em></p><p class="bp-s"><b>70–73%</b> are self-employed, with no employer health insurance, workers' comp or sick leave.</p></div>
-<div class="bp bp-idea"><span class="rx" aria-hidden="true">℞</span><span class="bp-l">The idea</span><p class="bp-big">Licensed ≠ Protected.</p><ul><li>The whole argument in three words</li><li>Fixes at three levels: workplace, policy, advocacy</li></ul></div>
-<div class="bp bp-img"><span class="bandage" aria-hidden="true"></span><span class="bp-l">The work</span><img src="img/ph-01.jpg" alt="Title slide of the Licensed ≠ Protected presentation" loading="lazy"></div>
-<div class="bp bp-mine"><span class="bp-l">Where marketing comes in</span><p>A <b>consumer awareness campaign</b> modeled on fair-trade coffee, and a <b>“Massage Therapist Day”</b> to build visibility.</p></div>
-<div class="bp bp-method"><span class="bp-l">Why a white paper</span><ol class="plain"><li>A classic marketing format</li><li>Builds authority</li><li>Wins clients</li><li>Persuades in long form</li></ol></div>
+<div class="ed ed-health reveal" aria-label="Case brief">
+<div class="ed-top"><span class="ed-no">03 / 03</span><span class="ed-tl">White paper and presentation · solo · April 2026 · 19 sources</span></div>
+<div class="ed-hero"><figure class="ed-img"><img src="img/ed-health.jpg" alt="A massage therapist at work, from my presentation" loading="lazy"><figcaption>From my presentation</figcaption></figure><h3 class="ed-word" aria-label="Licensed ≠ protected.">Licensed<br>≠ protected.</h3></div>
+<div class="ed-cols"><div><span>Demand</span><b>+15%</b><p>projected job growth, 2024–2034: five times the average.</p></div><div><span>Alone</span><b>70–73%</b><p>work for themselves, with no employer insurance.</p></div><div><span>Income</span><b>$30–35K</b><p>typical, before the cost of getting hurt.</p></div><div><span>Exit</span><b>3–5 yrs</b><p>is when many leave the field.</p></div></div>
+<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Make readers care about a workforce they never think about.</p></div><div class="ed-row"><b>The insight</b><p>A license proves the skill. It doesn't protect the person.</p></div><div class="ed-row"><b>Where marketing comes in</b><p>A consumer awareness campaign modeled on fair-trade coffee, and a “Massage Therapist Day” for visibility.</p></div><div class="ed-row"><b>Why a white paper</b><p>A classic marketing format: it builds authority, wins clients and persuades in long form.</p></div></div>
+<div class="ed-foot"><span class="ed-mark">avery liu</span><span class="ed-pg">03 / 03</span></div>
 </div>
+
 <div class="split solo">
 
 <div class="rn-side">
