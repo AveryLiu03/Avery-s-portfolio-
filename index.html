@@ -1530,6 +1530,82 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 .wp-miss li.on { opacity: 1; transform: none; }
 .sc-wp .scene-in { grid-template-rows: auto auto; align-content: center; }
 @media (max-width: 760px) { .sc-burb .cur figure { height: 40vh; } .sc-burb .cur-word { top: 22%; font-size: 23vw; } .sc-burb .cur figure { margin-top: 18vh; } }
+
+/* ===== Burberry atelier: sew a name, style a look ===== */
+.atelier { margin: 0 calc(50% - 50vw) clamp(40px, 6vw, 72px); padding: clamp(36px, 5vw, 64px) max(5vw, calc(50vw - 600px)); background: repeating-linear-gradient(135deg, rgba(120,90,50,.06) 0 1px, transparent 1px 5px), #EADBC0; color: #2A1E12; }
+.at-k { font-size: .78rem; letter-spacing: .04em; color: #2338B8; font-weight: 600; }
+.at-t { margin: 8px 0 6px; font-family: var(--body); font-weight: 800; letter-spacing: -.05em; line-height: .9; font-size: clamp(2.4rem, 6vw, 4.8rem); }
+.at-t em { font-style: normal; color: #2338B8; display: block; }
+.at-s { margin: 0; max-width: 60ch; font-size: 1.02rem; line-height: 1.55; }
+.at-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 48px); margin-top: 30px; align-items: start; }
+.at-step { display: block; font-size: .78rem; font-weight: 700; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid #2A1E12; }
+.mach { width: 100%; display: block; }
+.mach .needle { transform-box: fill-box; }
+.mach.sewing .needle { animation: needle .14s linear infinite alternate; }
+.mach.sewing .wheel { animation: spin .5s linear infinite; transform-origin: 376px 104px; }
+@keyframes needle { to { transform: translateY(10px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fabric { margin-top: -6px; height: 76px; background: repeating-linear-gradient(135deg, rgba(90,65,40,.18) 0 1px, transparent 1px 4px), #C9A36E; border-radius: 4px; overflow: hidden; box-shadow: inset 0 -6px 10px -6px rgba(0,0,0,.3); }
+.fab-svg { width: 100%; height: 100%; display: block; }
+#sewText { font-family: var(--hand); font-size: 52px; fill: none; stroke: #2338B8; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.at-form { margin-top: 16px; }
+.at-form label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+.at-form div { display: flex; gap: 8px; }
+.at-form input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; font: 500 16px/1 var(--body); border: 1.5px solid #2A1E12; border-radius: 0; background: #F6EFE2; color: #2A1E12; }
+.at-form input:focus-visible, .at-form button:focus-visible, .wardrobe button:focus-visible { outline: 3px solid #2338B8; outline-offset: 2px; }
+.at-form button { height: 46px; padding: 0 20px; border: 0; background: #2338B8; color: #fff; font: 700 .95rem/1 var(--body); cursor: pointer; }
+.at-form button[disabled] { opacity: .5; }
+.room { position: relative; aspect-ratio: 4 / 4.2; overflow: hidden; background: radial-gradient(60% 50% at 50% 30%, #FFF8EC, #E9DAC0); border-top: 10px solid #2A2A2E; }
+.room[data-bg="runway"] { background: radial-gradient(40% 60% at 50% 10%, #4B4B55, #141418); }
+.room[data-bg="rain"] { background: repeating-linear-gradient(105deg, rgba(255,255,255,.22) 0 1px, transparent 1px 14px), linear-gradient(#7D8C9C, #B9C4CF); }
+.curtain { position: absolute; top: 0; bottom: 0; width: 13%; background: repeating-linear-gradient(90deg, #6E1E24 0 8px, #85272E 8px 16px); z-index: 2; box-shadow: 0 0 20px rgba(0,0,0,.35); transition: width .6s ease; }
+.curtain.l { left: 0; } .curtain.r { right: 0; }
+.room.reveal-curtain .curtain { width: 50%; }
+.doll { position: absolute; left: 50%; bottom: 2%; height: 92%; transform: translateX(-50%); overflow: visible; }
+.doll .coat, .doll .scarf, .doll .acc, .doll .patch { display: none; }
+.doll[data-coat="trench"] .c-trench, .doll[data-coat="blue"] .c-blue, .doll[data-coat="grey"] .c-grey { display: inline; }
+.doll[data-scarf="check"] .s-check, .doll[data-scarf="blue"] .s-blue, .doll[data-scarf="cream"] .s-cream { display: inline; }
+.doll[data-hat="on"] .a-hat, .doll[data-glasses="on"] .a-glasses, .doll[data-bag="on"] .a-bag { display: inline; }
+.doll.named .patch { display: inline; }
+#patchText { font-family: var(--hand); font-size: 15px; fill: #2338B8; }
+.doll.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { 40% { transform: translateX(-50%) scale(1.04) rotate(-1.5deg); } }
+#stickers text { font-size: 18px; cursor: pointer; }
+.wardrobe { display: grid; gap: 10px; margin-top: 14px; }
+.wardrobe > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wardrobe span { width: 76px; font-size: .78rem; font-weight: 700; }
+.wardrobe button { min-height: 40px; padding: 0 12px; border: 1.5px solid #2A1E12; background: transparent; color: #2A1E12; font: 600 .85rem/1 var(--body); cursor: pointer; }
+.wardrobe button.on { background: #2A1E12; color: #F6EFE2; }
+.wardrobe button[data-st] { min-width: 40px; font-size: 1rem; }
+.at-note { margin: 18px 0 0; font-size: .74rem; color: #6A5640; }
+@media (max-width: 820px) { .at-grid { grid-template-columns: minmax(0, 1fr); } .wardrobe span { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .mach.sewing .needle, .mach.sewing .wheel, .doll.pop { animation: none; } }
+
+/* Kona day: a polaroid for every hour */
+.pols { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pol { position: absolute; left: 50%; top: 50%; width: clamp(110px, 13vw, 170px); margin: 0; padding: 7px 7px 0; background: #FFFDF8; box-shadow: 0 16px 28px -14px rgba(0,0,0,.55); opacity: 0; transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) + 30px)) rotate(calc(var(--r) * 2.5)) scale(.85); transition: opacity .45s, transform .7s cubic-bezier(.2,1.25,.35,1); }
+.pol.on { opacity: calc(1 - var(--fin, 0) * .55); transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)); }
+.pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pol figcaption { padding: 6px 2px 8px; font-size: .62rem; line-height: 1.25; color: #3B3B3B; }
+.pol figcaption b { display: block; font-family: var(--mono); font-weight: 400; font-size: .56rem; letter-spacing: .08em; color: #E8604C; }
+.sc-kona .sc-win { z-index: 3; opacity: var(--fin, 0); transform: translateY(calc((1 - var(--fin, 0)) * 12vh)) scale(calc(.86 + var(--fin, 0) * .14)); }
+.sc-kona .sc-word { z-index: 4; }
+.sc-kona .sc-time { z-index: 5; text-shadow: 0 2px 18px rgba(255,255,255,.25); }
+.sc-cred { position: absolute; left: max(5vw, 16px); bottom: 16px; margin: 0; z-index: 4; font-size: .66rem; opacity: .8; }
+@media (max-width: 760px) { .pol { width: 25vw; margin-top: 5vh; } .sc-cred { display: none; } }
+/* Kona research */
+.found { margin: clamp(36px, 5vw, 64px) 0 clamp(28px, 4vw, 48px); }
+.found-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 24px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.found-head span { grid-column: 1 / -1; font-size: .78rem; font-weight: 600; color: #0E5C5C; }
+.found-head h4 { margin: 0; font-family: var(--body); font-weight: 800; letter-spacing: -.05em; line-height: .9; font-size: clamp(2.4rem, 6vw, 4.6rem); color: #0E5C5C; }
+.found-head p { margin: 0; color: var(--soft); }
+.found-list { list-style: none; margin: 0; padding: 0; }
+.found-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 2fr); gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.fi-n { font-family: var(--mono); font-size: .72rem; color: var(--soft); }
+.fi-s { font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; color: #E8604C; }
+.found-list h5 { margin: 0 0 4px; font-size: 1.1rem; }
+.found-list p { margin: 0; color: var(--soft); line-height: 1.5; }
+@media (max-width: 700px) { .found-head { grid-template-columns: minmax(0, 1fr); } .found-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 </style>
 
 <!-- reusable drawings -->
@@ -1817,13 +1893,15 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <div class="scene-in">
 <div class="sky" aria-hidden="true"><div class="stars"><i style="left:0%;top:0%;--s:0.5"></i><i style="left:37%;top:53%;--s:1.2"></i><i style="left:74%;top:46%;--s:0.9"></i><i style="left:11%;top:39%;--s:0.6"></i><i style="left:48%;top:32%;--s:1.3"></i><i style="left:85%;top:25%;--s:1.0"></i><i style="left:22%;top:18%;--s:0.7"></i><i style="left:59%;top:11%;--s:1.4"></i><i style="left:96%;top:4%;--s:1.1"></i><i style="left:33%;top:57%;--s:0.8"></i><i style="left:70%;top:50%;--s:0.5"></i><i style="left:7%;top:43%;--s:1.2"></i><i style="left:44%;top:36%;--s:0.9"></i><i style="left:81%;top:29%;--s:0.6"></i><i style="left:18%;top:22%;--s:1.3"></i><i style="left:55%;top:15%;--s:1.0"></i><i style="left:92%;top:8%;--s:0.7"></i><i style="left:29%;top:1%;--s:1.4"></i><i style="left:66%;top:54%;--s:1.1"></i><i style="left:3%;top:47%;--s:0.8"></i><i style="left:40%;top:40%;--s:0.5"></i><i style="left:77%;top:33%;--s:1.2"></i><i style="left:14%;top:26%;--s:0.9"></i><i style="left:51%;top:19%;--s:0.6"></i><i style="left:88%;top:12%;--s:1.3"></i><i style="left:25%;top:5%;--s:1.0"></i><i style="left:62%;top:58%;--s:0.7"></i><i style="left:99%;top:51%;--s:1.4"></i><i style="left:36%;top:44%;--s:1.1"></i><i style="left:73%;top:37%;--s:0.8"></i><i style="left:10%;top:30%;--s:0.5"></i><i style="left:47%;top:23%;--s:1.2"></i><i style="left:84%;top:16%;--s:0.9"></i><i style="left:21%;top:9%;--s:0.6"></i><i style="left:58%;top:2%;--s:1.3"></i><i style="left:95%;top:55%;--s:1.0"></i><i style="left:32%;top:48%;--s:0.7"></i><i style="left:69%;top:41%;--s:1.4"></i><i style="left:6%;top:34%;--s:1.1"></i><i style="left:43%;top:27%;--s:0.8"></i></div><div class="sun-disc"></div><div class="moon"></div></div>
 <p class="sc-time" aria-hidden="true"><span>6:00 AM</span><b>Sunrise</b></p>
-<figure class="sc-win"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure>
+<div class="pols"><figure class="pol" style="--x:-38vw;--y:-22vh;--r:-8deg;--i:0"><img src="img/day-0.jpg" alt="Sunrise from the hale" loading="lazy"><figcaption><b>7:00 AM</b>Sunrise from the hale</figcaption></figure><figure class="pol" style="--x:-14vw;--y:-30vh;--r:5deg;--i:1"><img src="img/day-1.jpg" alt="In-villa breakfast" loading="lazy"><figcaption><b>8:00 AM</b>In-villa breakfast</figcaption></figure><figure class="pol" style="--x:12vw;--y:-26vh;--r:-4deg;--i:2"><img src="img/day-2.jpg" alt="Room details" loading="lazy"><figcaption><b>9:30 AM</b>Room details</figcaption></figure><figure class="pol" style="--x:36vw;--y:-18vh;--r:7deg;--i:3"><img src="img/day-3.jpg" alt="Lei-making with a local host" loading="lazy"><figcaption><b>10:30 AM</b>Lei-making with a local host</figcaption></figure><figure class="pol" style="--x:-34vw;--y:14vh;--r:6deg;--i:4"><img src="img/day-4.jpg" alt="In the ocean" loading="lazy"><figcaption><b>2:30 PM</b>In the ocean</figcaption></figure><figure class="pol" style="--x:-10vw;--y:22vh;--r:-6deg;--i:5"><img src="img/day-5.jpg" alt="Golden hour at the pool" loading="lazy"><figcaption><b>5:00 PM</b>Golden hour at the pool</figcaption></figure><figure class="pol" style="--x:16vw;--y:18vh;--r:4deg;--i:6"><img src="img/day-6.jpg" alt="Dinner and sunset cocktails" loading="lazy"><figcaption><b>7:00 PM</b>Dinner and sunset cocktails</figcaption></figure><figure class="pol" style="--x:38vw;--y:12vh;--r:-7deg;--i:7"><img src="img/day-7.jpg" alt="Evening turndown" loading="lazy"><figcaption><b>9:00 PM</b>Evening turndown</figcaption></figure></div>
+<figure class="sc-win"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening with the film festival"><figcaption>The night: “Beyond the Screen,” the film festival idea</figcaption></figure>
 <h3 class="sc-word">Show<br>the stay.</h3>
-<p class="sc-hint" aria-hidden="true">scroll through a day ↓</p>
+<p class="sc-hint" aria-hidden="true">scroll through a day ↓</p><p class="sc-cred">#ADayAtKonaVillage moodboard and concept images: made by me with AI</p>
 </div>
 </div>
-<div class="ed-cols"><div><span>The gap</span><b>25%</b><p>of first-time prospects knew Kona Village existed.</p></div><div><span>The proof</span><b>55%</b><p>said a typical-day video would raise booking confidence.</p></div><div><span>The message</span><b>48%</b><p>picked a concrete service moment over the word “service.”</p></div><div><span>The idea</span><b>3 moves</b><p>guest-led content, a service playbook, a film festival partnership.</p></div></div>
-<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Win first-time luxury travelers for a resort most of them have never heard of.</p></div><div class="ed-row"><b>The insight</b><p>Guests don't trust the view. They trust what they can check.</p></div><div class="ed-row"><b>My part</b><p>In it from the first meeting to the final pitch: research design, review coding, interviews, the survey and the findings, all with my team of five. For the final presentation I took the recommendations, made every visual in them with AI, and brought the film festival partnership idea.</p></div><div class="ed-row"><b>How we got there</b><p>163 reviews coded · 11 blind interviews · 30 qualified survey respondents · 5 findings into 3 moves.</p></div></div>
+<div class="ed-cols"><div><span>Online reviews</span><b>163</b><p>coded by theme across Kona Village and Four Seasons Hualālai.</p></div><div><span>Depth interviews</span><b>11</b><p>luxury travelers, blind to the brand names.</p></div><div><span>Survey</span><b>113 → 30</b><p>responses screened down to qualified luxury travelers.</p></div><div><span>Output</span><b>5 → 3</b><p>findings that became three testable recommendations.</p></div></div>
+
+<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Win first-time luxury travelers for a resort most of them have never heard of.</p></div><div class="ed-row"><b>The insight</b><p>Guests don't trust the view. They trust what they can check.</p></div><div class="ed-row"><b>My part</b><p>In it from the first meeting to the final pitch: research design, review coding, interviews, the survey and the findings, all with my team of five. For the final presentation I took the recommendations, made every visual in them with AI, and brought the film festival partnership idea.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 01</i><i>TAKE 1</i><i>A. LIU</i></span></div>
 </div>
 
@@ -1865,8 +1943,12 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 
 </div>
 
+<div class="found reveal">
+<div class="found-head"><span>The research · team of five</span><h4>What we found</h4><p>Five findings from reviews, interviews and the survey. Small sample, so we read them as directions to test.</p></div>
+<ol class="found-list"><li><span class="fi-n">01</span><b class="fi-s">70%</b><div><h5>Space and privacy are expected, not distinctive.</h5><p>21 of 30 put room space and privacy in their top three, yet the standalone-hale message won only 14%.</p></div></li><li><span class="fi-n">02</span><b class="fi-s">48%</b><div><h5>Show service, don't say it.</h5><p>A concrete service moment was the most-chosen message. “Personalized service” as a top-three attribute: 27%.</p></div></li><li><span class="fi-n">03</span><b class="fi-s">55%</b><div><h5>Trust comes from what guests can check.</h5><p>A typical-day video was the top source of booking confidence. 24% would walk away over unclear pricing; only 3% over price itself.</p></div></li><li><span class="fi-n">04</span><b class="fi-s">4.53 vs 3.33</b><div><h5>Culture lands after the stay.</h5><p>Past guests rated the cultural message far higher than first-time prospects (out of 5).</p></div></li><li><span class="fi-n">05</span><b class="fi-s">25% vs 50%</b><div><h5>Awareness is the first gate.</h5><p>First-time prospects who knew Kona Village vs. Four Seasons. All five who picked Kona had stayed at another Rosewood.</p></div></li></ol>
+</div>
 <div class="kona-recs reveal" id="konaRecs">
-<div class="kr-head"><span class="mono">Where the research landed · my section of the final</span><h4>From insight <em>to action</em></h4></div>
+<div class="kr-head"><span class="mono">Where the research landed · my section of the final</span><h4>From findings <em>to action</em></h4></div>
 </div>
 <div aria-label="Recommendation slides from the Kona Village final presentation" class="rail-x film-rail kona-rail" role="region" tabindex="0">
 <figure class="shot"><div class="frame"><img alt="Recommendation 1 slide: user-generated content moodboard and a monthly activity calendar concept" height="1238" loading="lazy" src="img/kona-rec-1.jpg" width="2200"/></div><figcaption><span>01</span>Rec 1 · Show the stay: #ADayAtKonaVillage and a monthly activity calendar</figcaption></figure>
@@ -1880,18 +1962,83 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 
 <section class="case" data-scene="SC 02 · Burberry" id="burberry">
 <div class="wrap">
-<div class="hook hk-burb reveal" id="burbHook">
-<div class="hk-burb-copy">
-<p class="hk-kick hand">The pitch, in three lines</p>
-<ol class="hk-pitch">
-<li><span>The problem</span>A heritage house selling <em>on discount</em>, not desire.</li>
-<li><span>The opening</span>A new creative director who made Bottega Veneta <em>young again</em>.</li>
-<li><span>My pitch</span>Let him do it twice. <em>Rewrite the heritage.</em></li>
-</ol>
-<p class="hk-stat"><b>50%+</b> of Burberry's sales were coming from outlets.</p>
+<div class="atelier reveal" id="atelier">
+<div class="at-head">
+<span class="at-k">The idea, try it on</span>
+<h3 class="at-t">Rewritten Heritage <em>is self-expression.</em></h3>
+<p class="at-s">The campaign treats the trench and the check as raw material, not museum pieces. So: sew your name, then style the look.</p>
 </div>
-<div class="hk-fan" aria-label="Heritage pieces and new-direction runway looks"><img src="img/bb-trench.jpg" alt="The trench" loading="lazy" style="--i:0"><img src="img/bb-check.jpg" alt="The check" loading="lazy" style="--i:1"><img src="img/bb-scarf.jpg" alt="The scarf" loading="lazy" style="--i:2"><img src="img/bb-look1.jpg" alt="Runway, knight blue" loading="lazy" style="--i:3"><img src="img/bb-look3.jpg" alt="Runway, the blanket" loading="lazy" style="--i:4"><img src="img/bb-look4.jpg" alt="Runway, check reworked" loading="lazy" style="--i:5"></div>
+<div class="at-grid">
+<!-- sewing machine -->
+<div class="at-sew">
+<span class="at-step">01 · The sewing room</span>
+<svg class="mach" id="mach" viewBox="0 0 420 260" aria-hidden="true">
+  <rect x="20" y="214" width="380" height="26" rx="8" fill="#2A2A2E"/>
+  <path d="M40 214V112c0-30 18-48 48-48h230c30 0 48 18 48 48v34h-42v-26c0-10-6-16-16-16H112c-10 0-16 6-16 16v94z" fill="#F3ECDF" stroke="#2A2A2E" stroke-width="3"/>
+  <rect x="304" y="146" width="62" height="68" rx="8" fill="#F3ECDF" stroke="#2A2A2E" stroke-width="3"/>
+  <rect x="96" y="76" width="190" height="10" rx="5" fill="#2338B8"/>
+  <circle cx="376" cy="104" r="22" fill="#2338B8" stroke="#2A2A2E" stroke-width="3"/><circle class="wheel" cx="376" cy="104" r="7" fill="#F3ECDF"/>
+  <g class="spool"><rect x="150" y="40" width="22" height="24" rx="3" fill="#C8A97E" stroke="#2A2A2E" stroke-width="2"/><path d="M161 40V30" stroke="#2A2A2E" stroke-width="2"/></g>
+  <path d="M161 64 C 200 70, 300 70, 318 146" fill="none" stroke="#2338B8" stroke-width="1.4"/>
+  <g class="needle"><rect x="312" y="146" width="12" height="40" fill="#9AA0A6"/><path d="M318 186v18" stroke="#2A2A2E" stroke-width="2.4"/></g>
+  <rect x="290" y="204" width="56" height="10" rx="2" fill="#9AA0A6"/>
+</svg>
+<div class="fabric" aria-live="polite"><div class="fab-strip"><svg class="fab-svg" id="fabSvg" viewBox="0 0 600 70" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="sewClip"><rect id="sewRect" x="0" y="0" width="0" height="70"/></clipPath></defs><path d="M0 8H600M0 62H600" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="5 5" opacity=".6"/><text id="sewText" x="18" y="48" clip-path="url(#sewClip)">Avery</text></svg></div></div>
+<form class="at-form" id="sewForm"><label for="sewName">Your name, in thread</label><div><input id="sewName" maxlength="12" autocomplete="off" placeholder="Type a name" value=""><button type="submit">Sew it</button></div></form>
 </div>
+<!-- fitting room -->
+<div class="at-fit">
+<span class="at-step">02 · The fitting room</span>
+<div class="room" id="room" data-bg="studio">
+<div class="curtain l"></div><div class="curtain r"></div>
+<svg class="doll" id="doll" viewBox="0 0 200 300" data-coat="trench" data-scarf="check" data-hat="none" data-bag="none" data-glasses="off">
+  <defs>
+    <pattern id="ckp" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#D9BF95"/><rect x="0" y="8" width="20" height="3" fill="#2A2420" opacity=".55"/><rect x="8" y="0" width="3" height="20" fill="#2A2420" opacity=".55"/><rect x="0" y="15" width="20" height="1.2" fill="#fff" opacity=".7"/><rect x="15" y="0" width="1.2" height="20" fill="#fff" opacity=".7"/></pattern>
+    <pattern id="ckb" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#2338B8"/><rect x="0" y="9" width="22" height="4" fill="#fff" opacity=".85"/><rect x="9" y="0" width="4" height="22" fill="#fff" opacity=".85"/></pattern>
+  </defs>
+  <ellipse cx="100" cy="290" rx="54" ry="7" fill="#000" opacity=".12"/>
+  <!-- base outfit -->
+  <rect x="80" y="196" width="17" height="80" rx="7" fill="#1E1E22"/><rect x="103" y="196" width="17" height="80" rx="7" fill="#1E1E22"/>
+  <rect x="76" y="270" width="24" height="12" rx="6" fill="#111"/><rect x="100" y="270" width="24" height="12" rx="6" fill="#111"/>
+  <rect x="70" y="104" width="60" height="100" rx="20" fill="#1E1E22"/>
+  <rect x="93" y="92" width="14" height="16" fill="#F0CDB4"/>
+  <rect x="54" y="112" width="15" height="70" rx="7" fill="#F0CDB4"/><rect x="131" y="112" width="15" height="70" rx="7" fill="#F0CDB4"/>
+  <!-- coats -->
+  <g class="coat c-trench"><path d="M66 104h68l14 26-4 108H56l-4-108z" fill="#C9A36E"/><path d="M100 104l-16 34 16 22 16-22z" fill="#B48E5A"/><rect x="56" y="156" width="88" height="8" fill="#A9844F"/><rect x="94" y="154" width="12" height="12" rx="2" fill="none" stroke="#5A4128" stroke-width="2"/><g fill="#5A4128"><circle cx="90" cy="176" r="2.4"/><circle cx="110" cy="176" r="2.4"/><circle cx="90" cy="196" r="2.4"/><circle cx="110" cy="196" r="2.4"/><circle cx="90" cy="216" r="2.4"/><circle cx="110" cy="216" r="2.4"/></g><path d="M100 164v74" stroke="#A9844F" stroke-width="1.6"/><rect x="50" y="108" width="17" height="80" rx="7" fill="#C9A36E"/><rect x="133" y="108" width="17" height="80" rx="7" fill="#C9A36E"/><rect x="50" y="172" width="17" height="5" fill="#A9844F"/><rect x="133" y="172" width="17" height="5" fill="#A9844F"/></g>
+  <g class="coat c-blue"><path d="M64 104h72l16 30-6 112H54l-6-112z" fill="url(#ckb)"/><path d="M100 104l-16 36 16 22 16-22z" fill="#1A2A8F"/><rect x="48" y="108" width="19" height="84" rx="8" fill="url(#ckb)"/><rect x="133" y="108" width="19" height="84" rx="8" fill="url(#ckb)"/></g>
+  <g class="coat c-grey"><path d="M68 104h64l10 24-2 104H60l-2-104z" fill="#8C9196"/><path d="M100 104l-12 26 12 14 12-14z" fill="#73787D"/><g fill="#3E4246"><circle cx="100" cy="160" r="2.4"/><circle cx="100" cy="182" r="2.4"/><circle cx="100" cy="204" r="2.4"/></g><rect x="52" y="108" width="16" height="78" rx="7" fill="#8C9196"/><rect x="132" y="108" width="16" height="78" rx="7" fill="#8C9196"/></g>
+  <!-- head -->
+  <path d="M60 62c0-26 18-44 40-44s40 18 40 44v26c-6 6-12 8-16 8H76c-4 0-10-2-16-8z" fill="#1A1412"/>
+  <circle cx="100" cy="62" r="32" fill="#F0CDB4"/>
+  <path d="M68 58c6-22 22-30 40-28 16 2 26 14 26 28-12-2-28-8-36-18-6 10-18 16-30 18z" fill="#1A1412"/>
+  <circle cx="88" cy="68" r="3.4" fill="#1A1412"/><circle cx="112" cy="68" r="3.4" fill="#1A1412"/>
+  <ellipse cx="80" cy="78" rx="5" ry="3" fill="#F2A3B4" opacity=".6"/><ellipse cx="120" cy="78" rx="5" ry="3" fill="#F2A3B4" opacity=".6"/>
+  <path d="M94 82q6 5 12 0" fill="none" stroke="#8A4B3C" stroke-width="2" stroke-linecap="round"/>
+  <!-- scarves -->
+  <g class="scarf s-check"><path d="M74 96c16 10 36 10 52 0l2 14c-18 10-38 10-56 0z" fill="url(#ckp)"/><path d="M112 104l14 4-4 62-14-2z" fill="url(#ckp)"/><path d="M108 168l14 2M110 172v6M114 172v6M118 172v6" stroke="#2A2420" stroke-width="1.4"/></g>
+  <g class="scarf s-blue"><path d="M74 96c16 10 36 10 52 0l2 14c-18 10-38 10-56 0z" fill="#2338B8"/><path d="M112 104l14 4-4 62-14-2z" fill="#2338B8"/><path d="M108 168l14 2M110 172v6M114 172v6M118 172v6" stroke="#1A2A8F" stroke-width="1.4"/></g>
+  <g class="scarf s-cream"><path d="M74 96c16 10 36 10 52 0l2 14c-18 10-38 10-56 0z" fill="#F3ECDF"/><path d="M112 104l14 4-4 62-14-2z" fill="#F3ECDF"/><path d="M108 168l14 2M110 172v6M114 172v6M118 172v6" stroke="#C8A97E" stroke-width="1.4"/></g>
+  <!-- accessories -->
+  <g class="acc a-hat"><path d="M62 44c4-22 20-32 38-32s34 10 38 32z" fill="#C9A36E"/><path d="M50 46c20-8 80-8 100 0-4 6-96 6-100 0z" fill="#A9844F"/></g>
+  <g class="acc a-glasses"><rect x="78" y="60" width="18" height="12" rx="5" fill="#111"/><rect x="104" y="60" width="18" height="12" rx="5" fill="#111"/><path d="M96 65h8" stroke="#111" stroke-width="2.4"/></g>
+  <g class="acc a-bag"><path d="M142 176c0-10 18-10 18 0" fill="none" stroke="#5A4128" stroke-width="3"/><rect x="136" y="176" width="30" height="24" rx="4" fill="#2338B8"/><rect x="136" y="184" width="30" height="3" fill="#F3ECDF" opacity=".8"/></g>
+  <!-- the sewn name -->
+  <g class="patch" id="patch"><rect x="66" y="214" width="68" height="20" rx="3" fill="#F3ECDF" stroke="#2338B8" stroke-width="1.4" stroke-dasharray="3 2"/><text id="patchText" x="100" y="228" text-anchor="middle">Avery</text></g>
+  <g id="stickers"></g>
+</svg>
+</div>
+<div class="wardrobe" id="wardrobe">
+<div><span>Coat</span><button data-k="coat" data-v="trench" class="on">Heritage trench</button><button data-k="coat" data-v="blue">Knight blue</button><button data-k="coat" data-v="grey">Car coat</button><button data-k="coat" data-v="none">None</button></div>
+<div><span>Scarf</span><button data-k="scarf" data-v="check" class="on">Camel check</button><button data-k="scarf" data-v="blue">Knight blue</button><button data-k="scarf" data-v="cream">Cream</button><button data-k="scarf" data-v="none">None</button></div>
+<div><span>Extras</span><button data-t="hat">Bucket hat</button><button data-t="glasses">Sunglasses</button><button data-t="bag">Bag</button></div>
+<div><span>Decorate</span><button data-st="♥">♥</button><button data-st="★">★</button><button data-st="✿">✿</button><button data-st="✦">✦</button><button data-clear>Clear</button></div>
+<div><span>Backdrop</span><button data-bg="studio" class="on">Studio</button><button data-bg="runway">Runway</button><button data-bg="rain">London rain</button></div>
+</div>
+</div>
+</div>
+<p class="at-note">An original illustration in the spirit of the campaign, drawn for this portfolio. Not Burberry artwork.</p>
+</div>
+
 <div class="case-top reveal">
 <div>
 <span class="mono">Case study · Brand revival concept</span>
@@ -3366,6 +3513,8 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
     const l = LAB[Math.round(f)] || LAB[0], el = sc.querySelector('.sc-time');
     if (el.dataset.k !== l[1]) { el.dataset.k = l[1]; el.firstElementChild.textContent = l[0]; el.lastElementChild.textContent = l[1]; }
     sc.querySelector('.scene-in').style.color = p > .55 ? '#fff' : '#0B3B3E';
+    sc.querySelectorAll('.pol').forEach((el, k) => el.classList.toggle('on', p > .04 + k * .085));
+    sc.style.setProperty('--fin', Math.max(0, Math.min(1, (p - .76) / .14)).toFixed(3));
   }
   function burb(sc, p) { sc.style.setProperty('--cp', Math.max(0, Math.min(1, (p - .15) / .65)).toFixed(4)); }
   function wp(sc, p) {
@@ -3378,7 +3527,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
       if (!sc.offsetParent) continue;
       const r = sc.getBoundingClientRect(), run = r.height - innerHeight;
       let p = motion ? Math.max(0, Math.min(1, -r.top / (run || 1))) : 1;
-      if (!motion && sc.classList.contains('sc-kona')) p = .62;
+      if (!motion && sc.classList.contains('sc-kona')) p = 1;
       sc.style.setProperty('--p', p.toFixed(4));
       if (sc.classList.contains('sc-kona')) kona(sc, p);
       else if (sc.classList.contains('sc-burb')) burb(sc, p);
@@ -3389,5 +3538,49 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
   document.addEventListener('viewshow', () => setTimeout(tick, 60), true);
   setTimeout(tick, 300);
+}
+</script>
+<script>
+{
+  const doll = document.getElementById('doll'); if (doll) {
+    const room = document.getElementById('room'), mach = document.getElementById('mach');
+    const form = document.getElementById('sewForm'), input = document.getElementById('sewName');
+    const sewText = document.getElementById('sewText'), sewRect = document.getElementById('sewRect'), patchText = document.getElementById('patchText');
+    const still = !document.documentElement.classList.contains('motion');
+    const pop = () => { doll.classList.remove('pop'); void doll.getBoundingClientRect(); doll.classList.add('pop'); };
+    let sewing = false;
+    function sew(name) {
+      name = (name || '').trim().slice(0, 12) || 'Avery';
+      sewText.textContent = name;
+      const w = Math.min(600, sewText.getBBox().width + 40);
+      sewing = true; form.querySelector('button').disabled = true; mach.classList.add('sewing');
+      const dur = still ? 0 : 500 + name.length * 180, t0 = performance.now();
+      (function step(now) {
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+        sewRect.setAttribute('width', (w * k).toFixed(1));
+        if (k < 1) requestAnimationFrame(step);
+        else {
+          mach.classList.remove('sewing'); sewing = false; form.querySelector('button').disabled = false;
+          patchText.textContent = name; doll.classList.add('named'); pop();
+        }
+      })(performance.now());
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); if (!sewing) sew(input.value); });
+    // first view: sew "Avery" by itself once the atelier comes into view
+    new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); setTimeout(() => sew('Avery'), 400); } }), { threshold: .35 }).observe(mach);
+    document.getElementById('wardrobe').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.k) { doll.dataset[b.dataset.k] = b.dataset.v; b.parentElement.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === b)); pop(); }
+      else if (b.dataset.t) { const on = doll.dataset[b.dataset.t] !== 'on'; doll.dataset[b.dataset.t] = on ? 'on' : 'off'; b.classList.toggle('on', on); pop(); }
+      else if (b.dataset.st) {
+        const g = document.getElementById('stickers'), t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.textContent = b.dataset.st; t.setAttribute('x', (64 + Math.random() * 72).toFixed(0)); t.setAttribute('y', (120 + Math.random() * 110).toFixed(0));
+        t.setAttribute('fill', ['#2338B8', '#C2327A', '#F3ECDF', '#C9A36E'][Math.floor(Math.random() * 4)]);
+        t.addEventListener('click', () => t.remove()); g.appendChild(t); pop();
+      }
+      else if (b.hasAttribute('data-clear')) { document.getElementById('stickers').innerHTML = ''; }
+      else if (b.dataset.bg) { room.dataset.bg = b.dataset.bg; b.parentElement.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('on', x === b)); }
+    });
+  }
 }
 </script>
