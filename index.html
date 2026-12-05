@@ -1474,6 +1474,62 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 .neq line { stroke: currentColor; stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s cubic-bezier(.6,0,.2,1); }
 .ed-health.struck .neq line { stroke-dashoffset: 0; }
 html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
+
+/* ===== scroll scenes: one big moment per case, phone and desktop ===== */
+.scene { --p: 0; position: relative; height: 260vh; margin: 22px calc(50% - 50vw) 0; }
+.scene-in { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.sc-hint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); margin: 0; font-size: .74rem; letter-spacing: .08em; opacity: calc(1 - var(--p) * 4); }
+html:not(.motion) .scene { height: auto; }
+html:not(.motion) .scene-in { position: relative; height: 92vh; }
+
+/* Kona: a whole day passes behind the photo */
+.sc-kona .scene-in { color: #fff; }
+.sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sk1, #F7B9A6), var(--sk2, #FBE3C8)); }
+.stars { position: absolute; inset: 0; opacity: var(--night, 0); }
+.stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; transform: scale(var(--s)); box-shadow: 0 0 6px #fff; }
+.sun-disc { position: absolute; width: min(34vw, 300px); aspect-ratio: 1; border-radius: 50%; left: var(--sx, 10%); top: var(--sy, 80%); transform: translate(-50%, -50%); background: radial-gradient(circle, #FFF3C4 0 30%, #FFC56E 55%, rgba(255,140,80,0) 71%); filter: blur(1px); opacity: calc(1 - var(--night, 0)); }
+.moon { position: absolute; right: 12%; top: 16%; width: min(10vw, 80px); aspect-ratio: 1; border-radius: 50%; box-shadow: -14px 8px 0 0 #F4EFE8; transform: rotate(-20deg); opacity: var(--night, 0); }
+.sc-time { position: absolute; top: max(84px, 10vh); left: max(5vw, 16px); margin: 0; z-index: 2; }
+.sc-time span { display: block; font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; opacity: .85; }
+.sc-time b { display: block; font-family: var(--body); font-weight: 800; letter-spacing: -.045em; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .9; }
+.sc-win { position: relative; z-index: 1; margin: 0; width: min(62vw, 780px); aspect-ratio: 775 / 498; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); transform: translateY(calc((0.5 - var(--p)) * 6vh)) scale(calc(.9 + var(--p) * .1)); }
+.sc-win img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(calc(.9 + var(--gold, 0) * .5)) brightness(calc(1.05 - var(--night, 0) * .35)); }
+.sc-win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,160,80,.5), rgba(180,60,110,.4)); mix-blend-mode: soft-light; opacity: var(--gold, 0); }
+.sc-win figcaption { position: absolute; left: 0; top: calc(100% + 8px); font-size: .7rem; color: currentColor; opacity: .8; }
+.sc-word { position: absolute; z-index: 3; right: max(4vw, 12px); bottom: 9vh; margin: 0; text-align: right; font-family: var(--body); font-weight: 800; letter-spacing: -.055em; line-height: .82; font-size: clamp(3.8rem, 13vw, 11rem); color: #fff; text-shadow: 0 6px 40px rgba(0,0,0,.25); }
+@media (max-width: 760px) { .sc-win { width: 88vw; } .sc-word { left: 16px; right: auto; text-align: left; bottom: 12vh; } }
+
+/* Burberry: a knight-blue curtain rewrites the heritage */
+.sc-burb .scene-in { place-items: stretch; }
+.cur { position: absolute; inset: 0; display: grid; place-items: center; z-index: 0; }
+.cur-now { z-index: 1; }
+
+.cur-then { background: repeating-linear-gradient(135deg, rgba(120,90,50,.07) 0 1px, transparent 1px 5px), #E3D2B4; color: #3B2A16; }
+.cur-now { background: #2338B8; color: #fff; clip-path: inset(0 0 0 calc((1 - var(--cp, 0)) * 100%)); }
+.cur-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--body); font-weight: 800; letter-spacing: -.06em; line-height: .8; font-size: clamp(4rem, 19vw, 17rem); white-space: nowrap; }
+.cur figure { position: relative; z-index: 2; margin: 0; height: min(58vh, 520px); aspect-ratio: 3 / 4; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.cur figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cur figcaption { position: absolute; left: 0; top: calc(100% + 8px); font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; }
+.cur-then figure { transform: rotate(-3deg); } .cur-now figure { transform: rotate(3deg); }
+.cur-edge { position: absolute; top: 0; bottom: 0; left: calc((1 - var(--cp, 0)) * 100%); width: 0; border-left: 2px dashed #fff; opacity: calc(var(--cp, 0) * (1 - var(--cp, 0)) * 4); z-index: 3; }
+.sc-burb .sc-hint { z-index: 4; }
+.cur-edge::before { content: "✂"; position: absolute; top: 50%; left: -14px; transform: translateY(-50%) rotate(-90deg); color: #fff; font-size: 1.6rem; }
+.sc-burb .sc-hint { color: #3B2A16; z-index: 4; }
+
+/* White paper: the equals sign gets struck out */
+.sc-wp .scene-in { background: #F2EEE6; color: #1C2B26; }
+.wp-eq { margin: 0; display: grid; justify-items: center; text-align: center; font-family: var(--body); font-weight: 800; letter-spacing: -.055em; line-height: .86; font-size: clamp(3.4rem, 14vw, 12rem); }
+.wp-eq .eqs { position: relative; color: #4F8A72; font-size: 1.15em; line-height: .8; }
+.wp-eq .eqs svg { position: absolute; left: -10%; top: 0; width: 120%; height: 100%; overflow: visible; }
+.wp-eq .eqs line { stroke: #C2327A; stroke-width: .16em; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: clamp(8px, 1.6vw, 16px); stroke-dasharray: 200; stroke-dashoffset: calc(200 - var(--k1, 0) * 200); }
+.wp-eq .l3 { position: relative; color: color-mix(in srgb, #1C2B26 calc(100% - var(--k2, 0) * 60%), transparent); }
+.wp-eq .l3::after { content: ""; position: absolute; left: -2%; top: 52%; height: .07em; width: calc(var(--k2, 0) * 104%); background: #C2327A; }
+.wp-eq .l3 i { font-style: normal; color: #C2327A; opacity: var(--k2, 0); }
+.wp-miss { list-style: none; margin: 4vh 0 0; padding: 0; display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; max-width: 90vw; }
+.wp-miss li { font-weight: 600; font-size: clamp(.9rem, 2vw, 1.15rem); padding: 8px 14px; border: 1.5px solid #C2327A; color: #C2327A; border-radius: 99px; opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s cubic-bezier(.2,1.3,.4,1); }
+.wp-miss li.on { opacity: 1; transform: none; }
+.sc-wp .scene-in { grid-template-rows: auto auto; align-content: center; }
+@media (max-width: 760px) { .sc-burb .cur figure { height: 40vh; } .sc-burb .cur-word { top: 22%; font-size: 23vw; } .sc-burb .cur figure { margin-top: 18vh; } }
 </style>
 
 <!-- reusable drawings -->
@@ -1627,7 +1683,7 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
   <div class="wrap ct-grid">
     <h2 class="ct-vert">Contents</h2>
     <ol class="ct-list" id="ctList">
-      <li data-ch="strategy" data-thumb="img/burberry-page-5.jpg"><a class="ct-main" href="#strategy"><span class="ct-no"></span><span class="ct-t">Marketing Strategy &amp; Research</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a></span></li>
+      <li data-ch="strategy" data-thumb="img/ed-kona.jpg"><a class="ct-main" href="#strategy"><span class="ct-no"></span><span class="ct-t">Marketing Strategy &amp; Research</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a></span></li>
       <li data-ch="content" data-thumb="img/rn-post-1.jpg" data-pos="50% 22%"><a class="ct-main" href="#content"><span class="ct-no"></span><span class="ct-t">Xiaohongshu Pet Account</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#rednote">Xiaohongshu pet account</a></span></li>
       <li data-ch="filmv" data-thumb="img/cm-1.jpg"><a class="ct-main" href="#filmv"><span class="ct-no"></span><span class="ct-t">On Set</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#film">Boston Production Inc</a><a href="#lock">The Lock's Still the Same</a><a href="#checkmate">Checkmate, My Dearest</a></span></li>
       <li data-ch="photov" data-thumb="img/photo-placeholder.jpg"><a class="ct-main" href="#photov"><span class="ct-no"></span><span class="ct-t">Photography</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#photov">Coming soon</a></span></li>
@@ -1716,7 +1772,7 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 
 <div class="view" id="strategy" data-key="strategy" data-title="Marketing Strategy &amp; Research" data-fx="storyboard" hidden>
 <header class="chapter ch-storyboard">
-  <div class="ch-media"><img class="ch-bg" src="img/burberry-page-5.jpg" alt=""></div><div class="sb-grid" aria-hidden="true"></div>
+  <div class="ch-media"><img class="ch-bg" src="img/ed-kona.jpg" alt=""></div><div class="sb-grid" aria-hidden="true"></div>
   <div class="ch-shade" aria-hidden="true"></div>
   <div class="wrap ch-in">
     <span class="mono ch-no">Chapter <b data-chno>01</b></span>
@@ -1757,7 +1813,15 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 </div>
 <div class="ed ed-kona reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">01 / 03</span><span class="ed-tl">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · Fall 2026</span></div>
-<div class="ed-hero"><div class="sun" aria-hidden="true"><svg viewBox="0 0 300 160"><path class="sun-arc" d="M10 150 A140 140 0 0 1 290 150"/><line x1="0" y1="150" x2="300" y2="150"/><circle class="sun-dot" r="11" cx="10" cy="150"/></svg><span class="sun-t">Sunrise</span><span class="sun-l">A day at the resort</span></div><figure class="ed-img"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation" loading="lazy"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure><h3 class="ed-word" aria-label="Show the stay.">Show<br>the stay.</h3></div>
+<div class="scene sc-kona" data-scene>
+<div class="scene-in">
+<div class="sky" aria-hidden="true"><div class="stars"><i style="left:0%;top:0%;--s:0.5"></i><i style="left:37%;top:53%;--s:1.2"></i><i style="left:74%;top:46%;--s:0.9"></i><i style="left:11%;top:39%;--s:0.6"></i><i style="left:48%;top:32%;--s:1.3"></i><i style="left:85%;top:25%;--s:1.0"></i><i style="left:22%;top:18%;--s:0.7"></i><i style="left:59%;top:11%;--s:1.4"></i><i style="left:96%;top:4%;--s:1.1"></i><i style="left:33%;top:57%;--s:0.8"></i><i style="left:70%;top:50%;--s:0.5"></i><i style="left:7%;top:43%;--s:1.2"></i><i style="left:44%;top:36%;--s:0.9"></i><i style="left:81%;top:29%;--s:0.6"></i><i style="left:18%;top:22%;--s:1.3"></i><i style="left:55%;top:15%;--s:1.0"></i><i style="left:92%;top:8%;--s:0.7"></i><i style="left:29%;top:1%;--s:1.4"></i><i style="left:66%;top:54%;--s:1.1"></i><i style="left:3%;top:47%;--s:0.8"></i><i style="left:40%;top:40%;--s:0.5"></i><i style="left:77%;top:33%;--s:1.2"></i><i style="left:14%;top:26%;--s:0.9"></i><i style="left:51%;top:19%;--s:0.6"></i><i style="left:88%;top:12%;--s:1.3"></i><i style="left:25%;top:5%;--s:1.0"></i><i style="left:62%;top:58%;--s:0.7"></i><i style="left:99%;top:51%;--s:1.4"></i><i style="left:36%;top:44%;--s:1.1"></i><i style="left:73%;top:37%;--s:0.8"></i><i style="left:10%;top:30%;--s:0.5"></i><i style="left:47%;top:23%;--s:1.2"></i><i style="left:84%;top:16%;--s:0.9"></i><i style="left:21%;top:9%;--s:0.6"></i><i style="left:58%;top:2%;--s:1.3"></i><i style="left:95%;top:55%;--s:1.0"></i><i style="left:32%;top:48%;--s:0.7"></i><i style="left:69%;top:41%;--s:1.4"></i><i style="left:6%;top:34%;--s:1.1"></i><i style="left:43%;top:27%;--s:0.8"></i></div><div class="sun-disc"></div><div class="moon"></div></div>
+<p class="sc-time" aria-hidden="true"><span>6:00 AM</span><b>Sunrise</b></p>
+<figure class="sc-win"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure>
+<h3 class="sc-word">Show<br>the stay.</h3>
+<p class="sc-hint" aria-hidden="true">scroll through a day ↓</p>
+</div>
+</div>
 <div class="ed-cols"><div><span>The gap</span><b>25%</b><p>of first-time prospects knew Kona Village existed.</p></div><div><span>The proof</span><b>55%</b><p>said a typical-day video would raise booking confidence.</p></div><div><span>The message</span><b>48%</b><p>picked a concrete service moment over the word “service.”</p></div><div><span>The idea</span><b>3 moves</b><p>guest-led content, a service playbook, a film festival partnership.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Win first-time luxury travelers for a resort most of them have never heard of.</p></div><div class="ed-row"><b>The insight</b><p>Guests don't trust the view. They trust what they can check.</p></div><div class="ed-row"><b>My part</b><p>In it from the first meeting to the final pitch: research design, review coding, interviews, the survey and the findings, all with my team of five. For the final presentation I took the recommendations, made every visual in them with AI, and brought the film festival partnership idea.</p></div><div class="ed-row"><b>How we got there</b><p>163 reviews coded · 11 blind interviews · 30 qualified survey respondents · 5 findings into 3 moves.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 01</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -1835,10 +1899,16 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 </div>
 <div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
 </div>
-<canvas class="stitch" id="stitch" aria-hidden="true"></canvas>
 <div class="ed ed-burberry reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">02 / 03</span><span class="ed-tl">Brand revival concept · Emerson College, Online Content &amp; Strategy · team of 5</span></div>
-<div class="ed-hero"><div class="ed-pair"><figure class="ed-img"><img src="img/bb-trench.jpg" alt="The trench" loading="lazy"><figcaption>Then · the trench</figcaption></figure><figure class="ed-img"><img src="img/bb-look1.jpg" alt="Runway look in knight blue" loading="lazy"><figcaption>Now · knight blue</figcaption></figure></div><h3 class="ed-word" aria-label="Rewritten heritage.">Rewritten<br>heritage.</h3></div>
+<div class="scene sc-burb" data-scene>
+<div class="scene-in">
+<div class="cur cur-then"><span class="cur-word">Heritage</span><figure><img src="img/bb-trench.jpg" alt="The trench, Burberry's heritage icon"><figcaption>Then · the trench</figcaption></figure></div>
+<div class="cur cur-now" aria-hidden="false"><span class="cur-word">Rewritten</span><figure><img src="img/bb-look1.jpg" alt="Runway look in knight blue, the new direction"><figcaption>Now · knight blue</figcaption></figure></div>
+<span class="cur-edge" aria-hidden="true"></span>
+<p class="sc-hint" aria-hidden="true">scroll to rewrite ↓</p>
+</div>
+</div>
 <div class="ed-cols"><div><span>Heritage</span><b>Craft</b><p>170 years of the trench and the check.</p></div><div><span>Problem</span><b>50%+</b><p>of sales came from outlets: discount, not desire.</p></div><div><span>Opening</span><b>Daniel Lee</b><p>the director who made Bottega Veneta young again.</p></div><div><span>Audience</span><b>18–30</b><p>plus lapsed fans and Bottega followers.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Pick a struggling brand. Build the site that brings it back.</p></div><div class="ed-row"><b>The insight</b><p>This generation respects heritage when it feels personal, not when it's behind glass.</p></div><div class="ed-row"><b>My part</b><p>The strategic angle behind the whole project, 6 of the 10 pages on the site, and the infographic.</p></div><div class="ed-row"><b>What we shipped</b><p>A live Wix site · an original podcast · press kit, blog and video · a 20–30 minute pitch.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 02</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -2470,7 +2540,13 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 </div>
 <div class="ed ed-health reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">03 / 03</span><span class="ed-tl">White paper and presentation · solo · April 2026 · 19 sources</span></div>
-<div class="ed-hero"><figure class="ed-img"><img src="img/ed-health.jpg" alt="A massage therapist at work, from my presentation" loading="lazy"><figcaption>From my presentation</figcaption></figure><h3 class="ed-word" aria-label="Licensed, not protected.">Licensed<br><span class="neq">=<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="78" y1="8" x2="22" y2="92"/></svg></span> protected.</h3></div>
+<div class="scene sc-wp" data-scene>
+<div class="scene-in">
+<h3 class="wp-eq" aria-label="Licensed, not protected."><span class="l1">Licensed</span><span class="eqs">=<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="80" y1="4" x2="20" y2="96"/></svg></span><span class="l3">protected<i>?</i></span></h3>
+<ul class="wp-miss" aria-label="What the license does not include"><li>No employer health insurance</li><li>No workers' compensation</li><li>No paid sick leave</li></ul>
+<p class="sc-hint" aria-hidden="true">scroll ↓</p>
+</div>
+</div>
 <div class="ed-cols"><div><span>Demand</span><b>+15%</b><p>projected job growth, 2024–2034: five times the average.</p></div><div><span>Alone</span><b>70–73%</b><p>work for themselves, with no employer insurance.</p></div><div><span>Income</span><b>$30–35K</b><p>typical, before the cost of getting hurt.</p></div><div><span>Exit</span><b>3–5 yrs</b><p>is when many leave the field.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Make readers care about a workforce they never think about.</p></div><div class="ed-row"><b>The insight</b><p>A license proves the skill. It doesn't protect the person.</p></div><div class="ed-row"><b>Where marketing comes in</b><p>A consumer awareness campaign modeled on fair-trade coffee, and a “Massage Therapist Day” for visibility.</p></div><div class="ed-row"><b>Why a white paper</b><p>A classic marketing format: it builds authority, wins clients and persuades in long form.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 03</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -3272,49 +3348,46 @@ html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 <script>
 {
   const motion = document.documentElement.classList.contains('motion');
-  // Kona: sun arc + golden hour, tied to how far you've read through the spread
-  const ek = document.querySelector('.ed-kona'), dot = ek && ek.querySelector('.sun-dot'), st = ek && ek.querySelector('.sun-t'), img = ek && ek.querySelector('.ed-img');
-  const labels = ['Sunrise', 'Morning', 'Midday', 'Afternoon', 'Golden hour', 'Sunset'];
-  function sun() {
-    if (!ek || !ek.offsetParent) return;
-    const r = ek.getBoundingClientRect(), vh = innerHeight;
-    let p = (vh - r.top) / (r.height + vh * .4); p = Math.max(0, Math.min(1, p));
-    if (!motion) p = .8;
-    const a = Math.PI * (1 - p), x = 150 + 140 * Math.cos(a), y = 150 - 140 * Math.sin(a);
-    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
-    st.textContent = labels[Math.min(labels.length - 1, Math.floor(p * labels.length))];
-    img.style.setProperty('--gh', Math.max(0, (p - .35) / .65).toFixed(3));
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = c => `rgb(${c.join(',')})`;
+  // sky keyframes: dawn, morning, midday, golden hour, dusk, night
+  const SKY = [[[247,185,166],[251,227,200]], [[150,205,235],[230,242,246]], [[96,170,220],[205,232,245]], [[245,160,90],[252,214,150]], [[120,70,140],[235,130,110]], [[14,26,58],[40,52,96]]];
+  const LAB = [['6:00 AM','Sunrise'],['9:00 AM','Morning'],['12:00 PM','Midday'],['5:30 PM','Golden hour'],['7:00 PM','Sunset'],['9:00 PM','Night']];
+  function kona(sc, p) {
+    const f = p * (SKY.length - 1), i = Math.min(SKY.length - 2, Math.floor(f)), t = f - i;
+    sc.style.setProperty('--sk1', rgb(mix(SKY[i][0], SKY[i + 1][0], t)));
+    sc.style.setProperty('--sk2', rgb(mix(SKY[i][1], SKY[i + 1][1], t)));
+    const a = Math.PI * (1 - Math.min(1, p / .85));
+    sc.style.setProperty('--sx', (50 + 42 * Math.cos(a)) + '%');
+    sc.style.setProperty('--sy', (88 - 70 * Math.sin(a)) + '%');
+    sc.style.setProperty('--gold', Math.max(0, 1 - Math.abs(p - .65) / .25).toFixed(3));
+    sc.style.setProperty('--night', Math.max(0, (p - .8) / .2).toFixed(3));
+    const l = LAB[Math.round(f)] || LAB[0], el = sc.querySelector('.sc-time');
+    if (el.dataset.k !== l[1]) { el.dataset.k = l[1]; el.firstElementChild.textContent = l[0]; el.lastElementChild.textContent = l[1]; }
+    sc.querySelector('.scene-in').style.color = p > .55 ? '#fff' : '#0B3B3E';
   }
-  addEventListener('scroll', sun, { passive: true }); addEventListener('resize', sun);
-  document.addEventListener('viewshow', () => setTimeout(sun, 50), true); setTimeout(sun, 400);
-
-  // Burberry: a knight-blue running stitch follows the cursor, then fades
-  const cv = document.getElementById('stitch'), sec = document.getElementById('burberry');
-  if (cv && sec && motion && matchMedia('(pointer: fine)').matches) {
-    const ctx = cv.getContext('2d'); let pts = [], raf = 0;
-    const size = () => { const d = devicePixelRatio || 1; cv.width = sec.clientWidth * d; cv.height = sec.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-    sec.addEventListener('pointermove', e => {
-      const r = sec.getBoundingClientRect(); if (cv.width !== Math.round(sec.clientWidth * (devicePixelRatio || 1))) size();
-      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-      if (!raf) raf = requestAnimationFrame(draw);
-    });
-    function draw() {
-      raf = 0; const now = performance.now(); pts = pts.filter(q => now - q.t < 1400);
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.setLineDash([9, 7]);
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i], age = (now - b.t) / 1400;
-        ctx.strokeStyle = `rgba(35,56,184,${(1 - age) * .85})`;
-        ctx.lineDashOffset = -i * 3;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      if (pts.length) raf = requestAnimationFrame(draw);
+  function burb(sc, p) { sc.style.setProperty('--cp', Math.max(0, Math.min(1, (p - .15) / .65)).toFixed(4)); }
+  function wp(sc, p) {
+    sc.style.setProperty('--k1', Math.max(0, Math.min(1, (p - .12) / .25)).toFixed(3));
+    sc.style.setProperty('--k2', Math.max(0, Math.min(1, (p - .4) / .2)).toFixed(3));
+    sc.querySelectorAll('.wp-miss li').forEach((li, k) => li.classList.toggle('on', p > .6 + k * .08));
+  }
+  function tick() {
+    for (const sc of scenes) {
+      if (!sc.offsetParent) continue;
+      const r = sc.getBoundingClientRect(), run = r.height - innerHeight;
+      let p = motion ? Math.max(0, Math.min(1, -r.top / (run || 1))) : 1;
+      if (!motion && sc.classList.contains('sc-kona')) p = .62;
+      sc.style.setProperty('--p', p.toFixed(4));
+      if (sc.classList.contains('sc-kona')) kona(sc, p);
+      else if (sc.classList.contains('sc-burb')) burb(sc, p);
+      else wp(sc, p);
     }
-    addEventListener('resize', size); size();
   }
-
-  // White paper: "=" is struck into "≠" when the headline comes into view
-  const eh = document.querySelector('.ed-health');
-  if (eh) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => eh.classList.add('struck'), 700); o.disconnect(); } }), { threshold: .4 }).observe(eh.querySelector('.ed-word'));
+  let q = 0; const req = () => { if (!q) q = requestAnimationFrame(() => { q = 0; tick(); }); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  document.addEventListener('viewshow', () => setTimeout(tick, 60), true);
+  setTimeout(tick, 300);
 }
 </script>
