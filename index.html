@@ -1284,6 +1284,107 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 .bp-img img { position: absolute; inset: 0; }
 .bp-method ol.plain li { font-size: .95rem; color: var(--ink); }
 .bp-method ol.plain li::before { content: "✦ "; color: var(--pink); }
+
+/* ===== each case wears its brand ===== */
+/* Kona Village: lagoon, sand, hibiscus, postcards */
+#kona { --pink: #E8604C; --pink-lt: #F7B9A6; --accent: #0E5C5C; --blush: #F6D9C4; --card: #FBF4E8; --line: #E6D6BE; }
+#kona .hook { background: linear-gradient(160deg, #0B3B3E 0%, #0E5C5C 55%, #2C7A6E 100%); }
+#kona .hook::before { background: radial-gradient(50% 60% at 90% 0%, rgba(247,185,166,.45), transparent 60%), radial-gradient(40% 50% at 0% 100%, rgba(232,96,76,.25), transparent 60%); }
+#kona .hk-opt { background: rgba(255,255,255,.08); }
+.kn-wave { display: block; width: 100%; height: 28px; margin: 18px 0 -10px; }
+.kn-wave path { fill: none; stroke: #0E5C5C; stroke-width: 2; opacity: .5; }
+.kn-wave path + path { stroke: #E8604C; opacity: .45; }
+html.motion .kn-wave path { animation: drift 6s ease-in-out infinite alternate; }
+html.motion .kn-wave path + path { animation-duration: 8s; }
+@keyframes drift { to { transform: translateX(-50px); } }
+#kona .bp-num { background: #E8604C; border-color: #E8604C; border-radius: 10px 22px 22px 10px; padding-left: 34px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+#kona .tag-hole { position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--paper, #EEE7DC); box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+#kona .tag-hole::after { content: ""; position: absolute; right: 8px; top: 5px; width: 26px; height: 2px; background: #C9A27A; transform: rotate(-20deg); transform-origin: right; }
+#kona .bp-insight { background: #0B3B3E; border-color: #0B3B3E; }
+#kona .bp-idea { background: #F6D9C4; border-color: #F6D9C4; }
+#kona .bp-idea::after { content: "✿"; position: absolute; right: 16px; top: 8px; font-size: 3.4rem; color: #E8604C; opacity: .25; transform: rotate(15deg); }
+#kona .bp-img { background: #fff; padding: 12px 12px 34px; border: 1px solid var(--line); transform: rotate(-1deg); }
+#kona .bp-img img { position: absolute; inset: 12px 12px 34px; width: calc(100% - 24px); height: calc(100% - 46px); border-radius: 2px; }
+#kona .bp-img .bp-l { top: auto; bottom: 8px; left: 14px; background: none; color: #0E5C5C; padding: 0; font-family: var(--hand); font-size: 1.2rem; letter-spacing: 0; text-transform: none; }
+.pc-stamp { position: absolute; z-index: 3; top: 22px; right: 22px; width: 54px; height: 64px; background: #FBF4E8; padding: 6px; display: grid; place-items: center; transform: rotate(4deg); box-shadow: 0 4px 10px -4px rgba(0,0,0,.5); -webkit-mask: radial-gradient(circle 3px, #0000 98%, #000) -3px -3px / 9px 9px; mask: radial-gradient(circle 3px, #0000 98%, #000) -3px -3px / 9px 9px; }
+.pc-stamp svg { width: 100%; height: 100%; fill: none; stroke: #0E5C5C; stroke-width: 2; stroke-linecap: round; }
+.pc-stamp svg path { fill: #2C7A6E; stroke: #0E5C5C; }
+.pc-post { position: absolute; z-index: 3; bottom: 44px; right: 26px; width: 84px; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(232,96,76,.85); display: grid; place-items: center; text-align: center; font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; color: #E8604C; transform: rotate(-14deg); background: rgba(251,244,232,.35); }
+#kona .bp-mine { border-color: #E8604C; }
+#kona .bp-method { background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(14,92,92,.05) 14px 15px), var(--card); }
+#kona .kona-rail .shot:nth-child(odd) .frame { transform: rotate(-.8deg); } #kona .kona-rail .shot:nth-child(even) .frame { transform: rotate(.8deg); }
+#kona .req-env { background: #F6D9C4; } #kona .req-flap { background: #F0C7AE; } #kona .req-stamp { background: #0E5C5C; }
+
+/* Burberry: trench gabardine, knight blue, stitched seams, a garment rail */
+#burberry { --pink: #2338B8; --pink-lt: #AFC0FF; --accent: #2338B8; --blush: #E9DCC4; --card: #F4ECDD; --line: #DCCBAE; }
+#burberry .hook { background: #0F1A5C; }
+#burberry .hook::before { background: radial-gradient(60% 70% at 100% 100%, rgba(175,192,255,.25), transparent 60%), repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 6px); }
+#burberry .hk-stat b { color: #E9DCC4; }
+#burberry .hook em { color: #AFC0FF; }
+#burberry .hk-kick { color: #E9DCC4; }
+#burberry .hk-fan img { border-color: #E9DCC4; }
+#burberry .brief .bp { background-image: repeating-linear-gradient(135deg, rgba(120,90,50,.06) 0 1px, transparent 1px 5px); }
+#burberry .brief .bp:not(.bp-img)::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed rgba(138,106,69,.45); border-radius: 16px; pointer-events: none; }
+#burberry .bp-num { background-color: #2338B8; border-color: #2338B8; }
+#burberry .bp-num::after, #burberry .bp-insight::after { border-color: rgba(255,255,255,.35) !important; }
+#burberry .bp-insight { background-color: #C8A97E; border-color: #C8A97E; color: #241A0E; }
+#burberry .bp-insight .bp-l { color: #2338B8; } #burberry .bp-insight .bp-s { color: #4A3A26; } #burberry .bp-insight .bp-s b { color: #241A0E; }
+#burberry .bp-insight .bp-t em { color: #2338B8; }
+#burberry .bp-insight::before { content: ""; position: absolute; right: 18px; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #6B4A2C, #2E1E10); box-shadow: 0 30px 0 #2E1E10, 0 60px 0 #2E1E10; opacity: .8; }
+#burberry .bp-idea { background-color: #E9DCC4; }
+#burberry .bp-idea .bp-big { color: #2338B8; }
+#burberry .bp-mine { border-color: #2338B8; }
+#burberry .bp-mine::after { display: none; }
+#burberry .bp-img { background: #EDE6DA; }
+#burberry .bp-img { background: #111; }
+#burberry .req-env { background: #E9DCC4; } #burberry .req-flap { background: #DCC9A8; } #burberry .req-stamp { background: #2338B8; }
+#burberry .req-go { background: #2338B8; }
+.rack { margin-top: clamp(28px, 5vw, 56px); }
+.rack-head h4 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: .95; margin: 8px 0 6px; }
+.rack-head h4 em { font-family: var(--bubble); text-transform: none; font-style: normal; color: #2338B8; font-size: .85em; }
+.rack-head p { margin: 0; max-width: 60ch; color: var(--soft); }
+.rack-rail { position: relative; display: flex; gap: clamp(14px, 2vw, 22px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 8px 18px; margin-top: 14px; }
+.rack-rod { position: absolute; left: 0; right: 0; top: 18px; height: 6px; min-width: 100%; width: calc(8 * 200px); border-radius: 3px; background: linear-gradient(#9A9A9A, #5C5C5C); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.hg { flex: 0 0 clamp(150px, 18vw, 200px); margin: 0; scroll-snap-align: start; transform-origin: 50% -10px; display: grid; justify-items: center; }
+html.motion .hg { animation: sway 4s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -0.5s); }
+.hg:hover { animation-duration: .9s; }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+.hg-hook { width: 58px; height: 32px; margin-top: -22px; overflow: visible; }
+.hg-hook path { fill: none; stroke: #6A6A6A; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.hg-img { width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; margin-top: -2px; box-shadow: 0 18px 24px -16px rgba(0,0,0,.55); }
+.hg-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.hg:hover .hg-img img { transform: scale(1.05); }
+.hg-tag { justify-self: end; margin: -14px 10px 0 0; position: relative; background: #F4ECDD; border: 1px solid #DCCBAE; padding: 6px 10px 6px 14px; border-radius: 3px 8px 8px 3px; font-size: .78rem; font-weight: 600; transform: rotate(-4deg); box-shadow: 0 4px 8px -4px rgba(0,0,0,.4); }
+.hg-tag::before { content: ""; position: absolute; left: 4px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #CBB896; }
+.hg-tag span { display: block; font-family: var(--mono); font-size: .54rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: #8A6A45; }
+.hg.now .hg-tag { background: #2338B8; border-color: #2338B8; color: #fff; }
+.hg.now .hg-tag span { color: #AFC0FF; }
+.rack .note a { color: inherit; }
+
+/* White paper: linen, eucalyptus, the clinic */
+#health { --pink: #4F8A72; --pink-lt: #B8D8C8; --accent: #3C6B58; --blush: #DCEADF; --card: #F7F3EC; --line: #DCD5C8; }
+#health .hook { background: #1C2B26; }
+#health .hook::before { background: radial-gradient(60% 70% at 0% 100%, rgba(184,216,200,.25), transparent 60%); }
+#health .rc-row.x span { text-decoration-color: #C2327A; } #health .rc-total b, #health .rc-row.x b { color: #C2327A; }
+#health .bp-brief { background-image: repeating-linear-gradient(transparent 0 31px, rgba(79,138,114,.18) 31px 32px); padding-top: 34px; }
+.clip { position: absolute; top: -2px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 0 0 10px 10px; background: linear-gradient(#B8BEC2, #7E868B); box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+.clip::after { content: ""; position: absolute; left: 50%; top: 6px; width: 30px; height: 8px; margin-left: -15px; border-radius: 4px; background: #F7F3EC; }
+#health .bp-num { background: #4F8A72; border-color: #4F8A72; }
+#health .bp-insight { background: #1C2B26; border-color: #1C2B26; }
+.ins-ecg { position: absolute; left: 0; right: 0; bottom: 8px; width: 100%; height: 34px; opacity: .45; }
+.ins-ecg path { fill: none; stroke: #B8D8C8; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+html.motion #health .brief.in .ins-ecg path, html.motion #health .brief.done .ins-ecg path { animation: ecgdraw 2.4s ease-out .3s forwards, ecgloop 4s linear 2.8s infinite; }
+html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
+@keyframes ecgdraw { to { stroke-dashoffset: 0; } }
+@keyframes ecgloop { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+#health .bp-idea { background: #DCEADF; border-color: #DCEADF; }
+.rx { position: absolute; right: 18px; top: 6px; font-family: Georgia, serif; font-size: 3.6rem; color: #4F8A72; opacity: .3; }
+#health .bp-img { background: #E9E2D6; }
+.bandage { position: absolute; z-index: 3; top: 18px; right: -18px; width: 120px; height: 30px; border-radius: 15px; transform: rotate(35deg); background: radial-gradient(circle, rgba(140,100,70,.25) 1px, transparent 1.5px) 0 0 / 6px 6px, #E7C9A9; box-shadow: 0 4px 8px -4px rgba(0,0,0,.4); }
+.bandage::after { content: ""; position: absolute; left: 38px; right: 38px; top: 6px; bottom: 6px; border-radius: 4px; background: #F3E3D0; }
+#health .bp-mine { border-color: #4F8A72; }
+#health .req-env { background: #DCEADF; } #health .req-flap { background: #C9DFD1; } #health .req-stamp { background: #3C6B58; }
+@media (prefers-reduced-motion: reduce) { .hg, .kn-wave path { animation: none !important; } }
 </style>
 
 <!-- reusable drawings -->
@@ -1565,12 +1666,13 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 </div>
 
 </div>
+<svg class="kn-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q50 0 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 T900 20 T1000 20 T1100 20 T1200 20"/><path d="M0 32 Q50 12 100 32 T200 32 T300 32 T400 32 T500 32 T600 32 T700 32 T800 32 T900 32 T1000 32 T1100 32 T1200 32"/></svg>
 <div class="brief reveal" aria-label="Case brief">
 <div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Win first-time luxury travelers for a resort most of them have <em>never heard of.</em></p><p class="bp-s">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · team of 5 · Fall 2026</p></div>
-<div class="bp bp-num"><span class="bp-l">The gap</span><b class="bp-n">25%</b><p>of first-time prospects knew Kona Village existed.</p></div>
+<div class="bp bp-num"><span class="tag-hole" aria-hidden="true"></span><span class="bp-l">The gap</span><b class="bp-n">25%</b><p>of first-time prospects knew Kona Village existed.</p></div>
 <div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">Guests don't trust the view. They trust what they can <em>check.</em></p><p class="bp-s"><b>55%</b> said a short video of a typical day would raise their booking confidence.</p></div>
 <div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Show the stay.</p><ul><li>Guest-led <i>#ADayAtKonaVillage</i></li><li>A playbook of five service moments</li><li>“Beyond the Screen” with HIFF</li></ul></div>
-<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/kona-rec-1.jpg" alt="Recommendation 1 slide: guest content moodboard and activity calendar" loading="lazy"></div>
+<div class="bp bp-img"><span class="bp-l">Greetings from Kona</span><span class="pc-stamp" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M20 40V18M20 18c-6-8-14-8-18-4 6-1 11 1 18 4zm0 0c6-8 14-8 18-4-6-1-11 1-18 4zm0 0c-3-9-1-15 4-18-1 6-3 11-4 18zm0 0c3-9 1-15-4-18 1 6 3 11 4 18z"/></svg></span><span class="pc-post" aria-hidden="true">KAILUA-KONA · HI</span><img src="img/kona-rec-1.jpg" alt="Recommendation 1 slide: guest content moodboard and activity calendar" loading="lazy"></div>
 <div class="bp bp-mine"><span class="bp-l">My part</span><p>Research with the team. <b>Recommendations on my own:</b> every visual made with AI, and the film festival partnership was my idea.</p></div>
 <div class="bp bp-method"><span class="bp-l">How we got there</span><ol><li><b>163</b> reviews coded</li><li><b>11</b> blind interviews</li><li><b>30</b> qualified survey respondents</li><li><b>5 → 3</b> findings into moves</li></ol></div>
 </div>
@@ -1648,7 +1750,7 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 </ol>
 <p class="hk-stat"><b>50%+</b> of Burberry's sales were coming from outlets.</p>
 </div>
-<div class="hk-fan" aria-label="Six of the pages I designed"><img src="img/burberry-page-1.jpg" alt="Home page I designed" loading="lazy" style="--i:0"><img src="img/burberry-page-2.jpg" alt="About page I designed" loading="lazy" style="--i:1"><img src="img/burberry-page-3.jpg" alt="Heritage page I designed" loading="lazy" style="--i:2"><img src="img/burberry-page-8.jpg" alt="Vision page I designed" loading="lazy" style="--i:3"><img src="img/burberry-page-9.jpg" alt="Sustainability page I designed" loading="lazy" style="--i:4"><img src="img/burberry-page-6.jpg" alt="Campaign page I designed" loading="lazy" style="--i:5"></div>
+<div class="hk-fan" aria-label="Heritage pieces and new-direction runway looks"><img src="img/bb-trench.jpg" alt="The trench" loading="lazy" style="--i:0"><img src="img/bb-check.jpg" alt="The check" loading="lazy" style="--i:1"><img src="img/bb-scarf.jpg" alt="The scarf" loading="lazy" style="--i:2"><img src="img/bb-look1.jpg" alt="Runway, knight blue" loading="lazy" style="--i:3"><img src="img/bb-look3.jpg" alt="Runway, the blanket" loading="lazy" style="--i:4"><img src="img/bb-look4.jpg" alt="Runway, check reworked" loading="lazy" style="--i:5"></div>
 </div>
 <div class="case-top reveal">
 <div>
@@ -1662,30 +1764,14 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 <div class="bp bp-num"><span class="bp-l">The problem</span><b class="bp-n">50%+</b><p>of Burberry's sales were coming from outlets: sold on discount, not desire.</p></div>
 <div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">This generation respects heritage when it feels <em>personal,</em> not when it's behind glass.</p><p class="bp-s">Audience: 18–30, lapsed Burberry fans, and Bottega fans who followed Daniel Lee.</p></div>
 <div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Rewritten Heritage.</p><ul><li>The trench and the check as raw material for self-expression</li><li>Creator collaborations and craft-led drops</li><li>Short-form, social-first storytelling</li></ul></div>
-<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/burberry-infographic.jpg" alt="Infographic: How Burberry Can Win Back Gen Z" loading="lazy" style="object-position:top"></div>
+<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/bb-look1.jpg" alt="Runway look in knight blue, the new direction" loading="lazy" style="object-position:center 30%"></div>
 <div class="bp bp-mine"><span class="bp-l">My part</span><p><b>The strategic angle</b> behind the whole project, <b>6 of the 10 pages</b> on the site, and the infographic.</p></div>
 <div class="bp bp-method"><span class="bp-l">What we shipped</span><ol class="plain"><li>A live Wix site</li><li>An original podcast</li><li>Press kit, blog and video</li><li>A 20–30 minute pitch</li></ol></div>
 </div>
-<div class="split solo">
-
-<figure class="reveal">
-<div class="frame"><img alt="Infographic titled 'How Burberry Can Win Back Gen Z', covering the challenge, Gen Z statistics, four solutions, and expected impact." height="1675" src="img/burberry-infographic.jpg" width="1100"/></div>
-<figcaption>How Burberry Can Win Back Gen Z · designed by me · product imagery is AI-generated concept art</figcaption>
-</figure>
-</div>
-<div class="gallery reveal">
-<div class="gallery-head"><span class="mono">Pages I designed</span><span class="mono">Scroll →</span></div>
-<p class="gallery-note">A preview of the pages I designed. The rest are on the live site or on request.</p>
-<div aria-label="Screenshots of the pages I designed" class="rail-x" role="region" tabindex="0">
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Home · Reconnecting heritage with the future" loading="lazy" src="img/burberry-page-1.jpg"/></div><figcaption><span>01</span>Home · Reconnecting heritage with the future</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: About · Heritage, reimagined for a new generation" loading="lazy" src="img/burberry-page-2.jpg"/></div><figcaption><span>02</span>About · Heritage, reimagined for a new generation</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Heritage, refocused" loading="lazy" src="img/burberry-page-3.jpg"/></div><figcaption><span>03</span>Heritage, refocused</figcaption></figure>
-<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Four pillars: identity, storytelling, digital, culture" loading="lazy" src="img/burberry-page-8.jpg"/></div><figcaption><span>04</span>Four pillars: identity, storytelling, digital, culture</figcaption></figure>
-<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Sustainability · Trench, scarf and materials for tomorrow" loading="lazy" src="img/burberry-page-9.jpg"/></div><figcaption><span>05</span>Sustainability · Trench, scarf and materials for tomorrow</figcaption></figure>
-<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Core icons" loading="lazy" src="img/burberry-page-4.jpg"/></div><figcaption><span>06</span>Core icons</figcaption></figure>
-<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Transformations" loading="lazy" src="img/burberry-page-5.jpg"/></div><figcaption><span>07</span>Transformations</figcaption></figure>
-<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Campaign page · Campaign archive" loading="lazy" src="img/burberry-page-6.jpg"/></div><figcaption><span>08</span>Campaign page · Campaign archive</figcaption></figure>
-</div>
+<div class="rack reveal">
+<div class="rack-head"><span class="mono">The story my pages tell</span><h4>Heritage <em>→ rewritten</em></h4><p>Four icons the brand is built on, and the new direction under Daniel Lee. My pages walk a visitor from one rail to the other.</p></div>
+<div class="rack-rail" role="region" aria-label="Garment rail: heritage pieces and runway looks" tabindex="0"><span class="rack-rod" aria-hidden="true"></span><figure class="hg" style="--d:0"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-trench.jpg" alt="Then: The trench" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The trench</figcaption></figure><figure class="hg" style="--d:1"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-check.jpg" alt="Then: The check" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The check</figcaption></figure><figure class="hg" style="--d:2"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-scarf.jpg" alt="Then: The scarf" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The scarf</figcaption></figure><figure class="hg" style="--d:3"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-coat.jpg" alt="Then: The coat" loading="lazy"></div><figcaption class="hg-tag"><span>Then</span>The coat</figcaption></figure><figure class="hg now" style="--d:4"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look1.jpg" alt="Now: Knight blue" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Knight blue</figcaption></figure><figure class="hg now" style="--d:5"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look2.jpg" alt="Now: Check, rescaled" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Check, rescaled</figcaption></figure><figure class="hg now" style="--d:6"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look3.jpg" alt="Now: The blanket" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>The blanket</figcaption></figure><figure class="hg now" style="--d:7"><svg class="hg-hook" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 2c5 0 7 4 4 7l-4 4v4M30 17 4 32h52z"/></svg><div class="hg-img"><img src="img/bb-look4.jpg" alt="Now: Check, reworn" loading="lazy"></div><figcaption class="hg-tag"><span>Now</span>Check, reworn</figcaption></figure></div>
+<p class="note">Imagery as used on the class site; product shots are concept imagery. Burberry is a trademark of its owner; student work, not affiliated. <a href="https://yuhsuanliu64.wixsite.com/burberry" target="_blank" rel="noopener">Live site ↗</a></p>
 </div>
 <div class="req reveal">
 <div class="req-env" aria-hidden="true"><span class="req-flap"></span><span class="req-stamp">ON<br>REQUEST</span></div>
@@ -2316,11 +2402,11 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 
 </div>
 <div class="brief reveal" aria-label="Case brief">
-<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Make readers care about a workforce they <em>never think about.</em></p><p class="bp-s">White paper and presentation · solo · April 2026 · 19 sources incl. BLS, AMTA, ABMP</p></div>
+<div class="bp bp-brief"><span class="clip" aria-hidden="true"></span><span class="bp-l">Intake · the brief</span><p class="bp-t">Make readers care about a workforce they <em>never think about.</em></p><p class="bp-s">White paper and presentation · solo · April 2026 · 19 sources incl. BLS, AMTA, ABMP</p></div>
 <div class="bp bp-num"><span class="bp-l">The tension</span><b class="bp-n">15%</b><p>projected job growth for massage therapists, 2024–2034: five times the average.</p></div>
-<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">A license proves the skill. It doesn't <em>protect the person.</em></p><p class="bp-s"><b>70–73%</b> are self-employed, with no employer health insurance, workers' comp or sick leave.</p></div>
-<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Licensed ≠ Protected.</p><ul><li>The whole argument in three words</li><li>Fixes at three levels: workplace, policy, advocacy</li></ul></div>
-<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/ph-01.jpg" alt="Title slide of the Licensed ≠ Protected presentation" loading="lazy"></div>
+<div class="bp bp-insight"><svg class="ins-ecg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 26h150l10-18 12 30 10-24 8 12h210"/></svg><span class="bp-l">The insight</span><p class="bp-t">A license proves the skill. It doesn't <em>protect the person.</em></p><p class="bp-s"><b>70–73%</b> are self-employed, with no employer health insurance, workers' comp or sick leave.</p></div>
+<div class="bp bp-idea"><span class="rx" aria-hidden="true">℞</span><span class="bp-l">The idea</span><p class="bp-big">Licensed ≠ Protected.</p><ul><li>The whole argument in three words</li><li>Fixes at three levels: workplace, policy, advocacy</li></ul></div>
+<div class="bp bp-img"><span class="bandage" aria-hidden="true"></span><span class="bp-l">The work</span><img src="img/ph-01.jpg" alt="Title slide of the Licensed ≠ Protected presentation" loading="lazy"></div>
 <div class="bp bp-mine"><span class="bp-l">Where marketing comes in</span><p>A <b>consumer awareness campaign</b> modeled on fair-trade coffee, and a <b>“Massage Therapist Day”</b> to build visibility.</p></div>
 <div class="bp bp-method"><span class="bp-l">Why a white paper</span><ol class="plain"><li>A classic marketing format</li><li>Builds authority</li><li>Wins clients</li><li>Persuades in long form</li></ol></div>
 </div>
