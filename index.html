@@ -1833,6 +1833,13 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 .room.runway .flash { display: none; }
 @media (prefers-reduced-motion: reduce) { .room.runway .model, .room.runway .leg, .room.runway .arm, .room.runway .upper { animation: none; } .room.runway .model { transform: scale(.94); } }
 
+
+/* patch remove button */
+.patch .p-x { position: absolute; top: -9px; right: -11px; width: 18px; height: 18px; padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: #2338B8; color: #fff; font: 600 13px/15px var(--body, sans-serif); text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.3); opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .2s, transform .2s; }
+.patch.sel .p-x { opacity: 1; transform: scale(1); pointer-events: auto; }
+.patch .p-x:hover, .patch .p-x:focus-visible { background: #C2327A; outline: 0; }
+.patch.grab .p-x, .room.runway .patch .p-x { display: none; }
+@media (pointer: coarse) { .patch .p-x { width: 24px; height: 24px; top: -13px; right: -15px; font-size: 16px; line-height: 21px; } }
 /* ===== runway v3: side seating, front photographers, fixed-position shutter lights ===== */
 .rw-stage { z-index: 1; background: radial-gradient(ellipse at 50% 13%, #5b5354, transparent 57%), linear-gradient(#221d24, #0f0d12 62%); transition: opacity .45s ease; }
 .room.runway .spot { opacity: 0; }
@@ -2484,7 +2491,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <div><span>Model</span><button data-g="f" class="on">Woman</button><button data-g="m">Man</button></div>
 <div><span>Coat</span><button data-k="coat" data-v="trench" class="on">Trench</button><button data-k="coat" data-v="blue">Knight blue</button><button data-k="coat" data-v="grey">Car coat</button></div>
 <div><span>Scarf</span><button data-k="scarf" data-v="check" class="on">Check</button><button data-k="scarf" data-v="blue">Blue</button><button data-k="scarf" data-v="cream">Cream</button><button data-k="scarf" data-v="none">None</button></div>
-<div><span>Extras</span><button data-t="hat">Hat</button><button data-t="glasses">Shades</button><button data-t="bag">Bag</button><button data-clearp>Clear patches</button></div>
+<div><span>Extras</span><button data-t="hat">Hat</button><button data-t="glasses">Shades</button><button data-t="bag">Bag</button><button data-clearp>Remove all patches</button></div>
 </div>
 <button type="button" class="walk" id="walk">Walk the runway <i aria-hidden="true">→</i></button>
 </div>
@@ -4026,12 +4033,20 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
       const d = doll.getBoundingClientRect(), r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       el.classList.toggle('on-model', cx > d.left + d.width * .2 && cx < d.right - d.width * .2 && cy > d.top + d.height * .15 && cy < d.bottom - d.height * .05);
     }
+    function removePatch(el) {
+      if (room.classList.contains('runway')) return;
+      el.remove(); if (sel === el) select(pbox.lastElementChild);
+    }
     function makePatch(name) {
       if (pbox.children.length >= 5) pbox.firstElementChild.remove();
       const el = document.createElement('div'); el.className = 'patch'; el.dataset.shape = shape; el.dataset.name = name; el.dataset.scale = size.value;
       el.style.left = (5 + pbox.children.length * 2) + '%'; el.style.top = (6 + pbox.children.length * 6) + '%'; setW(el);
       el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Name patch ' + name + ', drag to place'); el.tabIndex = 0;
-      el.appendChild(patchSVG(name, shape)); pbox.appendChild(el); drag(el); select(el);
+      el.appendChild(patchSVG(name, shape));
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'p-x'; x.setAttribute('aria-label', 'Remove patch ' + name); x.innerHTML = '&times;';
+      x.addEventListener('pointerdown', e => e.stopPropagation());
+      x.addEventListener('click', e => { e.stopPropagation(); removePatch(el); });
+      el.appendChild(x); pbox.appendChild(el); drag(el); select(el);
       el.classList.add('new'); setTimeout(() => el.classList.remove('new'), 700); hint.classList.add('on');
     }
     function drag(el) {
@@ -4044,7 +4059,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
       });
       const up = () => { if (!el.classList.contains('grab')) return; el.classList.remove('grab'); onModel(el); if (moved) pop(); };
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      el.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); el.style.left = (parseFloat(el.style.left) + k[0]) + '%'; el.style.top = (parseFloat(el.style.top) + k[1]) + '%'; onModel(el); });
+      el.addEventListener('keydown', e => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const nx = el.nextElementSibling || el.previousElementSibling; removePatch(el); if (nx) nx.focus(); return; } const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); el.style.left = (parseFloat(el.style.left) + k[0]) + '%'; el.style.top = (parseFloat(el.style.top) + k[1]) + '%'; onModel(el); });
     }
     size.addEventListener('input', () => { if (!sel) return; sel.dataset.scale = size.value; setW(sel); onModel(sel); });
     function sew(name) {
