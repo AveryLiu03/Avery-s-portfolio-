@@ -1,0 +1,30 @@
+# Avery Liu — Portfolio site (handoff for an AI editor)
+
+Live: https://averyliu03.github.io/Avery-s-portfolio-/  
+Repo: github.com/AveryLiu03/Avery-s-portfolio- (branch `main`, GitHub Pages serves the repo root)
+
+## Files
+- `index.html` — the whole site: CSS in `<style>`, HTML, and several `<script>` blocks at the end. No build step, no framework.
+- `img/` — all images. `docs/` — PDFs linked from the site.
+- To preview: open `index.html` in a browser (fonts load from Google Fonts).
+
+## How the page works
+- One HTML file acting as a multi-page site. Each page is a `<div class="view" id="...">` (or `<main id="home">`); a hash router shows one at a time with a page-cut transition (`data-fx` picks the effect).
+- Two "cuts" switch on the home page: **Marketer's Cut** (Marketing, Content, White Paper) and **Director's Cut** (On Set, Photography, Sound Design, Production Design, Film & TV Analysis). Order lives in the `CUTS` object in the engine script. Nav items carry `data-only="marketing|directors"`. Share links: `#marketing-cut`, `#directors-cut`.
+- All motion is off under `prefers-reduced-motion` (the `motion` class on `<html>`).
+- CSS has been appended in layers over time; later rules override earlier ones. Search for a section comment (e.g. `/* ===== atelier`) before editing.
+
+## Pages (ids)
+home · aboutv (About + "The toolkit" skills) · strategy (Marketing: `#kona`, `#burberry`) · content (Xiaohongshu pet account `#rednote`, with Diudiu the walking dog) · healthv (White paper `#health`) · filmv (On Set: BPI, `#lock`, `#checkmate`) · photov · soundv · designv · analysisv · contact
+
+## Marketing case studies (most recent work)
+- **Kona Village** (`#kona`): editorial spread; a sticky scroll scene `.sc-ig` = a day of Instagram Stories (sky changes sunrise→night, stories advance with scroll, posting-plan list); "What we found" five research findings; recommendation slides; one "on request" line.
+- **Burberry** (`#burberry`): editorial spread; `.sc-burb.sc-box` Heritage→Rewritten curtain; **Atelier** (`#atelier`): sewing machine sews a name into an embroidered patch (4 shapes, size slider), drag it onto a model (woman/man, coats, scarves, extras), then "Walk the runway" (perspective catwalk, photographers, soft synthesized sound).
+- **White paper** (`#health`): receipt print hook, "Licensed = protected" strike-through scroll scene.
+
+## Content rules (from Avery)
+- Copy in English; tone confident, warm, concise, professional (no chatty jokes in text).
+- Never invent numbers, results or details. Kona: research was done by the whole team of five; recommendations, all AI visuals and the film-festival (HIFF) idea are Avery's.
+- Show previews only; full decks/reports are "on request" (mailto ayhliu03@gmail.com).
+- No brand logos/mascots drawn; Burberry/Kona imagery is labeled as class concept work.
+- Must work on phone and desktop.
