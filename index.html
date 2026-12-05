@@ -1451,6 +1451,29 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 .onreq a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .onreq a:hover { text-decoration: underline; }
 @media (max-width: 520px) { .onreq { flex-wrap: wrap; } .onreq-dots { display: none; } }
+
+/* ===== one small trick per case ===== */
+/* Kona: the sun crosses the sky as you read; the photo moves into golden hour */
+.sun { position: absolute; left: 0; top: 14%; width: 30%; z-index: 1; }
+.sun svg { width: 100%; overflow: visible; }
+.sun-arc { fill: none; stroke: #0E5C5C; stroke-width: 1.2; stroke-dasharray: 3 6; opacity: .55; }
+.sun line { stroke: #0E5C5C; stroke-width: 1; opacity: .5; }
+.sun-dot { fill: #E8604C; filter: drop-shadow(0 0 10px rgba(232,96,76,.7)); }
+.sun-t { display: block; margin-top: 8px; font-family: var(--body); font-weight: 800; letter-spacing: -.03em; font-size: 1.5rem; color: #0E5C5C; }
+.sun-l { display: block; font-size: .74rem; color: var(--soft); }
+.ed-kona .ed-img { --gh: 0; }
+.ed-kona .ed-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,170,90,.55), rgba(190,70,110,.45)); mix-blend-mode: soft-light; opacity: var(--gh); }
+.ed-kona .ed-img img { filter: saturate(calc(.85 + var(--gh) * .4)) brightness(calc(1.08 - var(--gh) * .12)); }
+@media (max-width: 760px) { .sun { position: relative; width: 70%; margin-bottom: 14px; } }
+/* Burberry: your cursor sews a seam */
+#burberry { position: relative; }
+.stitch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+/* White paper: the equals sign gets struck through */
+.neq { position: relative; display: inline-block; }
+.neq svg { position: absolute; left: -6%; top: 6%; width: 112%; height: 88%; overflow: visible; }
+.neq line { stroke: currentColor; stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s cubic-bezier(.6,0,.2,1); }
+.ed-health.struck .neq line { stroke-dashoffset: 0; }
+html:not(.motion) .neq line { stroke-dashoffset: 0; transition: none; }
 </style>
 
 <!-- reusable drawings -->
@@ -1734,8 +1757,7 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 <div class="ed ed-kona reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">01 / 03</span><span class="ed-tl">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · Fall 2026</span></div>
-<div class="ed-hero"><figure class="ed-img"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation" loading="lazy"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure><h3 class="ed-word" aria-label="Show the stay.">Show<br>the stay.</h3></div>
-<p class="ed-note hand n-kona">the idea I'm proudest of: a film festival at a resort. of course the film kid suggested that.</p>
+<div class="ed-hero"><div class="sun" aria-hidden="true"><svg viewBox="0 0 300 160"><path class="sun-arc" d="M10 150 A140 140 0 0 1 290 150"/><line x1="0" y1="150" x2="300" y2="150"/><circle class="sun-dot" r="11" cx="10" cy="150"/></svg><span class="sun-t">Sunrise</span><span class="sun-l">A day at the resort</span></div><figure class="ed-img"><img src="img/ed-kona.jpg" alt="AI concept image I made: an evening screening at the resort, from the film festival recommendation" loading="lazy"><figcaption>Concept image I made with AI for “Beyond the Screen”</figcaption></figure><h3 class="ed-word" aria-label="Show the stay.">Show<br>the stay.</h3></div>
 <div class="ed-cols"><div><span>The gap</span><b>25%</b><p>of first-time prospects knew Kona Village existed.</p></div><div><span>The proof</span><b>55%</b><p>said a typical-day video would raise booking confidence.</p></div><div><span>The message</span><b>48%</b><p>picked a concrete service moment over the word “service.”</p></div><div><span>The idea</span><b>3 moves</b><p>guest-led content, a service playbook, a film festival partnership.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Win first-time luxury travelers for a resort most of them have never heard of.</p></div><div class="ed-row"><b>The insight</b><p>Guests don't trust the view. They trust what they can check.</p></div><div class="ed-row"><b>My part</b><p>In it from the first meeting to the final pitch: research design, review coding, interviews, the survey and the findings, all with my team of five. For the final presentation I took the recommendations, made every visual in them with AI, and brought the film festival partnership idea.</p></div><div class="ed-row"><b>How we got there</b><p>163 reviews coded · 11 blind interviews · 30 qualified survey respondents · 5 findings into 3 moves.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 01</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -1813,10 +1835,10 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 <div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
 </div>
+<canvas class="stitch" id="stitch" aria-hidden="true"></canvas>
 <div class="ed ed-burberry reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">02 / 03</span><span class="ed-tl">Brand revival concept · Emerson College, Online Content &amp; Strategy · team of 5</span></div>
 <div class="ed-hero"><div class="ed-pair"><figure class="ed-img"><img src="img/bb-trench.jpg" alt="The trench" loading="lazy"><figcaption>Then · the trench</figcaption></figure><figure class="ed-img"><img src="img/bb-look1.jpg" alt="Runway look in knight blue" loading="lazy"><figcaption>Now · knight blue</figcaption></figure></div><h3 class="ed-word" aria-label="Rewritten heritage.">Rewritten<br>heritage.</h3></div>
-<p class="ed-note hand n-burb">this was my pitch to the team. Daniel Lee had done it once, so why not twice?</p>
 <div class="ed-cols"><div><span>Heritage</span><b>Craft</b><p>170 years of the trench and the check.</p></div><div><span>Problem</span><b>50%+</b><p>of sales came from outlets: discount, not desire.</p></div><div><span>Opening</span><b>Daniel Lee</b><p>the director who made Bottega Veneta young again.</p></div><div><span>Audience</span><b>18–30</b><p>plus lapsed fans and Bottega followers.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Pick a struggling brand. Build the site that brings it back.</p></div><div class="ed-row"><b>The insight</b><p>This generation respects heritage when it feels personal, not when it's behind glass.</p></div><div class="ed-row"><b>My part</b><p>The strategic angle behind the whole project, 6 of the 10 pages on the site, and the infographic.</p></div><div class="ed-row"><b>What we shipped</b><p>A live Wix site · an original podcast · press kit, blog and video · a 20–30 minute pitch.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 02</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -2448,8 +2470,7 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
 </div>
 <div class="ed ed-health reveal" aria-label="Case brief">
 <div class="ed-top"><span class="ed-no">03 / 03</span><span class="ed-tl">White paper and presentation · solo · April 2026 · 19 sources</span></div>
-<div class="ed-hero"><figure class="ed-img"><img src="img/ed-health.jpg" alt="A massage therapist at work, from my presentation" loading="lazy"><figcaption>From my presentation</figcaption></figure><h3 class="ed-word" aria-label="Licensed ≠ protected.">Licensed<br>≠ protected.</h3></div>
-<p class="ed-note hand n-health">wrote this one solo. it started with a friend who's a therapist and a sore wrist.</p>
+<div class="ed-hero"><figure class="ed-img"><img src="img/ed-health.jpg" alt="A massage therapist at work, from my presentation" loading="lazy"><figcaption>From my presentation</figcaption></figure><h3 class="ed-word" aria-label="Licensed, not protected.">Licensed<br><span class="neq">=<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="78" y1="8" x2="22" y2="92"/></svg></span> protected.</h3></div>
 <div class="ed-cols"><div><span>Demand</span><b>+15%</b><p>projected job growth, 2024–2034: five times the average.</p></div><div><span>Alone</span><b>70–73%</b><p>work for themselves, with no employer insurance.</p></div><div><span>Income</span><b>$30–35K</b><p>typical, before the cost of getting hurt.</p></div><div><span>Exit</span><b>3–5 yrs</b><p>is when many leave the field.</p></div></div>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>Make readers care about a workforce they never think about.</p></div><div class="ed-row"><b>The insight</b><p>A license proves the skill. It doesn't protect the person.</p></div><div class="ed-row"><b>Where marketing comes in</b><p>A consumer awareness campaign modeled on fair-trade coffee, and a “Massage Therapist Day” for visibility.</p></div><div class="ed-row"><b>Why a white paper</b><p>A classic marketing format: it builds authority, wins clients and persuades in long form.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 03</i><i>TAKE 1</i><i>A. LIU</i></span></div>
@@ -3246,5 +3267,54 @@ html:not(.motion) .ins-ecg path { stroke-dashoffset: 0; }
     catch (e) { const r = document.createRange(); r.selectNodeContents(b.closest('.req-copy').querySelector('.req-mail')); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = 'Selected, press Copy'; }
     setTimeout(() => { b.textContent = 'Copy my email'; }, 2200);
   }));
+}
+</script>
+<script>
+{
+  const motion = document.documentElement.classList.contains('motion');
+  // Kona: sun arc + golden hour, tied to how far you've read through the spread
+  const ek = document.querySelector('.ed-kona'), dot = ek && ek.querySelector('.sun-dot'), st = ek && ek.querySelector('.sun-t'), img = ek && ek.querySelector('.ed-img');
+  const labels = ['Sunrise', 'Morning', 'Midday', 'Afternoon', 'Golden hour', 'Sunset'];
+  function sun() {
+    if (!ek || !ek.offsetParent) return;
+    const r = ek.getBoundingClientRect(), vh = innerHeight;
+    let p = (vh - r.top) / (r.height + vh * .4); p = Math.max(0, Math.min(1, p));
+    if (!motion) p = .8;
+    const a = Math.PI * (1 - p), x = 150 + 140 * Math.cos(a), y = 150 - 140 * Math.sin(a);
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+    st.textContent = labels[Math.min(labels.length - 1, Math.floor(p * labels.length))];
+    img.style.setProperty('--gh', Math.max(0, (p - .35) / .65).toFixed(3));
+  }
+  addEventListener('scroll', sun, { passive: true }); addEventListener('resize', sun);
+  document.addEventListener('viewshow', () => setTimeout(sun, 50), true); setTimeout(sun, 400);
+
+  // Burberry: a knight-blue running stitch follows the cursor, then fades
+  const cv = document.getElementById('stitch'), sec = document.getElementById('burberry');
+  if (cv && sec && motion && matchMedia('(pointer: fine)').matches) {
+    const ctx = cv.getContext('2d'); let pts = [], raf = 0;
+    const size = () => { const d = devicePixelRatio || 1; cv.width = sec.clientWidth * d; cv.height = sec.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    sec.addEventListener('pointermove', e => {
+      const r = sec.getBoundingClientRect(); if (cv.width !== Math.round(sec.clientWidth * (devicePixelRatio || 1))) size();
+      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    function draw() {
+      raf = 0; const now = performance.now(); pts = pts.filter(q => now - q.t < 1400);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.setLineDash([9, 7]);
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], age = (now - b.t) / 1400;
+        ctx.strokeStyle = `rgba(35,56,184,${(1 - age) * .85})`;
+        ctx.lineDashOffset = -i * 3;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      if (pts.length) raf = requestAnimationFrame(draw);
+    }
+    addEventListener('resize', size); size();
+  }
+
+  // White paper: "=" is struck into "≠" when the headline comes into view
+  const eh = document.querySelector('.ed-health');
+  if (eh) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => eh.classList.add('struck'), 700); o.disconnect(); } }), { threshold: .4 }).observe(eh.querySelector('.ed-word'));
 }
 </script>
