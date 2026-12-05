@@ -1684,6 +1684,118 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
   .sc-ig .sc-cred, .sc-ig .sc-hint { display: none; }
 }
 @media (max-height: 700px) and (min-width: 901px) { .ig-phone { width: 250px; } }
+
+/* ===== atelier v3: compact, inside the page, runway finale ===== */
+.atelier { margin: clamp(28px, 4vw, 48px) 0 clamp(36px, 5vw, 60px); padding: 0; background: none; color: var(--ink); }
+.at-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 28px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.at-k { grid-column: 1 / -1; }
+.at-t { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.at-t em { display: inline; }
+.at-s { font-size: .92rem; color: var(--soft); }
+.at-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 3vw, 36px); margin-top: 20px; }
+.at-step { font-size: .74rem; border-bottom-color: var(--line); margin-bottom: 10px; }
+.mach { max-width: 280px; margin: 0 auto; }
+.fabric { height: 56px; }
+#sewText, #sewText2 { font-size: 46px; }
+.shapes { margin-top: 12px; } .shapes button, .wardrobe button { min-height: 36px; padding: 0 11px; font-size: .8rem; }
+.at-form { margin-top: 12px; } .at-form input, .at-form button { height: 42px; }
+.sz { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: .8rem; font-weight: 600; }
+.sz input { flex: 1; accent-color: #2338B8; height: 30px; }
+.room { aspect-ratio: auto; height: clamp(320px, 38vw, 430px); border-top: 0; border-radius: 4px; background: linear-gradient(#F7F0E3, #E9DCC4); }
+.room::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(#D9C7A6, #CDB993); }
+.model { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 96%; }
+.model .doll { position: absolute; left: 50%; bottom: 4%; height: 88%; transform: translateX(-50%); }
+.patch { width: auto; }
+.patches { z-index: 3; }
+.drag-hint { bottom: 8px; font-size: .72rem; padding: 6px 10px; }
+.wardrobe { gap: 6px; margin-top: 10px; } .wardrobe span { width: 58px; font-size: .72rem; }
+.walk { margin-top: 12px; width: 100%; min-height: 48px; border: 0; background: #2338B8; color: #fff; font: 800 1rem/1 var(--body); letter-spacing: -.01em; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.walk:hover { background: #1A2A8F; } .walk:focus-visible { outline: 3px solid #C2327A; outline-offset: 2px; }
+.walk[disabled] { opacity: .6; cursor: default; }
+/* runway mode */
+.spot, .crowd, .cams, .flash, .rw-cap { position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.spot { inset: 0; z-index: 1; background: radial-gradient(30% 70% at 50% 0%, rgba(255,250,235,.55), transparent 70%), linear-gradient(transparent 60%, rgba(255,255,255,.06)); }
+.crowd { left: 0; right: 0; bottom: 0; height: 34%; z-index: 4; background: radial-gradient(18px 20px at 6% 70%, #08080A 98%, transparent) 0 0 / 46px 100%, radial-gradient(12px 12px at 6% 40%, #08080A 98%, transparent) 0 0 / 46px 100%, radial-gradient(20px 22px at 50% 80%, #111 98%, transparent) 23px 6px / 46px 100%, radial-gradient(13px 13px at 50% 48%, #111 98%, transparent) 23px 6px / 46px 100%; }
+.cams { inset: 0; z-index: 5; }
+.cam { position: absolute; bottom: 6%; width: clamp(40px, 5vw, 56px); fill: #1A1A1E; stroke: #1A1A1E; stroke-width: 3; }
+.cam:first-child { left: 3%; } .cam:last-child { right: 3%; transform: scaleX(-1); }
+.cam .rec { fill: #E5322B; stroke: none; }
+.flash { inset: 0; z-index: 6; background: #fff; }
+.rw-cap { left: 12px; top: 12px; z-index: 7; margin: 0; padding: 6px 10px; background: rgba(0,0,0,.55); color: #fff; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; }
+.room.runway { background: radial-gradient(60% 80% at 50% 0%, #34343C, #0B0B0D); }
+.room.runway::after { background: linear-gradient(#2A2A30, #121214); }
+.room.runway .spot, .room.runway .crowd, .room.runway .cams, .room.runway .rw-cap { opacity: 1; }
+.room.runway .cam .rec { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.room.runway .model { animation: catwalk 5.2s cubic-bezier(.45,0,.4,1) forwards; }
+@keyframes catwalk {
+  0% { transform: translateY(-14%) scale(.55); }
+  10% { transform: translateY(-12%) scale(.6) rotate(-1deg); } 20% { transform: translateY(-9%) scale(.66) rotate(1deg); }
+  30% { transform: translateY(-6%) scale(.73) rotate(-1deg); } 40% { transform: translateY(-3%) scale(.8) rotate(1deg); }
+  50% { transform: translateY(-1%) scale(.88) rotate(-1deg); } 58%, 82% { transform: translateY(0) scale(.96) rotate(0); }
+  100% { transform: translateY(0) scale(.96); }
+}
+.room.runway .flash.go { animation: flash .35s ease-out; }
+@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.room.runway .patch:not(.on-model) { opacity: 0; }
+.room.runway .drag-hint { display: none; }
+@media (max-width: 820px) { .at-head { grid-template-columns: minmax(0, 1fr); } .room { height: 380px; } .mach { max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { .room.runway .model { animation: none; transform: scale(.96); } .room.runway .flash.go { animation: none; } }
+
+/* Kona: a day of Instagram Stories */
+.st-phone { width: clamp(250px, 23vw, 310px); aspect-ratio: 9 / 18.5; border-radius: 44px; background: #0F0F10; padding: 9px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.65), inset 0 0 0 2px #2A2A2E; }
+.st-scr { position: relative; height: 100%; border-radius: 35px; overflow: hidden; background: #000; color: #fff; }
+.st-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st-img.in { animation: kb 6s ease-out both; }
+@keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+.st-scr::before, .st-scr::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.st-scr::before { top: 0; height: 22%; background: linear-gradient(rgba(0,0,0,.45), transparent); }
+.st-scr::after { bottom: 0; height: 30%; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.st-bars { position: absolute; z-index: 2; top: 14px; left: 12px; right: 12px; display: flex; gap: 3px; }
+.st-bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+.st-bars b { display: block; height: 100%; width: 0; background: #fff; }
+.st-who { position: absolute; z-index: 2; top: 26px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.st-av { width: 28px; height: 28px; border-radius: 50%; padding: 1.5px; background: linear-gradient(45deg, #F7B24A, #E8604C, #C2327A); }
+.st-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1.5px solid #000; display: block; }
+.st-who i { font-style: normal; opacity: .75; }
+.st-stk { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.sk { position: absolute; color: #111; font-weight: 800; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+.sk-time { top: 19%; left: 10%; padding: 6px 12px; background: #fff; border-radius: 10px; font-family: var(--mono); font-weight: 700; font-size: 15px; transform: rotate(-6deg); }
+.sk-link { bottom: 26%; left: 50%; transform: translateX(-50%) rotate(-2deg); display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: #fff; color: #2A6FDB; font-size: 12px; white-space: nowrap; }
+.sk-link svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.sk-poll { bottom: 24%; left: 50%; width: 76%; transform: translateX(-50%); padding: 10px; border-radius: 14px; background: #fff; text-align: center; font-size: 12px; }
+.sk-poll b { display: block; margin-bottom: 8px; } .sk-poll span { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sk-poll i { font-style: normal; padding: 7px 0; border-radius: 8px; background: #F1F1F1; background-image: linear-gradient(90deg, #E8604C, #C2327A); background-clip: text; -webkit-background-clip: text; color: transparent; border: 1px solid #E5E5E5; }
+.sk-q { bottom: 24%; left: 50%; width: 74%; transform: translateX(-50%); border-radius: 14px; overflow: hidden; background: #fff; text-align: center; font-size: 12px; font-weight: 600; padding-bottom: 10px; }
+.sk-q b { display: block; padding: 8px; margin-bottom: 8px; background: linear-gradient(90deg, #E8604C, #C2327A); color: #fff; }
+.sk-count { bottom: 24%; left: 50%; width: 78%; transform: translateX(-50%) rotate(-2deg); padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #0E5C5C, #2C2A5C); color: #fff; text-align: center; font-size: 12px; }
+.sk-count b { display: block; font-size: 14px; } .sk-count i { display: block; font-style: normal; font-weight: 500; opacity: .8; font-size: 10.5px; margin: 2px 0 6px; }
+.sk-count em { font-style: normal; font-family: var(--mono); font-size: 20px; letter-spacing: .08em; }
+.st-stk.in .sk { animation: stkIn .5s cubic-bezier(.2,1.5,.4,1) both; } .st-stk.in .sk + .sk { animation-delay: .15s; }
+@keyframes stkIn { from { opacity: 0; scale: .6; } }
+.st-cap { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 62px; margin: 0; font-size: 15px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.st-reply { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.st-reply span { flex: 1; padding: 9px 14px; border: 1px solid rgba(255,255,255,.7); border-radius: 99px; opacity: .9; }
+.st-reply svg { width: 22px; fill: none; stroke: #fff; stroke-width: 1.8; }
+.st-nav { position: absolute; z-index: 3; top: 15%; bottom: 20%; width: 40%; border: 0; background: transparent; cursor: pointer; }
+.st-nav.prev { left: 0; } .st-nav.next { right: 0; }
+.st-nav:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.st-plan { justify-self: start; width: min(280px, 100%); background: rgba(255,255,255,.86); color: #1A1A1A; border-radius: 18px; padding: 16px 16px 10px; box-shadow: 0 30px 60px -36px rgba(0,0,0,.5); backdrop-filter: blur(6px); }
+.st-plan-h { display: block; font-size: .72rem; font-weight: 700; color: #0E5C5C; padding-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,.12); }
+.st-plan ol { list-style: none; margin: 0; padding: 0; }
+.st-plan li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; padding: 7px 0; font-size: .8rem; border-bottom: 1px solid rgba(0,0,0,.06); cursor: pointer; opacity: .55; transition: opacity .3s; }
+.st-plan li span { font-family: var(--mono); font-size: .66rem; padding-top: 2px; }
+.st-plan li.done { opacity: .8; } .st-plan li.done span::after { content: " ✓"; color: #0E5C5C; }
+.st-plan li.on { opacity: 1; font-weight: 700; } .st-plan li.on span { color: #E8604C; }
+@media (max-width: 900px) {
+  .st-phone { width: min(66vw, 290px); align-self: start; }
+  .st-plan { display: none; }
+}
+/* Burberry curtain scene: smaller */
+.sc-burb { height: 190vh; }
+.cur figure { height: min(40vh, 360px); }
+.cur-word { font-size: clamp(3rem, 13vw, 11rem); }
+.patch.sel { outline: 1.5px dashed #2338B8; outline-offset: 4px; } .room.runway .patch.sel { outline: 0; }
 </style>
 
 <!-- reusable drawings -->
@@ -1973,29 +2085,22 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <div class="ig-copy">
 <p class="sc-time" aria-hidden="true"><span>7:00 AM</span><b>Sunrise</b></p>
 <h3 class="sc-word">Show<br>the stay.</h3>
-<p class="ig-lede">Rec 1 as a shoppable feed: every guest moment tags the activity, service or event behind it.</p>
+<p class="ig-lede">Rec 1 as a day of Stories: post the stay as it happens, every frame linked to the activity behind it.</p>
 </div>
-<div class="ig-phone" aria-label="Concept shoppable feed for #ADayAtKonaVillage">
-<div class="ig-scr">
-<div class="ig-top"><b>#ADayAtKonaVillage</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></div>
-<div class="ig-prof"><span class="ig-av"><img src="img/day-5.jpg" alt=""></span><div><b>9</b><i>moments</i></div><div><b>3</b><i>recs</i></div><div><b>24h</b><i>one stay</i></div></div>
-<p class="ig-bio"><b>A day at Kona Village</b>Guest stories, reposted with permission · concept</p>
-<div class="ig-hl"><span><i style="background-image:url(img/day-0.jpg)"></i>Morning</span><span><i style="background-image:url(img/day-4.jpg)"></i>Ocean</span><span><i style="background-image:url(img/day-3.jpg)"></i>Culture</span><span><i style="background-image:url(img/ed-kona.jpg)"></i>Evening</span></div>
-<div class="ig-tabs"><span>Posts</span><span class="on">Shop the stay</span></div>
-<div class="ig-grid"><button type="button" class="ig-t" data-i="0" aria-label="7:00 AM Sunrise from the hale"><img src="img/day-0.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="1" aria-label="8:00 AM In-villa breakfast"><img src="img/day-1.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="2" aria-label="9:30 AM Room details, shown honestly"><img src="img/day-2.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="3" aria-label="10:30 AM Lei-making with a local host"><img src="img/day-3.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="4" aria-label="2:30 PM In the ocean"><img src="img/day-4.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="5" aria-label="5:00 PM Golden hour at the pool"><img src="img/day-5.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="6" aria-label="7:00 PM Dinner and sunset cocktails"><img src="img/day-6.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="7" aria-label="9:00 PM Evening turndown"><img src="img/day-7.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button><button type="button" class="ig-t" data-i="8" aria-label="9:30 PM Under the stars, on screen"><img src="img/ed-kona.jpg" alt="" loading="lazy"><svg class="ig-bag" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg></button></div>
-</div>
-</div>
-<div class="ig-sheet" aria-live="polite">
-<div class="ig-sh-img"><img id="igImg" src="img/day-0.jpg" alt=""></div>
-<div class="ig-sh-b">
-<span class="ig-kind" id="igKind">On the activity calendar · 7:00 AM</span>
-<p class="ig-cap" id="igCap"><b>7:00 AM</b> Sunrise from the hale</p>
-<div class="ig-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-1 10H6zM7.5 7a2.5 2.5 0 0 1 5 0"/></svg><span id="igName">Sunrise Yoga</span></div>
-<button type="button" class="ig-add" id="igAdd">Add to my stay</button>
+<div class="st-phone" aria-label="Concept Instagram Stories for #ADayAtKonaVillage">
+<div class="st-scr">
+<img class="st-img" id="stImg" src="img/day-0.jpg" alt="">
+<div class="st-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="st-who"><span class="st-av"><img src="img/day-5.jpg" alt=""></span><b>#ADayAtKonaVillage</b><i id="stAgo">7:00 AM</i></div>
+<div class="st-stk" id="stStk"></div>
+<p class="st-cap" id="stCap">Sunrise from the hale</p>
+<div class="st-reply"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+<button type="button" class="st-nav prev" aria-label="Previous story"></button><button type="button" class="st-nav next" aria-label="Next story"></button>
 </div>
 </div>
+<div class="st-plan"><span class="st-plan-h">Posting plan · one day</span><ol><li data-i="0"><span>7:00 AM</span>Sunrise from the hale</li><li data-i="1"><span>8:00 AM</span>Breakfast on the lanai</li><li data-i="2"><span>9:30 AM</span>The villa, shown honestly</li><li data-i="3"><span>10:30 AM</span>Lei-making with a local host</li><li data-i="4"><span>2:30 PM</span>Into the ocean</li><li data-i="5"><span>5:00 PM</span>Golden hour at the pool</li><li data-i="6"><span>7:00 PM</span>Dinner, sunset, cocktails</li><li data-i="7"><span>9:00 PM</span>The turndown</li><li data-i="8"><span>9:30 PM</span>Under the stars, on screen</li></ol></div>
 <p class="sc-hint" aria-hidden="true">scroll through a day ↓</p>
-<p class="sc-cred">Concept feed for Recommendation 1 · imagery made by me with AI · not an official Kona Village account</p>
+<p class="sc-cred">Concept Stories for Recommendation 1 · imagery made by me with AI · not an official Kona Village account</p>
 </div>
 </div>
 <div class="ed-cols"><div><span>Online reviews</span><b>163</b><p>coded by theme across Kona Village and Four Seasons Hualālai.</p></div><div><span>Depth interviews</span><b>11</b><p>luxury travelers, blind to the brand names.</p></div><div><span>Survey</span><b>113 → 30</b><p>responses screened down to qualified luxury travelers.</p></div><div><span>Output</span><b>5 → 3</b><p>findings that became three testable recommendations.</p></div></div>
@@ -2062,15 +2167,10 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <section class="case" data-scene="SC 02 · Burberry" id="burberry">
 <div class="wrap">
 <div class="atelier reveal" id="atelier">
-<div class="at-head">
-<span class="at-k">The idea, try it on</span>
-<h3 class="at-t">Rewritten Heritage <em>is self-expression.</em></h3>
-<p class="at-s">The campaign treats the trench and the check as raw material, not museum pieces. So: sew a name patch, drag it onto the look, and style the rest.</p>
-</div>
+<div class="at-head"><span class="at-k">The idea, try it on</span><h3 class="at-t">Rewritten Heritage <em>is self-expression.</em></h3><p class="at-s">The campaign treats the trench and the check as raw material. Sew a name patch, place it on the look, style the rest, then send it down the runway.</p></div>
 <div class="at-grid">
-<!-- sewing machine -->
 <div class="at-sew">
-<span class="at-step">01 · The sewing room</span>
+<span class="at-step">01 · Sew</span>
 <svg class="mach" id="mach" viewBox="0 0 420 260" aria-hidden="true">
   <rect x="20" y="214" width="380" height="26" rx="8" fill="#2A2A2E"/>
   <path d="M40 214V112c0-30 18-48 48-48h230c30 0 48 18 48 48v34h-42v-26c0-10-6-16-16-16H112c-10 0-16 6-16 16v94z" fill="#F3ECDF" stroke="#2A2A2E" stroke-width="3"/>
@@ -2084,14 +2184,15 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 </svg>
 <div class="fabric" aria-live="polite"><div class="fab-strip"><svg class="fab-svg" id="fabSvg" viewBox="0 0 600 70" preserveAspectRatio="xMinYMid meet"><defs><clipPath id="sewClip"><rect id="sewRect" x="0" y="0" width="0" height="70"/></clipPath></defs><path d="M0 8H600M0 62H600" stroke="#8A6A45" stroke-width="1.2" stroke-dasharray="5 5" opacity=".6"/><g clip-path="url(#sewClip)"><text id="sewText" class="emb" x="18" y="50">Avery</text><text id="sewText2" class="emb-hi" x="17.4" y="49.4">Avery</text></g></svg></div></div>
 <div class="shapes" id="shapes"><span>Patch shape</span><button type="button" data-shape="label" class="on">Label</button><button type="button" data-shape="round">Round</button><button type="button" data-shape="heart">Heart</button><button type="button" data-shape="shield">Crest</button></div>
-<form class="at-form" id="sewForm"><label for="sewName">Your name, in thread</label><div><input id="sewName" maxlength="12" autocomplete="off" placeholder="Type a name" value=""><button type="submit">Sew it</button></div></form>
+<form class="at-form" id="sewForm"><label for="sewName">Name, in thread</label><div><input id="sewName" maxlength="12" autocomplete="off" placeholder="Type a name"><button type="submit">Sew it</button></div></form>
+<label class="sz" for="patchSize"><span>Patch size</span><input type="range" id="patchSize" min="40" max="160" value="100"></label>
 </div>
-<!-- fitting room -->
 <div class="at-fit">
-<span class="at-step">02 · The fitting room</span>
+<span class="at-step">02 · Style, then walk</span>
 <div class="room" id="room" data-bg="studio">
-<div class="curtain l"></div><div class="curtain r"></div><div class="patches" id="patches"></div><p class="drag-hint" id="dragHint">Drag your patch onto the look</p>
-<svg class="doll" id="doll" viewBox="0 0 200 300" data-g="f" data-coat="trench" data-scarf="check" data-hat="none" data-bag="none" data-glasses="off">
+<div class="spot" aria-hidden="true"></div>
+<div class="crowd" aria-hidden="true"></div>
+<div class="model" id="model"><svg class="doll" id="doll" viewBox="0 0 200 300" data-g="f" data-coat="trench" data-scarf="check" data-hat="none" data-bag="none" data-glasses="off">
   <defs>
     <pattern id="ckp" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#D9BF95"/><rect x="0" y="8" width="20" height="3" fill="#2A2420" opacity=".55"/><rect x="8" y="0" width="3" height="20" fill="#2A2420" opacity=".55"/><rect x="0" y="15" width="20" height="1.2" fill="#fff" opacity=".7"/><rect x="15" y="0" width="1.2" height="20" fill="#fff" opacity=".7"/></pattern>
     <pattern id="ckb" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#2338B8"/><rect x="0" y="9" width="22" height="4" fill="#fff" opacity=".85"/><rect x="9" y="0" width="4" height="22" fill="#fff" opacity=".85"/></pattern>
@@ -2125,20 +2226,23 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
   <g class="acc a-hat"><path d="M62 44c4-22 20-32 38-32s34 10 38 32z" fill="#C9A36E"/><path d="M50 46c20-8 80-8 100 0-4 6-96 6-100 0z" fill="#A9844F"/></g>
   <g class="acc a-glasses"><rect x="78" y="60" width="18" height="12" rx="5" fill="#111"/><rect x="104" y="60" width="18" height="12" rx="5" fill="#111"/><path d="M96 65h8" stroke="#111" stroke-width="2.4"/></g>
   <g class="acc a-bag"><path d="M142 176c0-10 18-10 18 0" fill="none" stroke="#5A4128" stroke-width="3"/><rect x="136" y="176" width="30" height="24" rx="4" fill="#2338B8"/><rect x="136" y="184" width="30" height="3" fill="#F3ECDF" opacity=".8"/></g>
-  <g id="stickers"></g>
-</svg>
+  
+</svg><div class="patches" id="patches"></div></div>
+<div class="cams" aria-hidden="true"><svg class="cam" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width="34" height="22" rx="4"/><path d="M42 26l12-6v22l-12-6z"/><circle cx="18" cy="15" r="6"/><circle cx="32" cy="15" r="6"/><path d="M25 42l-9 18M25 42l9 18M25 42v18"/><circle class="rec" cx="14" cy="26" r="2.6"/></svg><svg class="cam" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width="34" height="22" rx="4"/><path d="M42 26l12-6v22l-12-6z"/><circle cx="18" cy="15" r="6"/><circle cx="32" cy="15" r="6"/><path d="M25 42l-9 18M25 42l9 18M25 42v18"/><circle class="rec" cx="14" cy="26" r="2.6"/></svg></div>
+<div class="flash" aria-hidden="true"></div>
+<p class="drag-hint" id="dragHint">Drag the patch onto the coat</p>
+<p class="rw-cap" id="rwCap" aria-live="polite"></p>
 </div>
 <div class="wardrobe" id="wardrobe">
 <div><span>Model</span><button data-g="f" class="on">Woman</button><button data-g="m">Man</button></div>
-<div><span>Coat</span><button data-k="coat" data-v="trench" class="on">Heritage trench</button><button data-k="coat" data-v="blue">Knight blue</button><button data-k="coat" data-v="grey">Car coat</button><button data-k="coat" data-v="none">None</button></div>
-<div><span>Scarf</span><button data-k="scarf" data-v="check" class="on">Camel check</button><button data-k="scarf" data-v="blue">Knight blue</button><button data-k="scarf" data-v="cream">Cream</button><button data-k="scarf" data-v="none">None</button></div>
-<div><span>Extras</span><button data-t="hat">Bucket hat</button><button data-t="glasses">Sunglasses</button><button data-t="bag">Bag</button></div>
-<div><span>Decorate</span><button data-st="♥">♥</button><button data-st="★">★</button><button data-st="✿">✿</button><button data-st="✦">✦</button><button data-clear>Clear stickers</button><button data-clearp>Clear patches</button></div>
-<div><span>Backdrop</span><button data-bg="studio" class="on">Studio</button><button data-bg="runway">Runway</button><button data-bg="rain">London rain</button></div>
+<div><span>Coat</span><button data-k="coat" data-v="trench" class="on">Trench</button><button data-k="coat" data-v="blue">Knight blue</button><button data-k="coat" data-v="grey">Car coat</button></div>
+<div><span>Scarf</span><button data-k="scarf" data-v="check" class="on">Check</button><button data-k="scarf" data-v="blue">Blue</button><button data-k="scarf" data-v="cream">Cream</button><button data-k="scarf" data-v="none">None</button></div>
+<div><span>Extras</span><button data-t="hat">Hat</button><button data-t="glasses">Shades</button><button data-t="bag">Bag</button><button data-clearp>Clear patches</button></div>
+</div>
+<button type="button" class="walk" id="walk">Walk the runway <i aria-hidden="true">→</i></button>
 </div>
 </div>
-</div>
-<p class="at-note">An original illustration in the spirit of the campaign, drawn for this portfolio. Not Burberry artwork.</p>
+<p class="at-note">An original illustration in the spirit of the campaign. Not Burberry artwork. Sound plays only when you press Walk.</p>
 </div>
 
 
@@ -3614,6 +3718,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
     sc.style.setProperty('--gold', Math.max(0, 1 - Math.abs(p - .65) / .25).toFixed(3));
     sc.style.setProperty('--night', Math.max(0, (p - .8) / .2).toFixed(3));
     const l = LAB[Math.round(f)] || LAB[0], el = sc.querySelector('.sc-time');
+    if (sc.classList.contains('sc-ig')) el.dataset.k = l[1];
     if (el.dataset.k !== l[1]) { el.dataset.k = l[1]; el.firstElementChild.textContent = l[0]; el.lastElementChild.textContent = l[1]; }
     sc.querySelector('.scene-in').style.color = p > .55 ? '#fff' : '#0B3B3E';
     if (window.__igTick) window.__igTick(p);
@@ -3646,109 +3751,145 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 {
   const doll = document.getElementById('doll'); if (doll) {
     const NS = 'http://www.w3.org/2000/svg';
-    const room = document.getElementById('room'), mach = document.getElementById('mach'), pbox = document.getElementById('patches'), hint = document.getElementById('dragHint');
-    const form = document.getElementById('sewForm'), input = document.getElementById('sewName');
+    const room = document.getElementById('room'), model = document.getElementById('model'), mach = document.getElementById('mach'), pbox = document.getElementById('patches'), hint = document.getElementById('dragHint');
+    const form = document.getElementById('sewForm'), input = document.getElementById('sewName'), size = document.getElementById('patchSize');
     const t1 = document.getElementById('sewText'), t2 = document.getElementById('sewText2'), sewRect = document.getElementById('sewRect');
+    const walkBtn = document.getElementById('walk'), cap = document.getElementById('rwCap'), flash = room.querySelector('.flash');
     const still = !document.documentElement.classList.contains('motion');
-    let shape = 'label', sewing = false, last = null, uid = 0;
+    let shape = 'label', sewing = false, sel = null, uid = 0, zTop = 1;
     const pop = () => { doll.classList.remove('pop'); void doll.getBoundingClientRect(); doll.classList.add('pop'); };
     const SH = {
-      label: { vb: [0, 0, 170, 70], w: 34, d: 'M8 4h154a5 5 0 0 1 5 5v52a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z', ty: 44, room: 128 },
-      round: { vb: [0, 0, 120, 120], w: 24, d: 'M60 4a56 56 0 1 1 0 112a56 56 0 1 1 0-112z', ty: 68, room: 84 },
-      heart: { vb: [0, 0, 130, 118], w: 26, d: 'M65 112C30 88 4 66 4 38 4 18 20 4 38 4c12 0 22 6 27 16C70 10 80 4 92 4c18 0 34 14 34 34 0 28-26 50-61 74z', ty: 58, room: 76 },
-      shield: { vb: [0, 0, 110, 128], w: 23, d: 'M55 4l48 14v40c0 32-20 54-48 66C27 112 7 90 7 58V18z', ty: 66, room: 74 }
+      label: { vb: [0, 0, 170, 70], w: 15, d: 'M8 4h154a5 5 0 0 1 5 5v52a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z', ty: 44, room: 128 },
+      round: { vb: [0, 0, 120, 120], w: 10, d: 'M60 4a56 56 0 1 1 0 112a56 56 0 1 1 0-112z', ty: 68, room: 84 },
+      heart: { vb: [0, 0, 130, 118], w: 11, d: 'M65 112C30 88 4 66 4 38 4 18 20 4 38 4c12 0 22 6 27 16C70 10 80 4 92 4c18 0 34 14 34 34 0 28-26 50-61 74z', ty: 58, room: 76 },
+      shield: { vb: [0, 0, 110, 128], w: 9.5, d: 'M55 4l48 14v40c0 32-20 54-48 66C27 112 7 90 7 58V18z', ty: 66, room: 74 }
     };
+    const clean = n => n.replace(/[&<>"]/g, '');
     function patchSVG(name, kind) {
-      const S = SH[kind], id = 'tw' + (++uid), [x, y, w, h] = S.vb, cx = w / 2, cy = h / 2;
-      const fs = Math.min(kind === 'label' ? 40 : 34, S.room / Math.max(2.6, name.length * .52));
+      const S = SH[kind], id = 'tw' + (++uid), w = S.vb[2], h = S.vb[3], cx = w / 2, cy = h / 2;
+      const fs = Math.min(kind === 'label' ? 40 : 34, S.room / Math.max(2.6, name.length * .52)), n = clean(name);
       const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', S.vb.join(' '));
-      sv.innerHTML = `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F4ECDC"/><rect width="1.4" height="5" fill="#E3D5BC"/></pattern></defs>
-        <path d="${S.d}" fill="url(#${id})"/>
-        <path d="${S.d}" fill="none" stroke="#2338B8" stroke-width="7" stroke-dasharray="1.1 .9" stroke-linejoin="round"/>
-        <path d="${S.d}" fill="none" stroke="#1A2A8F" stroke-width="1.2" stroke-dasharray="4 3" transform="translate(${cx} ${cy}) scale(.84) translate(${-cx} ${-cy})"/>
-        <text x="${cx}" y="${S.ty}" text-anchor="middle" font-size="${fs.toFixed(1)}" class="emb">${name.replace(/[&<>]/g, '')}</text>
-        <text x="${cx - .5}" y="${S.ty - .5}" text-anchor="middle" font-size="${fs.toFixed(1)}" class="emb-hi">${name.replace(/[&<>]/g, '')}</text>`;
+      sv.innerHTML = `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F4ECDC"/><rect width="1.4" height="5" fill="#E3D5BC"/></pattern></defs><path d="${S.d}" fill="url(#${id})"/><path d="${S.d}" fill="none" stroke="#2338B8" stroke-width="7" stroke-dasharray="1.1 .9" stroke-linejoin="round"/><path d="${S.d}" fill="none" stroke="#1A2A8F" stroke-width="1.2" stroke-dasharray="4 3" transform="translate(${cx} ${cy}) scale(.84) translate(${-cx} ${-cy})"/><text x="${cx}" y="${S.ty}" text-anchor="middle" font-size="${fs.toFixed(1)}" class="emb">${n}</text><text x="${cx - .5}" y="${S.ty - .5}" text-anchor="middle" font-size="${fs.toFixed(1)}" class="emb-hi">${n}</text>`;
       return sv;
+    }
+    const setW = el => { el.style.width = (SH[el.dataset.shape].w * el.dataset.scale / 100) + '%'; };
+    function select(el) { sel = el; pbox.querySelectorAll('.patch').forEach(x => x.classList.toggle('sel', x === el)); if (el) size.value = el.dataset.scale; }
+    function onModel(el) {
+      const d = doll.getBoundingClientRect(), r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      el.classList.toggle('on-model', cx > d.left + d.width * .2 && cx < d.right - d.width * .2 && cy > d.top + d.height * .15 && cy < d.bottom - d.height * .05);
     }
     function makePatch(name) {
       if (pbox.children.length >= 5) pbox.firstElementChild.remove();
-      const el = document.createElement('div'); el.className = 'patch'; el.dataset.shape = shape; el.dataset.name = name;
-      el.style.width = SH[shape].w + '%'; el.style.left = (6 + pbox.children.length * 3) + '%'; el.style.top = (6 + pbox.children.length * 4) + '%';
+      const el = document.createElement('div'); el.className = 'patch'; el.dataset.shape = shape; el.dataset.name = name; el.dataset.scale = size.value;
+      el.style.left = (5 + pbox.children.length * 2) + '%'; el.style.top = (6 + pbox.children.length * 6) + '%'; setW(el);
       el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Name patch ' + name + ', drag to place'); el.tabIndex = 0;
-      el.appendChild(patchSVG(name, shape)); pbox.appendChild(el); last = el; drag(el);
-      el.classList.add('new'); setTimeout(() => el.classList.remove('new'), 700);
-      hint.classList.add('on');
+      el.appendChild(patchSVG(name, shape)); pbox.appendChild(el); drag(el); select(el);
+      el.classList.add('new'); setTimeout(() => el.classList.remove('new'), 700); hint.classList.add('on');
     }
     function drag(el) {
-      let sx, sy, ox, oy, rr;
-      el.addEventListener('pointerdown', e => {
-        e.preventDefault(); el.setPointerCapture(e.pointerId); rr = room.getBoundingClientRect();
-        sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; el.classList.add('grab'); pbox.appendChild(el); last = el; hint.classList.remove('on');
-      });
+      let sx, sy, ox, oy, rr, moved;
+      el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); rr = model.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; el.classList.add('grab'); el.style.zIndex = ++zTop; select(el); hint.classList.remove('on'); moved = false; });
       el.addEventListener('pointermove', e => {
-        if (!el.classList.contains('grab')) return;
-        const x = Math.max(-el.offsetWidth * .3, Math.min(rr.width - el.offsetWidth * .7, ox + e.clientX - sx));
-        const y = Math.max(0, Math.min(rr.height - el.offsetHeight * .7, oy + e.clientY - sy));
+        if (!el.classList.contains('grab')) return; moved = true;
+        const x = Math.max(0, Math.min(rr.width - el.offsetWidth, ox + e.clientX - sx)), y = Math.max(0, Math.min(rr.height - el.offsetHeight, oy + e.clientY - sy));
         el.style.left = (x / rr.width * 100) + '%'; el.style.top = (y / rr.height * 100) + '%';
       });
-      const up = () => { if (el.classList.contains('grab')) { el.classList.remove('grab'); pop(); } };
+      const up = () => { if (!el.classList.contains('grab')) return; el.classList.remove('grab'); onModel(el); if (moved) pop(); };
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      el.addEventListener('keydown', e => { const k = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key]; if (!k) return; e.preventDefault(); el.style.left = (parseFloat(el.style.left) + k[0]) + '%'; el.style.top = (parseFloat(el.style.top) + k[1]) + '%'; });
+      el.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); el.style.left = (parseFloat(el.style.left) + k[0]) + '%'; el.style.top = (parseFloat(el.style.top) + k[1]) + '%'; onModel(el); });
     }
-    function sew(name, quiet) {
+    size.addEventListener('input', () => { if (!sel) return; sel.dataset.scale = size.value; setW(sel); onModel(sel); });
+    function sew(name) {
       name = (name || '').trim().slice(0, 12) || 'Avery';
       t1.textContent = t2.textContent = name;
       const w = Math.min(600, t1.getBBox().width + 40);
       sewing = true; form.querySelector('button').disabled = true; mach.classList.add('sewing');
       const dur = still ? 0 : 600 + name.length * 200, t0 = performance.now();
       (function step(now) {
-        const k = dur ? Math.min(1, (now - t0) / dur) : 1;
-        sewRect.setAttribute('width', (w * k).toFixed(1));
-        if (k < 1) requestAnimationFrame(step);
-        else { mach.classList.remove('sewing'); sewing = false; form.querySelector('button').disabled = false; makePatch(name); }
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1; sewRect.setAttribute('width', (w * k).toFixed(1));
+        if (k < 1) requestAnimationFrame(step); else { mach.classList.remove('sewing'); sewing = false; form.querySelector('button').disabled = false; makePatch(name); }
       })(performance.now());
     }
     form.addEventListener('submit', e => { e.preventDefault(); if (!sewing) sew(input.value); });
     document.getElementById('shapes').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; shape = b.dataset.shape;
       b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      if (last) { const n = last.dataset.name; last.dataset.shape = shape; last.style.width = SH[shape].w + '%'; last.replaceChild(patchSVG(n, shape), last.firstElementChild); }
+      if (sel) { sel.dataset.shape = shape; setW(sel); sel.replaceChild(patchSVG(sel.dataset.name, shape), sel.firstElementChild); onModel(sel); }
     });
     new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); setTimeout(() => sew('Avery'), 400); } }), { threshold: .35 }).observe(mach);
     document.getElementById('wardrobe').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
+      const b = e.target.closest('button'); if (!b || room.classList.contains('runway')) return;
       if (b.dataset.g) { doll.dataset.g = b.dataset.g; b.parentElement.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('on', x === b)); pop(); }
       else if (b.dataset.k) { doll.dataset[b.dataset.k] = b.dataset.v; b.parentElement.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === b)); pop(); }
       else if (b.dataset.t) { const on = doll.dataset[b.dataset.t] !== 'on'; doll.dataset[b.dataset.t] = on ? 'on' : 'off'; b.classList.toggle('on', on); pop(); }
-      else if (b.dataset.st) {
-        const g = document.getElementById('stickers'), t = document.createElementNS(NS, 'text');
-        t.textContent = b.dataset.st; t.setAttribute('x', (64 + Math.random() * 72).toFixed(0)); t.setAttribute('y', (120 + Math.random() * 110).toFixed(0));
-        t.setAttribute('fill', ['#2338B8', '#C2327A', '#F3ECDF', '#C9A36E'][Math.floor(Math.random() * 4)]);
-        t.addEventListener('click', () => t.remove()); g.appendChild(t); pop();
-      }
-      else if (b.hasAttribute('data-clear')) document.getElementById('stickers').innerHTML = '';
-      else if (b.hasAttribute('data-clearp')) { pbox.innerHTML = ''; last = null; }
-      else if (b.dataset.bg) { room.dataset.bg = b.dataset.bg; b.parentElement.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('on', x === b)); }
+      else if (b.hasAttribute('data-clearp')) { pbox.innerHTML = ''; sel = null; }
+    });
+    // runway: lights, cameras, applause (synthesized, only on click)
+    let ac = null;
+    function cheer() {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+        const now = ac.currentTime, len = 4.2, sr = ac.sampleRate, buf = ac.createBuffer(1, sr * len, sr), d = buf.getChannelData(0);
+        for (let i = 0; i < 520; i++) { // hand claps
+          const t = Math.random() * (len - .1), env = Math.min(1, t / .6) * Math.min(1, (len - t) / 1.2), st = Math.floor(t * sr), n = Math.floor(sr * .02);
+          for (let j = 0; j < n; j++) d[st + j] += (Math.random() * 2 - 1) * Math.exp(-j / (sr * .004)) * .5 * env;
+        }
+        for (let i = 0; i < d.length; i++) d[i] += (Math.random() * 2 - 1) * .05 * Math.min(1, i / (sr * .5)) * Math.min(1, (d.length - i) / (sr * 1.2)); // crowd bed
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .6;
+        const g = ac.createGain(); g.gain.value = .55; src.connect(bp).connect(g).connect(ac.destination); src.start(now);
+        [[.9, 1800, 2600], [1.6, 1500, 2300]].forEach(([t, f0, f1]) => { // two "woo" whistles
+          const o = ac.createOscillator(), og = ac.createGain(); o.type = 'sine';
+          o.frequency.setValueAtTime(f0, now + t); o.frequency.exponentialRampToValueAtTime(f1, now + t + .25); o.frequency.exponentialRampToValueAtTime(f0 * .9, now + t + .55);
+          og.gain.setValueAtTime(0, now + t); og.gain.linearRampToValueAtTime(.06, now + t + .05); og.gain.linearRampToValueAtTime(0, now + t + .6);
+          o.connect(og).connect(ac.destination); o.start(now + t); o.stop(now + t + .65);
+        });
+      } catch (e) {}
+    }
+    walkBtn.addEventListener('click', () => {
+      if (room.classList.contains('runway')) { room.classList.remove('runway'); walkBtn.innerHTML = 'Walk the runway <i aria-hidden="true">→</i>'; cap.textContent = ''; return; }
+      pbox.querySelectorAll('.patch').forEach(onModel);
+      const names = [...pbox.querySelectorAll('.patch.on-model')].map(p => p.dataset.name);
+      room.classList.remove('runway'); void room.offsetWidth; room.classList.add('runway');
+      cap.textContent = 'REC ● LOOK 01' + (names.length ? ' · ' + names[0].toUpperCase() : '');
+      walkBtn.innerHTML = 'Back to the fitting room'; walkBtn.disabled = true; setTimeout(() => { walkBtn.disabled = false; }, 2000);
+      cheer();
+      if (!still) [1.6, 2.1, 2.5, 3.0, 3.3, 3.9, 4.4].forEach(t => setTimeout(() => { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }, t * 1000));
     });
   }
 }
 </script>
 <script>
 {
-  const P = [["day-0", "7:00 AM", "Sunrise from the hale", "cal", "Sunrise Yoga · 7:00 AM", "On the activity calendar"], ["day-1", "8:00 AM", "In-villa breakfast", "cal", "Island Garden Tour · 9:00 AM", "On the activity calendar"], ["day-2", "9:30 AM", "Room details, shown honestly", "svc", "Personalized villa arrival", "Service moment · guest playbook"], ["day-3", "10:30 AM", "Lei-making with a local host", "cal", "Lei-Making Workshop · 10:00 AM", "On the activity calendar"], ["day-4", "2:30 PM", "In the ocean", "cal", "Snorkel Excursion · 8:00 AM", "On the activity calendar"], ["day-5", "5:00 PM", "Golden hour at the pool", "cal", "Sunset ʻUkulele Session · 5:30 PM", "On the activity calendar"], ["day-6", "7:00 PM", "Dinner and sunset cocktails", "cal", "Local Chefs Tasting · 6:00 PM", "On the activity calendar"], ["day-7", "9:00 PM", "Evening turndown", "svc", "A thoughtful turndown", "Service moment · guest playbook"], ["ed-kona", "9:30 PM", "Under the stars, on screen", "hiff", "Beyond the Screen", "Film festival partnership · pilot"]];
+  const P = [["day-0", "7:00 AM", "Sunrise from the hale", "link", "Sunrise Yoga · 7:00 AM"], ["day-1", "8:00 AM", "Breakfast on the lanai", "q", "What would you order?"], ["day-2", "9:30 AM", "The villa, shown honestly", "link", "Guest Experience Playbook"], ["day-3", "10:30 AM", "Lei-making with a local host", "link", "Lei-Making Workshop · 10:00 AM"], ["day-4", "2:30 PM", "Into the ocean", "poll", "Snorkel|Paddle"], ["day-5", "5:00 PM", "Golden hour at the pool", "link", "Sunset ʻUkulele · 5:30 PM"], ["day-6", "7:00 PM", "Dinner, sunset, cocktails", "link", "Local Chefs Tasting · 6:00 PM"], ["day-7", "9:00 PM", "The turndown", "link", "A thoughtful turndown"], ["ed-kona", "9:30 PM", "Under the stars, on screen", "count", "Beyond the Screen"]];
   const sc = document.querySelector('.sc-ig'); if (sc) {
-    const img = document.getElementById('igImg'), kind = document.getElementById('igKind'), cap = document.getElementById('igCap'), name = document.getElementById('igName'), add = document.getElementById('igAdd'), sheet = sc.querySelector('.ig-sheet');
-    const added = new Set(); let cur = -1, manual = 0;
-    function show(i) {
-      if (i === cur) return; cur = i; const q = P[i];
-      sc.querySelectorAll('.ig-t').forEach((t, k) => t.classList.toggle('on', k === i));
-      sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap');
-      img.src = 'img/' + q[0] + '.jpg'; kind.textContent = q[5]; cap.innerHTML = '<b>' + q[1] + '</b> ' + q[2]; name.textContent = q[4];
-      sheet.dataset.k = q[3]; add.textContent = added.has(i) ? 'Added to my stay ✓' : 'Add to my stay'; add.classList.toggle('done', added.has(i));
+    const img = document.getElementById('stImg'), stk = document.getElementById('stStk'), cap = document.getElementById('stCap'), ago = document.getElementById('stAgo');
+    const bars = sc.querySelectorAll('.st-bars i'), plan = sc.querySelectorAll('.st-plan li');
+    const LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    let cur = -1, frac = 0, manual = 0;
+    function sticker(q) {
+      const [f, t, c, k, x] = q;
+      if (k === 'link') return '<span class="sk sk-link">' + LINK + x + '</span>';
+      if (k === 'poll') { const [a, b] = x.split('|'); return '<span class="sk sk-poll"><b>Which first?</b><span><i>' + a + '</i><i>' + b + '</i></span></span>'; }
+      if (k === 'q') return '<span class="sk sk-q"><b>Ask the guest</b>' + x + '</span>';
+      return '<span class="sk sk-count"><b>' + x + '</b><i>Tonight · film festival pilot</i><em>21 : 30</em></span>';
     }
-    sc.querySelectorAll('.ig-t').forEach(t => t.addEventListener('click', () => { manual = performance.now(); show(+t.dataset.i); }));
-    add.addEventListener('click', () => { if (added.has(cur)) added.delete(cur); else added.add(cur); add.textContent = added.has(cur) ? 'Added to my stay ✓' : 'Add to my stay'; add.classList.toggle('done', added.has(cur)); });
-    window.__igTick = p => { if (performance.now() - manual > 2500) show(Math.min(P.length - 1, Math.floor(p * P.length * .999))); };
+    function show(i) {
+      if (i !== cur) {
+        cur = i; const q = P[i];
+        img.src = 'img/' + q[0] + '.jpg'; ago.textContent = q[1]; cap.textContent = q[2];
+        stk.innerHTML = '<span class="sk sk-time">' + q[1] + '</span>' + sticker(q);
+        stk.classList.remove('in'); void stk.offsetWidth; stk.classList.add('in');
+        img.classList.remove('in'); void img.offsetWidth; img.classList.add('in');
+        plan.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
+        const tl = sc.querySelector('.sc-time'); tl.firstElementChild.textContent = q[1]; tl.lastElementChild.textContent = ['Sunrise','Morning','Morning','Late morning','Afternoon','Golden hour','Sunset','Evening','Night'][i];
+      }
+      bars.forEach((b, k) => b.firstChild.style.width = (k < i ? 100 : k > i ? 0 : frac * 100) + '%');
+    }
+    sc.querySelector('.st-nav.next').addEventListener('click', () => { manual = performance.now(); frac = 1; show(Math.min(P.length - 1, cur + 1)); });
+    sc.querySelector('.st-nav.prev').addEventListener('click', () => { manual = performance.now(); frac = 1; show(Math.max(0, cur - 1)); });
+    plan.forEach(li => li.addEventListener('click', () => { manual = performance.now(); frac = 1; show(+li.dataset.i); }));
+    window.__igTick = p => { if (performance.now() - manual < 2500) return; const f = Math.min(P.length - .001, p * P.length); frac = f % 1; show(Math.floor(f)); };
     show(0);
   }
 }
