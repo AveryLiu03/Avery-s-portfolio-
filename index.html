@@ -1209,6 +1209,81 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 .rc-total b { font-family: var(--body); font-weight: 800; font-size: 1.05rem; color: #C2327A; }
 @media (max-width: 820px) { .hk-wp { grid-template-columns: minmax(0, 1fr); } .hk-receipt { height: 540px; } }
 @media (prefers-reduced-motion: reduce) { .hook *, .hook *::before { transition: none !important; } .rc-paper { transform: none; } .hk-pitch li { opacity: 1; transform: none; } .hk-fan img { transform: translateX(-50%) rotate(calc((var(--i) - 2.5) * 11deg)); } }
+
+/* ===== case brief: one board, read in ten seconds ===== */
+.brief { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 12px; margin: 28px 0 clamp(36px, 5vw, 56px); }
+.bp { position: relative; border-radius: 22px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; overflow: hidden; transition: transform .35s cubic-bezier(.2,1.3,.4,1); }
+.bp:hover { transform: translateY(-3px); }
+.bp-l { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.bp p { margin: 0; line-height: 1.5; }
+.bp-t { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1; }
+.bp-t em { font-family: var(--bubble); text-transform: none; font-style: normal; color: var(--pink); font-size: .85em; }
+.bp-s { font-size: .86rem; color: var(--soft); margin-top: auto !important; }
+.bp-s b { color: var(--ink); }
+.bp-brief { grid-column: span 4; }
+.bp-num { grid-column: span 2; background: var(--pink); border-color: var(--pink); color: #fff; justify-content: flex-end; }
+.bp-num .bp-l { color: #fff; opacity: .85; }
+.bp-n { font-family: var(--display); font-weight: 400; font-size: clamp(3.6rem, 8vw, 6rem); line-height: .85; }
+.bp-num p { font-size: .92rem; }
+.bp-insight { grid-column: span 3; background: var(--ink); border-color: var(--ink); color: #F4EFE8; }
+.bp-insight .bp-l { color: var(--pink-lt); }
+.bp-insight .bp-s { color: #BDB3A8; } .bp-insight .bp-s b { color: #fff; }
+.bp-idea { grid-column: span 3; background: var(--blush); border-color: var(--blush); }
+.bp-big { font-family: var(--bubble); color: var(--accent); font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1; transform: rotate(-2deg); transform-origin: left; }
+.bp ul, .bp ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .92rem; }
+.bp-idea li::before { content: "→ "; color: var(--accent); font-weight: 700; }
+.bp-img { grid-column: span 3; grid-row: span 2; padding: 0; border: 0; background: var(--ink); }
+.bp-img .bp-l { position: absolute; z-index: 2; top: 14px; left: 16px; background: rgba(21,21,21,.75); color: #fff; padding: 5px 10px; border-radius: 99px; }
+.bp-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.bp-img:hover img { transform: scale(1.04); }
+.bp-mine { grid-column: span 3; border: 2px dashed var(--pink); background: transparent; }
+.bp-mine p { font-size: 1.02rem; }
+.bp-mine b { background: linear-gradient(transparent 60%, var(--blush) 60%); }
+.bp-method { grid-column: span 3; }
+.bp-method ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.bp-method li { font-size: .88rem; color: var(--soft); }
+.bp-method li b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--ink); }
+@media (max-width: 900px) { .brief { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bp { grid-column: span 2 !important; } .bp-num { grid-column: span 1 !important; } .bp-img { grid-row: span 1; min-height: 220px; } }
+@media (max-width: 560px) { .brief { grid-template-columns: minmax(0, 1fr); } .bp, .bp-num { grid-column: span 1 !important; } }
+@media (prefers-reduced-motion: reduce) { .bp, .bp-img img { transition: none; } }
+
+/* ===== preview, not the whole file ===== */
+.frame.locked { position: relative; overflow: hidden; }
+.frame.locked img { filter: blur(14px) saturate(.7); transform: scale(1.06); }
+.frame.locked .lk { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(21,21,21,.18); }
+.frame.locked .lk b { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; font-size: 1.3rem; color: var(--accent); border: 3px solid var(--accent); border-radius: 8px; padding: 6px 14px; transform: rotate(-8deg); background: rgba(251,248,242,.85); box-shadow: 0 6px 18px -10px rgba(0,0,0,.6); }
+/* watermark on every preview in the marketing cases */
+#kona .frame:not(.locked), #burberry .frame:not(.locked), #health .frame:not(.locked), .bp-img { position: relative; }
+#kona .frame:not(.locked)::after, #burberry .frame:not(.locked)::after, #health .frame:not(.locked)::after, .bp-img::after { content: "© Avery Liu · portfolio preview"; position: absolute; right: 10px; bottom: 8px; z-index: 3; font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; color: rgba(255,255,255,.92); background: rgba(21,21,21,.55); padding: 4px 8px; border-radius: 99px; pointer-events: none; }
+#kona img, #burberry img, #health img { -webkit-user-drag: none; user-select: none; }
+/* the request envelope */
+.req { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 4vw, 40px); align-items: center; margin-top: clamp(32px, 5vw, 52px); padding: clamp(22px, 3.4vw, 36px); border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+.req-env { position: relative; width: 150px; aspect-ratio: 4 / 3; border-radius: 8px; background: #F2D8E4; box-shadow: 0 16px 28px -18px rgba(120,20,70,.6); transform: rotate(-4deg); transition: transform .4s cubic-bezier(.2,1.3,.4,1); }
+.req-env::before { content: ""; position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(155deg, transparent 49.5%, #E7BFD1 50%) , linear-gradient(205deg, transparent 49.5%, #EBC7D7 50%); }
+.req-flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: #EAC2D5; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .5s ease; z-index: 1; }
+.req-stamp { position: absolute; z-index: 2; right: -14px; bottom: -12px; width: 62px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--display); font-size: .62rem; line-height: 1; color: #fff; background: var(--accent); border: 3px dotted #fff; transform: rotate(12deg); }
+.req:hover .req-env { transform: rotate(0deg) translateY(-4px); }
+.req:hover .req-flap { transform: rotateX(160deg); }
+.req-copy h4 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1; margin: 6px 0 10px; }
+.req-copy .mono { font-size: .62rem; color: var(--accent); }
+.req-copy ul { margin: 0 0 16px; padding-left: 18px; color: var(--soft); line-height: 1.6; }
+.req-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.req-go, .req-copy-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 99px; font: 600 .95rem/1 var(--body); text-decoration: none; cursor: pointer; }
+.req-go { background: var(--accent); color: #fff; border: 0; }
+.req-go:hover { background: var(--pink); }
+.req-copy-btn { background: none; border: 1.5px solid var(--ink); color: var(--ink); }
+.req-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.req-mail { margin: 10px 0 0; font-family: var(--mono); font-size: .7rem; color: var(--soft); }
+@media (max-width: 600px) { .req { grid-template-columns: minmax(0, 1fr); } .req-env { width: 120px; } }
+/* the right-click nudge */
+.nudge { position: fixed; z-index: 99; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: #F4EFE8; padding: 12px 18px; border-radius: 14px; font-size: .92rem; box-shadow: 0 16px 30px -16px rgba(0,0,0,.6); transition: opacity .25s, transform .35s cubic-bezier(.2,1.3,.4,1); max-width: calc(100vw - 32px); }
+.nudge.on { opacity: 1; transform: translate(-50%, 0); }
+.nudge b { font-family: var(--hand); font-weight: 400; font-size: 1.25rem; color: var(--pink-lt); margin-right: 6px; }
+/* tighter brief tweaks */
+.bp-img { min-height: 260px; }
+.bp-img img { position: absolute; inset: 0; }
+.bp-method ol.plain li { font-size: .95rem; color: var(--ink); }
+.bp-method ol.plain li::before { content: "✦ "; color: var(--pink); }
 </style>
 
 <!-- reusable drawings -->
@@ -1488,14 +1563,17 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 <span class="mono">Case study · Audience research → recommendations</span>
 <h3>Show guests what a stay is <em>actually like</em></h3>
 </div>
-<p class="sum">Kona Village and Four Seasons Hualālai share a coast, a price point and a cultural story, and guests describe them almost the same way. Our team of five ran the whole study together, from reviews to interviews to a survey, to learn what wins a first-time guest. Then I built the recommendations on my own: three testable moves, every visual made with AI, including a film festival partnership that was my idea.</p>
+
 </div>
-<dl class="meta reveal">
-<div><dt>Brand</dt><dd>Kona Village, A Rosewood Resort</dd></div>
-<div><dt>Where</dt><dd>USC Annenberg, DSM 550 Analytics and Research Methodology</dd></div>
-<div><dt>Team</dt><dd>5 people · Fall 2026</dd></div>
-<div><dt>My part</dt><dd>Research with the team · recommendations on my own</dd></div>
-</dl>
+<div class="brief reveal" aria-label="Case brief">
+<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Win first-time luxury travelers for a resort most of them have <em>never heard of.</em></p><p class="bp-s">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · team of 5 · Fall 2026</p></div>
+<div class="bp bp-num"><span class="bp-l">The gap</span><b class="bp-n">25%</b><p>of first-time prospects knew Kona Village existed.</p></div>
+<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">Guests don't trust the view. They trust what they can <em>check.</em></p><p class="bp-s"><b>55%</b> said a short video of a typical day would raise their booking confidence.</p></div>
+<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Show the stay.</p><ul><li>Guest-led <i>#ADayAtKonaVillage</i></li><li>A playbook of five service moments</li><li>“Beyond the Screen” with HIFF</li></ul></div>
+<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/kona-rec-1.jpg" alt="Recommendation 1 slide: guest content moodboard and activity calendar" loading="lazy"></div>
+<div class="bp bp-mine"><span class="bp-l">My part</span><p>Research with the team. <b>Recommendations on my own:</b> every visual made with AI, and the film festival partnership was my idea.</p></div>
+<div class="bp bp-method"><span class="bp-l">How we got there</span><ol><li><b>163</b> reviews coded</li><li><b>11</b> blind interviews</li><li><b>30</b> qualified survey respondents</li><li><b>5 → 3</b> findings into moves</li></ol></div>
+</div>
 
 <figure class="reveal hero-fig viz">
 <div class="viz-head">
@@ -1520,15 +1598,6 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 
 <div class="design reveal">
 <div class="design-card">
-<span class="mono">How we got there</span>
-<ol class="flow">
-<li><b>Review analysis</b><span>163 Expedia reviews coded by theme</span></li>
-<li><b>Depth interviews</b><span>11 luxury travelers · blind, brand-free stimuli</span></li>
-<li><b>Survey</b><span>113 responses → 30 qualified luxury travelers</span></li>
-<li><b>Five findings → three recommendations</b><span>Presented Nov 30, 2026</span></li>
-</ol>
-</div>
-<div class="design-card">
 <span class="mono">Our interview guide · 30 minutes</span>
 <div class="timeline" role="list">
 <span role="listitem" style="--m:6">Warm-up<i>6</i></span>
@@ -1545,51 +1614,26 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 
 <div class="kona-recs reveal" id="konaRecs">
 <div class="kr-head"><span class="mono">The recommendations · my section</span><h4>From insight <em>to action</em></h4></div>
-<div class="kr-grid">
-<div><b>01</b><h5>Build trust with content guests can check</h5><p>55% said a short video of a typical day would raise their booking confidence. So: a guest-led <i>#ADayAtKonaVillage</i> series, reposted with permission, and a monthly activity calendar that shows the stay before the booking.</p></div>
-<div><b>02</b><h5>Make service consistent and shareable</h5><p>A concrete service moment was the most-chosen message (48%), while the word “service” alone read as marketing talk. So: a playbook of five signature moments, built from interviewees' own memories.</p></div>
-<div class="kr-mine"><b>03</b><h5>“Beyond the Screen,” with HIFF <span class="mono">My idea</span></h5><p>Only 25% of first-time prospects knew Kona Village, and they trust other travelers' content. So: an invitation-only stay with the Hawaiʻi International Film Festival for filmmakers, creators and past guests, run as a small pilot first.</p></div>
-</div>
 </div>
 <div aria-label="Recommendation slides from the Kona Village final presentation" class="rail-x film-rail kona-rail" role="region" tabindex="0">
 <figure class="shot"><div class="frame"><img alt="Recommendation 1 slide: user-generated content moodboard and a monthly activity calendar concept" height="1238" loading="lazy" src="img/kona-rec-1.jpg" width="2200"/></div><figcaption><span>01</span>Rec 1 · Show the stay: #ADayAtKonaVillage and a monthly activity calendar</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Recommendation 2 slide: a guest experience playbook with five service moments" height="1238" loading="lazy" src="img/kona-rec-2.jpg" width="2200"/></div><figcaption><span>02</span>Rec 2 · A guest experience playbook of five signature service moments</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Recommendation 3 slide: concept poster for an invitation-only film festival partnership" height="1238" loading="lazy" src="img/kona-rec-3.jpg" width="2200"/></div><figcaption><span>03</span>Rec 3 · “Beyond the Screen,” a film festival partnership (my idea)</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Recommendation 3 pilot slide: invitation concept, pilot design and success metrics" height="1238" loading="lazy" src="img/kona-rec-3-pilot.jpg" width="2200"/></div><figcaption><span>04</span>Rec 3 · Pilot first, scale only if it works</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Recommendation 3 slide: concept poster for an invitation-only film festival partnership" height="1238" loading="lazy" src="img/kona-rec-3.jpg" width="2200"/></div><figcaption><span>03</span>Rec 3 · “Beyond the Screen,” a film festival partnership (my idea)</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Recommendation 3 pilot slide: invitation concept, pilot design and success metrics" height="1238" loading="lazy" src="img/kona-rec-3-pilot.jpg" width="2200"/></div><figcaption><span>04</span>Rec 3 · Pilot first, scale only if it works</figcaption></figure>
 </div>
 <p class="note">All imagery on these slides was created by me with AI. Concept mock-ups for a class project; not official Kona Village, Rosewood or HIFF material.</p>
 
-<div class="split solo">
-
-<div>
-<span class="mono">Research materials</span>
-<ul class="materials">
-<li><a href="docs/kona-village-research-plan.pdf" rel="noopener" target="_blank">Research plan &amp; instruments ↗</a><span>Team</span></li>
-<li><a href="docs/kona-village-interview-guide.pdf" rel="noopener" target="_blank">Interview guide ↗</a><span>Team</span></li>
-<li><a href="docs/kona-village-consent-form.pdf" rel="noopener" target="_blank">Informed consent form ↗</a><span>Team</span></li>
-</ul>
-<p class="note">Full final report available on request.</p>
+<div class="req reveal">
+<div class="req-env" aria-hidden="true"><span class="req-flap"></span><span class="req-stamp">ON<br>REQUEST</span></div>
+<div class="req-copy">
+<span class="mono">Want the whole thing?</span>
+<h4>Full case study, deck &amp; research files</h4>
+<ul><li>The full final report and presentation</li><li>Research plan, survey and interview guide</li><li>Every recommendation slide, including the pilot plan</li></ul>
+<div class="req-btns"><a class="req-go" href="mailto:ayhliu03@gmail.com?subject=Request%3A%20Kona%20Village%20case%20study%20%28Avery%20Liu%20portfolio%29">Request the details</a><button type="button" class="req-copy-btn" data-email="ayhliu03@gmail.com">Copy my email</button></div>
+<p class="req-mail">ayhliu03@gmail.com</p>
 </div>
 </div>
-<details class="story"><summary><span class="mono">Read the full case study</span><i aria-hidden="true">+</i></summary><div class="story-body"><div class="beats">
-<div class="reveal beat">
-<h4><span>01</span>The challenge</h4>
-<p>Kona Village reopened under Rosewood in 2023, so most luxury travelers have never stayed there. Right next door is Four Seasons Hualālai, at a similar price, on the same coast, with its own cultural center. When we coded guest reviews, property and setting came up at almost the same rate for both resorts (<span class="num">57% vs. 58%</span>). The setting gets Kona Village noticed, but it doesn't make anyone choose it.</p>
 </div>
-<div class="reveal beat">
-<h4><span>02</span>My role</h4>
-<p>The research was a true team effort: the five of us designed and ran every stage together, from the review coding and interview guide to the survey and the findings, and split the final presentation by section. The recommendations were mine alone. I turned the five findings into three actions, came up with the film festival partnership, made every visual in the section with AI, and presented it.</p>
-</div>
-</div><div class="beats">
-<div class="reveal beat full">
-<h4><span>03</span>The approach</h4>
-<p>We moved in steps, each one shaping the next. Blind interviews with 11 luxury travelers, who reacted to unbranded resorts and ad concepts, showed what people actually remember: practical rooms, small service moments, and a deep distrust of anything that sounds like marketing. We built those themes into a Qualtrics survey and screened 113 responses down to 30 qualified luxury travelers.</p>
-<p>Five findings came out of it. Room space and privacy are expected, not distinctive. A concrete service moment beats the word “service” (<span class="num">48%</span> picked it first, p = .03). Culture ranks low before a stay but past guests rate it highly. Trust comes from information people can verify: <span class="num">55%</span> wanted a typical-day video, and <span class="num">24%</span> would drop a resort over unclear pricing, while only <span class="num">3%</span> would drop it over price. And awareness is the first gate: only <span class="num">25%</span> of first-time prospects knew Kona Village.</p>
-</div>
-</div><div class="reveal beat">
-<h4><span>04</span>The outcome</h4>
-<p>We delivered a final report and presentation on November 30, 2026, ending in one line: Kona Village can stand apart by showing guests what a stay is actually like. My three recommendations each come with a way to measure them and a test-first rollout, and the festival partnership is framed as a small pilot to scale only if it works. The sample was small and not random, so we presented the findings as exploratory.</p>
-</div></div></details></div>
 </section>
 
 <section class="case" data-scene="SC 02 · Burberry" id="burberry">
@@ -1611,14 +1655,17 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 <span class="mono">Case study · Brand revival concept</span>
 <h3>Burberry, <em>Reconnected</em></h3>
 </div>
-<p class="sum">Burberry's sales were sliding, its image felt dated to younger shoppers, and outlets had grown to drive most of its revenue. I pitched the angle that shaped our whole project: new creative director Daniel Lee, who had made Bottega Veneta feel young again, was Burberry's way back to the next generation.</p><div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
+<div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
 </div>
-<dl class="meta reveal">
-<div><dt>Where</dt><dd>Emerson College, Online Content &amp; Strategy</dd></div>
-<div><dt>Team</dt><dd>5 people · senior final</dd></div>
-<div><dt>My part</dt><dd>Strategic angle, 6 of 10 pages, infographic</dd></div>
-<div><dt>Audience</dt><dd>18–30, lapsed fans, Bottega fans</dd></div>
-</dl>
+<div class="brief reveal" aria-label="Case brief">
+<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Pick a struggling brand. Build the site that <em>brings it back.</em></p><p class="bp-s">Emerson College, Online Content &amp; Strategy · team of 5 · senior final</p></div>
+<div class="bp bp-num"><span class="bp-l">The problem</span><b class="bp-n">50%+</b><p>of Burberry's sales were coming from outlets: sold on discount, not desire.</p></div>
+<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">This generation respects heritage when it feels <em>personal,</em> not when it's behind glass.</p><p class="bp-s">Audience: 18–30, lapsed Burberry fans, and Bottega fans who followed Daniel Lee.</p></div>
+<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Rewritten Heritage.</p><ul><li>The trench and the check as raw material for self-expression</li><li>Creator collaborations and craft-led drops</li><li>Short-form, social-first storytelling</li></ul></div>
+<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/burberry-infographic.jpg" alt="Infographic: How Burberry Can Win Back Gen Z" loading="lazy" style="object-position:top"></div>
+<div class="bp bp-mine"><span class="bp-l">My part</span><p><b>The strategic angle</b> behind the whole project, <b>6 of the 10 pages</b> on the site, and the infographic.</p></div>
+<div class="bp bp-method"><span class="bp-l">What we shipped</span><ol class="plain"><li>A live Wix site</li><li>An original podcast</li><li>Press kit, blog and video</li><li>A 20–30 minute pitch</li></ol></div>
+</div>
 <div class="split solo">
 
 <figure class="reveal">
@@ -1628,38 +1675,29 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 </div>
 <div class="gallery reveal">
 <div class="gallery-head"><span class="mono">Pages I designed</span><span class="mono">Scroll →</span></div>
-<p class="gallery-note">These are partial screenshots. <a href="https://yuhsuanliu64.wixsite.com/burberry" rel="noopener" target="_blank">See every page in full on the live site ↗</a></p>
+<p class="gallery-note">A preview of the pages I designed. The rest are on the live site or on request.</p>
 <div aria-label="Screenshots of the pages I designed" class="rail-x" role="region" tabindex="0">
 <figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Home · Reconnecting heritage with the future" loading="lazy" src="img/burberry-page-1.jpg"/></div><figcaption><span>01</span>Home · Reconnecting heritage with the future</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: About · Heritage, reimagined for a new generation" loading="lazy" src="img/burberry-page-2.jpg"/></div><figcaption><span>02</span>About · Heritage, reimagined for a new generation</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Heritage, refocused" loading="lazy" src="img/burberry-page-3.jpg"/></div><figcaption><span>03</span>Heritage, refocused</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Four pillars: identity, storytelling, digital, culture" loading="lazy" src="img/burberry-page-8.jpg"/></div><figcaption><span>04</span>Four pillars: identity, storytelling, digital, culture</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Sustainability · Trench, scarf and materials for tomorrow" loading="lazy" src="img/burberry-page-9.jpg"/></div><figcaption><span>05</span>Sustainability · Trench, scarf and materials for tomorrow</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Core icons" loading="lazy" src="img/burberry-page-4.jpg"/></div><figcaption><span>06</span>Core icons</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Transformations" loading="lazy" src="img/burberry-page-5.jpg"/></div><figcaption><span>07</span>Transformations</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Burberry, Reconnected site page: Campaign page · Campaign archive" loading="lazy" src="img/burberry-page-6.jpg"/></div><figcaption><span>08</span>Campaign page · Campaign archive</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Four pillars: identity, storytelling, digital, culture" loading="lazy" src="img/burberry-page-8.jpg"/></div><figcaption><span>04</span>Four pillars: identity, storytelling, digital, culture</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Sustainability · Trench, scarf and materials for tomorrow" loading="lazy" src="img/burberry-page-9.jpg"/></div><figcaption><span>05</span>Sustainability · Trench, scarf and materials for tomorrow</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Core icons" loading="lazy" src="img/burberry-page-4.jpg"/></div><figcaption><span>06</span>Core icons</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Transformations" loading="lazy" src="img/burberry-page-5.jpg"/></div><figcaption><span>07</span>Transformations</figcaption></figure>
+<figure class="shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Burberry, Reconnected site page: Campaign page · Campaign archive" loading="lazy" src="img/burberry-page-6.jpg"/></div><figcaption><span>08</span>Campaign page · Campaign archive</figcaption></figure>
 </div>
 </div>
-<details class="story"><summary><span class="mono">Read the full case study</span><i aria-hidden="true">+</i></summary><div class="story-body"><div class="beats" style="grid-template-columns:1fr;margin-top:0">
-<div class="reveal beat">
-<h4><span>01</span>The challenge</h4>
-<p>Burberry had a heritage problem. Sales had been falling for years, younger shoppers saw it as their parents' label, and outlets had grown to account for more than half of total sales, a sign the brand was being sold on discount rather than desire. Our brief: pick a struggling brand and build a fully functional website that could help bring it back to life.</p>
+<div class="req reveal">
+<div class="req-env" aria-hidden="true"><span class="req-flap"></span><span class="req-stamp">ON<br>REQUEST</span></div>
+<div class="req-copy">
+<span class="mono">Want the whole thing?</span>
+<h4>Full case study &amp; strategy deck</h4>
+<ul><li>The full strategy and campaign write-up</li><li>All six pages I designed, full length</li><li>The infographic in high resolution</li></ul>
+<div class="req-btns"><a class="req-go" href="mailto:ayhliu03@gmail.com?subject=Request%3A%20Burberry%20case%20study%20%28Avery%20Liu%20portfolio%29">Request the details</a><button type="button" class="req-copy-btn" data-email="ayhliu03@gmail.com">Copy my email</button></div>
+<p class="req-mail">ayhliu03@gmail.com</p>
 </div>
-<div class="reveal beat">
-<h4><span>02</span>My role</h4>
-<p>I proposed Burberry and the strategic angle behind the whole project. The opening was Daniel Lee, the new creative director who had turned Bottega Veneta into a label young people wanted, with breakout signature pieces and its now-famous green. If he could do it there, Burberry had a real shot at winning back a younger audience. On the build, I co-created the Wix site with one teammate, designing six of its ten pages (Home, About, Our Vision, Sustainability, Collection, and the Campaign page), and created the campaign infographic.</p>
 </div>
-<div class="reveal beat">
-<h4><span>03</span>The approach</h4>
-<p>We aimed at 18–30-year-olds, plus two audiences we didn't want to leave on the table: people who used to love Burberry, and Bottega fans who had followed Daniel Lee. Our insight was that this generation respects heritage when it feels personal, not when it's put behind glass. So the campaign, <em>Rewritten Heritage</em>, treats the trench and the check as raw material for self-expression, built on creator collaborations, immersive drops centered on craft and sustainability, and short-form, social-first storytelling.</p>
-<p>My pages carry the core of that story: from Burberry's heritage, to the vision for its future, to sustainability, the collection, and finally the campaign itself, so a visitor understands why the brand matters before we ask them to see it differently. The infographic, <em>How Burberry Can Win Back Gen Z</em>, put the whole argument on one page: why the brand was losing younger shoppers to rivals like Gucci, Prada, and Off-White, what research says Gen Z actually wants, and four moves to win them back: streetwear and cultural collaborations, social-first storytelling, accessible entry-level and unisex products, and leading with sustainability.</p>
 </div>
-<div class="reveal beat">
-<h4><span>04</span>The outcome</h4>
-<p>A live, fully built brand site with an original podcast, embedded video, a press kit, a blog, and a sign-up form, presented to the class as a 20–30 minute pitch. More than anything, it taught me to start with the business problem and let every piece of content answer it.</p>
-
-</div>
-</div></div></details></div>
 </section>
 <div class="wrap next-wrap" data-next></div>
 </div>
@@ -2275,46 +2313,41 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
 <span class="mono">Content · Long-form · White paper</span>
 <h3>Licensed <em>≠ Protected</em></h3>
 </div>
-<p class="sum">A white paper on the occupational injuries, insurance gaps and burnout facing America's 134,000+ massage therapists, a fast-growing profession whose license certifies their skill but offers almost no protection once they start working.</p><div class="actions"><a class="btn" href="docs/licensed-not-protected-white-paper.pdf" rel="noopener" target="_blank">Read the white paper ↗</a></div>
+
 </div>
-<dl class="meta reveal">
-<div><dt>Format</dt><dd>White paper and presentation</dd></div>
-<div><dt>Author</dt><dd>Avery Liu · solo</dd></div>
-<div><dt>When</dt><dd>April 2026</dd></div>
-<div><dt>Sources</dt><dd>19, incl. BLS, AMTA, ABMP, peer-reviewed studies</dd></div>
-</dl>
-<aside class="job-note reveal wp-why">
-<span class="mono">Why a white paper</span>
-<p>The white paper is a classic marketing format: companies use it to build authority and win clients. This one shows I can research an industry, work across 19 sources, and turn the findings into a long read that persuades.</p>
-</aside>
+<div class="brief reveal" aria-label="Case brief">
+<div class="bp bp-brief"><span class="bp-l">The brief</span><p class="bp-t">Make readers care about a workforce they <em>never think about.</em></p><p class="bp-s">White paper and presentation · solo · April 2026 · 19 sources incl. BLS, AMTA, ABMP</p></div>
+<div class="bp bp-num"><span class="bp-l">The tension</span><b class="bp-n">15%</b><p>projected job growth for massage therapists, 2024–2034: five times the average.</p></div>
+<div class="bp bp-insight"><span class="bp-l">The insight</span><p class="bp-t">A license proves the skill. It doesn't <em>protect the person.</em></p><p class="bp-s"><b>70–73%</b> are self-employed, with no employer health insurance, workers' comp or sick leave.</p></div>
+<div class="bp bp-idea"><span class="bp-l">The idea</span><p class="bp-big">Licensed ≠ Protected.</p><ul><li>The whole argument in three words</li><li>Fixes at three levels: workplace, policy, advocacy</li></ul></div>
+<div class="bp bp-img"><span class="bp-l">The work</span><img src="img/ph-01.jpg" alt="Title slide of the Licensed ≠ Protected presentation" loading="lazy"></div>
+<div class="bp bp-mine"><span class="bp-l">Where marketing comes in</span><p>A <b>consumer awareness campaign</b> modeled on fair-trade coffee, and a <b>“Massage Therapist Day”</b> to build visibility.</p></div>
+<div class="bp bp-method"><span class="bp-l">Why a white paper</span><ol class="plain"><li>A classic marketing format</li><li>Builds authority</li><li>Wins clients</li><li>Persuades in long form</li></ol></div>
+</div>
 <div class="split solo">
 
 <div class="rn-side">
 <div aria-label="Slides from the white paper presentation" class="rail-x film-rail" role="region" style="margin-top:0" tabindex="0">
 <figure class="shot wide-shot"><div class="frame"><img alt="Title slide: Licensed ≠ Protected" height="787" loading="lazy" src="img/ph-01.jpg" width="1400"/></div><figcaption><span>01</span>Title</figcaption></figure>
 <figure class="shot wide-shot"><div class="frame"><img alt="Slide: what this paper examines, recognition versus vulnerability" height="787" loading="lazy" src="img/ph-02.jpg" width="1400"/></div><figcaption><span>02</span>Recognition vs. vulnerability</figcaption></figure>
-<figure class="shot wide-shot"><div class="frame"><img alt="Slide: who are massage therapists, with key statistics" height="787" loading="lazy" src="img/ph-03.jpg" width="1400"/></div><figcaption><span>03</span>Who are massage therapists?</figcaption></figure>
-<figure class="shot wide-shot"><div class="frame"><img alt="Slide: the insurance and benefit gap" height="787" loading="lazy" src="img/ph-06.jpg" width="1400"/></div><figcaption><span>04</span>The insurance gap</figcaption></figure>
-<figure class="shot wide-shot"><div class="frame"><img alt="Slide: public awareness and advocacy solutions" height="787" loading="lazy" src="img/ph-10.jpg" width="1400"/></div><figcaption><span>05</span>Public awareness and advocacy</figcaption></figure>
+<figure class="shot wide-shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Slide: who are massage therapists, with key statistics" height="787" loading="lazy" src="img/ph-03.jpg" width="1400"/></div><figcaption><span>03</span>Who are massage therapists?</figcaption></figure>
+<figure class="shot wide-shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Slide: the insurance and benefit gap" height="787" loading="lazy" src="img/ph-06.jpg" width="1400"/></div><figcaption><span>04</span>The insurance gap</figcaption></figure>
+<figure class="shot wide-shot"><div class="frame locked"><span class="lk" aria-hidden="true"><b>On request</b></span><img alt="Slide: public awareness and advocacy solutions" height="787" loading="lazy" src="img/ph-10.jpg" width="1400"/></div><figcaption><span>05</span>Public awareness and advocacy</figcaption></figure>
 </div>
-<p class="note">Slides from my presentation · scroll →</p>
+<p class="note">A preview of my presentation · scroll →</p>
 </div>
 </div>
-<details class="story"><summary><span class="mono">Read the full case study</span><i aria-hidden="true">+</i></summary><div class="story-body"><div class="beats" style="grid-template-columns:1fr;margin-top:0">
-<div class="reveal beat">
-<h4><span>01</span>The problem</h4>
-<p>Demand for massage therapy is rising fast: employment is projected to grow 15% from 2024 to 2034, five times the average. But 70–73% of therapists work for themselves, with no employer health insurance, workers' compensation or paid sick leave, on average incomes around $30,000 to $35,000. The work itself causes predictable injuries, from carpal tunnel to back strain, and many leave the field within three to five years.</p>
+<div class="req reveal">
+<div class="req-env" aria-hidden="true"><span class="req-flap"></span><span class="req-stamp">ON<br>REQUEST</span></div>
+<div class="req-copy">
+<span class="mono">Want the whole thing?</span>
+<h4>The full white paper &amp; slides</h4>
+<ul><li>The complete white paper, with all 19 sources</li><li>The full presentation deck</li><li>The three-level policy and advocacy proposal</li></ul>
+<div class="req-btns"><a class="req-go" href="mailto:ayhliu03@gmail.com?subject=Request%3A%20Licensed%20%E2%89%A0%20Protected%20white%20paper%20%28Avery%20Liu%20portfolio%29">Request the details</a><button type="button" class="req-copy-btn" data-email="ayhliu03@gmail.com">Copy my email</button></div>
+<p class="req-mail">ayhliu03@gmail.com</p>
 </div>
-<div class="reveal beat">
-<h4><span>02</span>What I argued</h4>
-<p>Licensing proves a therapist is qualified, but it doesn't protect them. I traced how the gap forms: injuries built into the job, burnout, the cost of continuing education, workers misclassified as contractors, and stigma. Then I proposed fixes at three levels: workplace and medical, public policy, and education and advocacy.</p>
 </div>
-<div class="reveal beat">
-<h4><span>03</span>Where marketing comes in</h4>
-<p>One of my proposals is a consumer awareness campaign modeled on fair-trade coffee, helping clients understand the physical cost of the work and choose businesses that treat therapists fairly. Another asks industry associations to build visibility through moments like a "Massage Therapist Day." Even the title, <em>Licensed ≠ Protected</em>, frames the whole argument in three words.</p>
-
 </div>
-</div></div></details></div>
 </section>
 <div class="wrap next-wrap" data-next></div>
 </div>
@@ -3075,5 +3108,24 @@ html[data-cut="marketing"] [data-only="directors"], html[data-cut="directors"] [
   const bh = document.getElementById('burbHook'); if (bh) go.observe(bh);
   const wh = document.getElementById('wpHook'), pb = document.getElementById('wpPrint');
   if (wh && pb) pb.addEventListener('click', () => { wh.classList.add('printed'); pb.disabled = true; pb.textContent = 'Printed'; });
+}
+</script>
+<script>
+{
+  const nudge = document.createElement('div'); nudge.className = 'nudge'; nudge.setAttribute('role', 'status');
+  document.body.appendChild(nudge);
+  let nt = 0;
+  const say = html => { nudge.innerHTML = html; nudge.classList.add('on'); clearTimeout(nt); nt = setTimeout(() => nudge.classList.remove('on'), 2600); };
+  // a gentle note instead of "save image as"
+  document.addEventListener('contextmenu', e => {
+    if (e.target.closest && e.target.closest('#kona img, #burberry img, #health img')) { e.preventDefault(); say('<b>Like it?</b>Ask me for the full file, I\'m happy to share.'); }
+  });
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('#kona img, #burberry img, #health img')) e.preventDefault(); });
+  document.querySelectorAll('.frame.locked').forEach(f => f.addEventListener('click', () => say('<b>Psst.</b>This one is on request. The button is just below.')));
+  document.querySelectorAll('.req-copy-btn').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.email); b.textContent = 'Copied ✓'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(b.closest('.req-copy').querySelector('.req-mail')); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = 'Selected, press Copy'; }
+    setTimeout(() => { b.textContent = 'Copy my email'; }, 2200);
+  }));
 }
 </script>
