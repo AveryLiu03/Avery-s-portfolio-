@@ -1840,6 +1840,65 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 .patch .p-x:hover, .patch .p-x:focus-visible { background: #C2327A; outline: 0; }
 .patch.grab .p-x, .room.runway .patch .p-x { display: none; }
 @media (pointer: coarse) { .patch .p-x { width: 24px; height: 24px; top: -13px; right: -15px; font-size: 16px; line-height: 21px; } }
+/* ===== Gentle Monster: bakery squishy ===== */
+.ed-gm { --edc: #8A5527; }
+.ed-gm .ed-word { background: linear-gradient(180deg, #FFFFFF 0%, #A9ADB4 26%, #EEF0F3 44%, #5B5F67 60%, #C4C7CD 78%, #767A82 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(60,40,20,.35)) drop-shadow(0 8px 14px rgba(60,40,20,.3)); }
+.gm-tnote { margin: 8px 0 0; font-size: .72rem; color: var(--soft); }
+.gm-hook { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 56px); align-items: center; margin: 0 0 clamp(48px, 7vw, 88px); padding: clamp(24px, 4vw, 52px); border-radius: 28px; color: #3B2413; background: radial-gradient(70% 90% at 78% 30%, #FFF6E8, transparent 70%), linear-gradient(160deg, #F4E3C8, #E8CBA2); overflow: hidden; }
+.gm-hook::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, transparent, rgba(138,85,39,.12)); pointer-events: none; }
+.gmh-kick { margin: 0; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #8A5527; }
+.gmh-q { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: .95; margin: 12px 0 0; color: #3B2413; }
+.gmh-q em { font-style: normal; text-transform: none; font-family: var(--bubble); font-size: .78em; color: #B8651F; }
+.gmh-ask { margin: 16px 0 0; font-size: 1rem; color: #6B4523; }
+.gmh-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.gmh-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1.5px solid rgba(138,85,39,.25); font-size: .9rem; font-weight: 600; color: #3B2413; transition: transform .3s cubic-bezier(.2,1.4,.4,1), background .2s, border-color .2s; }
+.gmh-pick button img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 78%; border-radius: 50%; background: #fff; }
+.gmh-pick button:hover { transform: translateY(-3px); }
+.gmh-pick button.on { background: #3B2413; color: #F8EBD7; border-color: #3B2413; }
+.gmh-pick button:focus-visible { outline: 3px solid #B8651F; outline-offset: 3px; }
+.gmh-reveal { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .8s ease, opacity .6s ease .1s; }
+.gm-hook.squeezed .gmh-reveal { max-height: 640px; opacity: 1; }
+.gmh-big { margin: 22px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1; }
+.gmh-big em { font-style: normal; text-transform: none; font-family: var(--bubble); color: #B8651F; }
+.gmh-line { margin: 10px 0 0; line-height: 1.5; color: #4A2E19; }
+.gmh-stats { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.gmh-stats li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; align-items: baseline; padding-top: 8px; border-top: 1px solid rgba(138,85,39,.25); }
+.gmh-stats b { font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: 1.5rem; color: #8A5527; }
+.gmh-stats span { font-size: .88rem; line-height: 1.4; color: #4A2E19; }
+.gmh-go { display: inline-block; margin-top: 14px; font-weight: 600; color: #3B2413; }
+.gmh-src { grid-column: 1 / -1; margin: 0; font-size: .58rem; color: #8F6B4C; }
+.gmh-stage { position: relative; align-self: start; min-height: clamp(360px, 36vw, 450px); display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(10px, 3vw, 34px); }
+.gmh-glasses { position: relative; width: 84%; max-width: 500px; margin: 0 auto 0 0; aspect-ratio: 600 / 220; }
+.gmh-glasses > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(70,40,15,.22)); }
+.gmh-dangle { position: absolute; left: 93.6%; top: 22%; width: clamp(104px, 12.5vw, 146px); margin-left: calc(clamp(104px, 12.5vw, 146px) / -2); transform-origin: 50% 0; z-index: 2; }
+.gmh-chain { display: block; width: 16px; height: 36px; margin: 0 auto -4px; }
+.gmh-charm { all: unset; display: block; box-sizing: border-box; width: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transform-origin: 50% 92%; transition: transform 2.4s cubic-bezier(.12,.8,.22,1); -webkit-tap-highlight-color: transparent; }
+.gmh-charm img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(70,40,15,.3)); }
+.gmh-charm:focus-visible { outline: 3px solid #B8651F; outline-offset: 4px; border-radius: 14px; }
+.gmh-charm.sq { cursor: grabbing; transition: transform .14s cubic-bezier(.3,0,.5,1); transform: scale(1.17, .7); }
+.gmh-charm.sq img { filter: drop-shadow(0 5px 6px rgba(70,40,15,.35)) brightness(.97); }
+html.motion .gmh-dangle.swing { animation: gmSwing 2.6s cubic-bezier(.3,.1,.3,1); }
+html.motion .gmh-dangle.drop { animation: gmDrop .9s cubic-bezier(.2,1.2,.4,1), gmSwing 2.6s cubic-bezier(.3,.1,.3,1) .5s; }
+@keyframes gmSwing { 0% { transform: rotate(0); } 15% { transform: rotate(9deg); } 35% { transform: rotate(-6deg); } 55% { transform: rotate(3.5deg); } 75% { transform: rotate(-1.5deg); } 100% { transform: rotate(0); } }
+@keyframes gmDrop { 0% { transform: translateY(-60px) rotate(-8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(0); } }
+html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2s ease-in-out 1.2s infinite; }
+@keyframes gmNudge { 0%, 82%, 100% { transform: scale(1); } 88% { transform: scale(1.06, .9); } 94% { transform: scale(.98, 1.03); } }
+.gmh-meter { position: absolute; right: 0; bottom: 0; margin: 0; display: flex; gap: 10px; align-items: center; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: #6B4523; }
+.gmh-meter span { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.6); }
+.gmh-meter b { font-weight: 600; color: #8A5527; }
+.gm-head { margin-top: clamp(30px, 5vw, 56px); }
+.gm-head h4 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; }
+.gm-head h4 em { font-style: normal; text-transform: none; font-family: var(--bubble); color: #B8651F; font-size: .85em; }
+.gm-head .mono { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+#gentle .gm-rail .shot:nth-child(odd) .frame { transform: rotate(-.8deg); } #gentle .gm-rail .shot:nth-child(even) .frame { transform: rotate(.8deg); }
+@media (max-width: 820px) {
+  .gm-hook { grid-template-columns: minmax(0, 1fr); }
+  .gmh-stage { order: -1; min-height: 330px; }
+  .gmh-src { order: 3; }
+  .gmh-dangle { width: 104px; margin-left: -52px; }
+  .gmh-glasses { width: 80%; }
+}
+@media (prefers-reduced-motion: reduce) { .gmh-charm, .gmh-reveal { transition: none; } }
 /* ===== runway v3: side seating, front photographers, fixed-position shutter lights ===== */
 .rw-stage { z-index: 1; background: radial-gradient(ellipse at 50% 13%, #5b5354, transparent 57%), linear-gradient(#221d24, #0f0d12 62%); transition: opacity .45s ease; }
 .room.runway .spot { opacity: 0; }
@@ -2024,7 +2083,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
   <div class="wrap ct-grid">
     <h2 class="ct-vert">Contents</h2>
     <ol class="ct-list" id="ctList">
-      <li data-ch="strategy" data-thumb="img/ed-kona.jpg"><a class="ct-main" href="#strategy"><span class="ct-no"></span><span class="ct-t">Marketing Strategy &amp; Research</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a></span></li>
+      <li data-ch="strategy" data-thumb="img/ed-kona.jpg"><a class="ct-main" href="#strategy"><span class="ct-no"></span><span class="ct-t">Marketing Strategy &amp; Research</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a><a href="#gentle">Gentle Monster</a></span></li>
       <li data-ch="content" data-thumb="img/rn-post-1.jpg" data-pos="50% 22%"><a class="ct-main" href="#content"><span class="ct-no"></span><span class="ct-t">Xiaohongshu Pet Account</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#rednote">Xiaohongshu pet account</a></span></li>
       <li data-ch="filmv" data-thumb="img/cm-1.jpg"><a class="ct-main" href="#filmv"><span class="ct-no"></span><span class="ct-t">On Set</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#film">Boston Production Inc</a><a href="#lock">The Lock's Still the Same</a><a href="#checkmate">Checkmate, My Dearest</a></span></li>
       <li data-ch="photov" data-thumb="img/photo-placeholder.jpg"><a class="ct-main" href="#photov"><span class="ct-no"></span><span class="ct-t">Photography</span><span class="ct-pg"></span></a><span class="ct-sub"><a href="#photov">Coming soon</a></span></li>
@@ -2119,8 +2178,8 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
     <span class="mono ch-no">Chapter <b data-chno>01</b></span>
     <h2 class="ch-word" data-text="STRATEGY">STRATEGY</h2>
     <p class="ch-title">Marketing Strategy &amp; Research</p>
-    <p class="ch-sub">Audience research and brand storytelling, from a luxury resort to a heritage fashion house.</p>
-    <div class="subnav"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a></div>
+    <p class="ch-sub">Audience research and brand storytelling, from a luxury resort and a heritage fashion house to an eyewear launch.</p>
+    <div class="subnav"><a href="#kona">Kona Village</a><a href="#burberry">Burberry, Reconnected</a><a href="#gentle">Gentle Monster</a></div>
   </div>
   <div class="wrap ch-foot"><span>Avery Liu &nbsp;|&nbsp; averyliu03.github.io</span><span>Portfolio 2026 &nbsp;|&nbsp; <b data-chno>01</b></span></div>
 </header>
@@ -2153,7 +2212,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 
 </div>
 <div class="ed ed-kona reveal" aria-label="Case brief">
-<div class="ed-top"><span class="ed-no">01 / 03</span><span class="ed-tl">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · Fall 2026</span></div>
+<div class="ed-top"><span class="ed-no">01 / 04</span><span class="ed-tl">Kona Village, A Rosewood Resort · USC Annenberg DSM 550 · Fall 2026</span></div>
 <div class="scene sc-kona sc-ig" data-scene>
 <div class="scene-in">
 <div class="sky" aria-hidden="true"><div class="stars"><i style="left:0%;top:0%;--s:0.5"></i><i style="left:37%;top:53%;--s:1.2"></i><i style="left:74%;top:46%;--s:0.9"></i><i style="left:11%;top:39%;--s:0.6"></i><i style="left:48%;top:32%;--s:1.3"></i><i style="left:85%;top:25%;--s:1.0"></i><i style="left:22%;top:18%;--s:0.7"></i><i style="left:59%;top:11%;--s:1.4"></i><i style="left:96%;top:4%;--s:1.1"></i><i style="left:33%;top:57%;--s:0.8"></i><i style="left:70%;top:50%;--s:0.5"></i><i style="left:7%;top:43%;--s:1.2"></i><i style="left:44%;top:36%;--s:0.9"></i><i style="left:81%;top:29%;--s:0.6"></i><i style="left:18%;top:22%;--s:1.3"></i><i style="left:55%;top:15%;--s:1.0"></i><i style="left:92%;top:8%;--s:0.7"></i><i style="left:29%;top:1%;--s:1.4"></i><i style="left:66%;top:54%;--s:1.1"></i><i style="left:3%;top:47%;--s:0.8"></i><i style="left:40%;top:40%;--s:0.5"></i><i style="left:77%;top:33%;--s:1.2"></i><i style="left:14%;top:26%;--s:0.9"></i><i style="left:51%;top:19%;--s:0.6"></i><i style="left:88%;top:12%;--s:1.3"></i><i style="left:25%;top:5%;--s:1.0"></i><i style="left:62%;top:58%;--s:0.7"></i><i style="left:99%;top:51%;--s:1.4"></i><i style="left:36%;top:44%;--s:1.1"></i><i style="left:73%;top:37%;--s:0.8"></i><i style="left:10%;top:30%;--s:0.5"></i><i style="left:47%;top:23%;--s:1.2"></i><i style="left:84%;top:16%;--s:0.9"></i><i style="left:21%;top:9%;--s:0.6"></i><i style="left:58%;top:2%;--s:1.3"></i><i style="left:95%;top:55%;--s:1.0"></i><i style="left:32%;top:48%;--s:0.7"></i><i style="left:69%;top:41%;--s:1.4"></i><i style="left:6%;top:34%;--s:1.1"></i><i style="left:43%;top:27%;--s:0.8"></i></div><div class="sun-disc"></div><div class="moon"></div></div>
@@ -2508,7 +2567,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <div class="actions"><a class="btn" href="https://yuhsuanliu64.wixsite.com/burberry/portfolio" rel="noopener" target="_blank">View the live site ↗</a></div>
 </div>
 <div class="ed ed-burberry reveal" aria-label="Case brief">
-<div class="ed-top"><span class="ed-no">02 / 03</span><span class="ed-tl">Brand revival concept · Emerson College, Online Content &amp; Strategy · team of 5</span></div>
+<div class="ed-top"><span class="ed-no">02 / 04</span><span class="ed-tl">Brand revival concept · Emerson College, Online Content &amp; Strategy · team of 5</span></div>
 <div class="scene sc-burb sc-box" data-scene>
 <div class="scene-in">
 <div class="cur cur-then"><span class="cur-word">Heritage</span><figure><img src="img/bb-trench.jpg" alt="The trench, Burberry's heritage icon"><figcaption>Then · the trench</figcaption></figure></div>
@@ -2528,6 +2587,91 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 <p class="note">Imagery as used on the class site; product shots are concept imagery. Burberry is a trademark of its owner; student work, not affiliated. <a href="https://yuhsuanliu64.wixsite.com/burberry" target="_blank" rel="noopener">Live site ↗</a></p>
 </div>
 <div class="onreq reveal"><span class="onreq-k">Full case study · deck · research</span><span class="onreq-dots" aria-hidden="true"></span><a href="mailto:ayhliu03@gmail.com?subject=Burberry%20case%20study%20%28Avery%20Liu%20portfolio%29">on request →</a></div>
+</div>
+</section>
+<section class="case" data-scene="SC 03 · Gentle Monster" id="gentle">
+<div class="wrap">
+<div class="gm-hook reveal" id="gmHook">
+<div class="gmh-copy">
+<p class="gmh-kick mono">Before the case study · try the product</p>
+<h3 class="gmh-q">Frame your look.<br><em>Squeeze out the stress.</em></h3>
+<p class="gmh-ask">Pick a pastry charm, then press and hold it.</p>
+<div class="gmh-pick" role="group" aria-label="Pick your pastry">
+<button type="button" class="on" data-p="croissant" aria-pressed="true"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600"><span>Croissant</span></button>
+<button type="button" data-p="toast" aria-pressed="false"><img src="img/gm-charm-toast.png" alt="" width="280" height="562"><span>Toast</span></button>
+<button type="button" data-p="bun" aria-pressed="false"><img src="img/gm-charm-bun.png" alt="" width="338" height="588"><span>Brioche</span></button>
+</div>
+<div class="gmh-reveal" aria-live="polite">
+<p class="gmh-big">Felt good? <em>That's the pitch.</em></p>
+<p class="gmh-line">A sculptural frame is a considered purchase. A pastry charm you can touch, swap and squeeze is an easy first one, and a reason to walk into the store.</p>
+<ul class="gmh-stats">
+<li><b>86%</b><span>of shoppers 18–44 say touching a product is essential to buying it</span></li>
+<li><b>+168%</b><span>Google search interest in bag charms in 2025</span></li>
+<li><b>2×+</b><span>adults 18–44 vs. 45+ likely to buy fidget toys and collectibles</span></li>
+</ul>
+<a class="gmh-go" href="#gmCase">See the campaign ↓</a>
+</div>
+</div>
+<div class="gmh-stage">
+<div class="gmh-glasses">
+<svg viewBox="0 0 600 220" aria-hidden="true">
+<defs>
+<linearGradient id="gmChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#C9CCD2"/><stop offset=".45" stop-color="#F6F7F9"/><stop offset=".62" stop-color="#80848C"/><stop offset=".8" stop-color="#E4E6EA"/><stop offset="1" stop-color="#9A9EA6"/></linearGradient>
+<linearGradient id="gmLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDBF" stop-opacity=".55"/><stop offset=".6" stop-color="#C98E57" stop-opacity=".28"/><stop offset="1" stop-color="#8A5527" stop-opacity=".42"/></linearGradient>
+<radialGradient id="gmDrop" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3C7CE"/><stop offset=".8" stop-color="#6F737B"/><stop offset="1" stop-color="#D9DCE1"/></radialGradient>
+</defs>
+<path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" fill="url(#gmLens)"/>
+<path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" fill="url(#gmLens)"/>
+<g fill="none" stroke="url(#gmChrome)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" stroke-width="15"/>
+<path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" stroke-width="15"/>
+<path d="M262 66c16-20 60-20 76 0" stroke-width="13"/>
+<path d="M72 60 30 48M528 60l42-12" stroke-width="14"/>
+</g>
+<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".85"><path d="M92 46c22-12 60-16 92-12" stroke-width="3"/><path d="M508 46c-22-12-60-16-92-12" stroke-width="3"/><path d="M276 58c12-8 36-8 48 0" stroke-width="2.4"/></g>
+<circle cx="86" cy="34" r="15" fill="url(#gmDrop)"/><circle cx="514" cy="34" r="15" fill="url(#gmDrop)"/>
+<circle cx="236" cy="150" r="9" fill="url(#gmDrop)"/><circle cx="364" cy="150" r="9" fill="url(#gmDrop)"/>
+<circle cx="562" cy="51" r="8" fill="url(#gmDrop)"/><circle cx="38" cy="51" r="8" fill="url(#gmDrop)"/>
+</svg>
+<div class="gmh-dangle" id="gmDangle">
+<svg class="gmh-chain" viewBox="0 0 20 46" aria-hidden="true"><g fill="none" stroke="url(#gmChrome)" stroke-width="3.2"><ellipse cx="10" cy="7" rx="5" ry="6"/><ellipse cx="10" cy="22" rx="3.6" ry="6.5"/><ellipse cx="10" cy="37" rx="5" ry="6"/></g></svg>
+<button type="button" class="gmh-charm" id="gmCharm" aria-label="Squeeze the croissant charm (press and hold)"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600" draggable="false"></button>
+</div>
+</div>
+<p class="gmh-meter mono" id="gmMeter" aria-live="polite"><span>Press &amp; hold</span></p>
+</div>
+<p class="gmh-src mono">Charms: AI concept visuals from our deck · stats: Quad + The Harris Poll 2025 · JOOR 2025 · CivicScience 2026</p>
+</div>
+
+<div class="case-top reveal" id="gmCase">
+<div>
+<span class="mono">Case study · AI-assisted campaign plan</span>
+<h3>Gentle Monster, <em>Bakery Squishy</em></h3>
+</div>
+</div>
+<div class="ed ed-gm reveal" aria-label="Case brief">
+<div class="ed-top"><span class="ed-no">03 / 04</span><span class="ed-tl">AI-assisted campaign plan · USC Annenberg · Fall 2026 · team of 4</span></div>
+<div class="ed-hero">
+<div class="ed-pair"><figure class="ed-img"><img src="img/gm-look1.jpg" alt="AI concept visual: model in chrome sunglasses holding pastry squishy charms" loading="lazy"></figure><figure class="ed-img"><img src="img/gm-look2.jpg" alt="AI concept visual: model in sculptural silver frames with a croissant charm" loading="lazy"></figure></div>
+<p class="ed-word" aria-hidden="true">Squeeze.</p>
+</div>
+<div class="ed-cols"><div><span>Target · paid reach</span><b>1.5M</b><p>paid impressions by week 8.</p></div><div><span>Target · footfall</span><b>2,000</b><p>pop-up visits in weeks 3–6.</p></div><div><span>Target · creators</span><b>300</b><p>organic UGC posts under #BakerySquishy.</p></div><div><span>Plan</span><b>8 wks</b><p>on a proposed $150K budget, teaser to retargeting.</p></div></div>
+<p class="gm-tnote">Planned targets from the proposal, not results.</p>
+<div class="ed-rows"><div class="ed-row"><b>The brief</b><p>An AI-assisted digital campaign for Gentle Monster, from audience research to budget and timeline.</p></div><div class="ed-row"><b>The audience</b><p>Fashion-forward women 18–34 in LA who know the brand but haven't bought yet, plus existing customers looking for a reason to come back.</p></div><div class="ed-row"><b>The idea</b><p>Silver frames with croissant, toast and pastry squishy charms, launched from a bakery-themed pop-up on Melrose.</p></div><div class="ed-row"><b>Positioning</b><p>Not the cheapest eyewear, not another classic reissue: a playful, original reason to visit and take part.</p></div><div class="ed-row"><b>The rollout</b><p>Instagram, TikTok and a YouTube campaign film · brioche PR boxes for creators · an in-store squishy workshop · a public pop-up · email.</p></div></div>
+<div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 03</i><i>TAKE 1</i><i>A. LIU</i></span></div>
+</div>
+
+<div class="gm-head reveal"><span class="mono">The campaign world · AI concept visuals</span><h4>Fresh from <em>the bakery</em></h4></div>
+<div aria-label="AI concept visuals from the Gentle Monster campaign deck" class="rail-x film-rail kona-rail gm-rail" role="region" tabindex="0">
+<figure class="shot"><div class="frame"><img alt="Silver frames with pastry charms on a baking tray" loading="lazy" src="img/gm-tray.jpg" width="1400" height="788"></div><figcaption><span>01</span>The product · silver frames, pastry charms</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="Brioche-shaped PR gift box holding frames, a chef's hat and four pastry charms" loading="lazy" src="img/gm-box.jpg" width="1400" height="933"></div><figcaption><span>02</span>PR gifting · the brioche box</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="Two creators laughing with croissant and melon-pan charms" loading="lazy" src="img/gm-workshop.jpg" width="505" height="372"></div><figcaption><span>03</span>In-store creator workshop</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="Bakery-themed pop-up store with a giant croissant arch" loading="lazy" src="img/gm-popup.jpg" width="1171" height="659"></div><figcaption><span>04</span>Public pop-up · Melrose Ave, Feb 2027</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="TikTok concept: Pick your pastry, with croissant, pineapple bun, baguette and toast" loading="lazy" src="img/gm-pick.jpg" width="720" height="1280"></div><figcaption><span>05</span>TikTok hook · “Pick your pastry”</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="Product sketch: silver frame, croissant squishy and toast charm" loading="lazy" src="img/gm-sketch.jpg" width="449" height="561"></div><figcaption><span>06</span>Product sheet</figcaption></figure>
+</div>
+<p class="note">All visuals are AI-generated early concept mock-ups from our team deck. Student project; not affiliated with Gentle Monster.</p>
+<div class="onreq reveal"><span class="onreq-k">Full campaign deck · budget · timeline</span><span class="onreq-dots" aria-hidden="true"></span><a href="mailto:ayhliu03@gmail.com?subject=Gentle%20Monster%20campaign%20%28Avery%20Liu%20portfolio%29">on request →</a></div>
 </div>
 </section>
 <div class="wrap next-wrap" data-next></div>
@@ -3147,7 +3291,7 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 
 </div>
 <div class="ed ed-health reveal" aria-label="Case brief">
-<div class="ed-top"><span class="ed-no">03 / 03</span><span class="ed-tl">White paper and presentation · solo · April 2026 · 19 sources</span></div>
+<div class="ed-top"><span class="ed-no">04 / 04</span><span class="ed-tl">White paper and presentation · solo · April 2026 · 19 sources</span></div>
 <div class="scene sc-wp" data-scene>
 <div class="scene-in">
 <h3 class="wp-eq" aria-label="Licensed, not protected."><span class="l1">Licensed</span><span class="eqs">=<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="80" y1="4" x2="20" y2="96"/></svg></span><span class="l3">protected<i>?</i></span></h3>
@@ -4154,6 +4298,41 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
     plan.forEach(li => li.addEventListener('click', () => { manual = performance.now(); frac = 1; show(+li.dataset.i); }));
     window.__igTick = p => { if (performance.now() - manual < 2500) return; const f = Math.min(P.length - .001, p * P.length); frac = f % 1; show(Math.floor(f)); };
     show(0);
+  }
+}
+</script>
+<script>
+{
+  const hook = document.getElementById('gmHook'); if (hook) {
+    const charm = document.getElementById('gmCharm'), img = charm.querySelector('img'), dangle = document.getElementById('gmDangle'), meter = document.getElementById('gmMeter');
+    const still = !document.documentElement.classList.contains('motion');
+    const NAMES = { croissant: 'croissant', toast: 'toast', bun: 'brioche' };
+    let down = 0, count = 0, tick = 0;
+    const replay = (el, c) => { el.classList.remove('swing', 'drop'); void el.offsetWidth; el.classList.add(c); };
+    hook.querySelector('.gmh-pick').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+      hook.querySelectorAll('.gmh-pick button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      const p = b.dataset.p; img.src = 'img/gm-charm-' + p + '.png';
+      charm.setAttribute('aria-label', 'Squeeze the ' + NAMES[p] + ' charm (press and hold)');
+      replay(dangle, 'drop');
+    });
+    function press() { if (down) return; down = performance.now(); cancelAnimationFrame(tick); charm.style.transitionDuration = ''; charm.classList.add('sq'); meter.innerHTML = '<span>Squeezing…</span>'; }
+    function release() {
+      if (!down) return; const held = (performance.now() - down) / 1000; down = 0;
+      const rise = still ? 0 : Math.min(3.6, 1.4 + held * 1.1);
+      charm.style.transitionDuration = rise ? rise + 's' : '0s'; charm.classList.remove('sq');
+      count++; hook.classList.add('squeezed');
+      if (!rise) { meter.innerHTML = '<span>Squeezes <b>' + count + '</b></span>'; return; }
+      replay(dangle, 'swing');
+      const t0 = performance.now();
+      (function step(now) { const t = Math.min(rise, (now - t0) / 1000); meter.innerHTML = '<span>Slow rise <b>' + t.toFixed(1) + 's</b></span><span>Squeezes <b>' + count + '</b></span>'; if (t < rise) tick = requestAnimationFrame(step); })(t0);
+    }
+    charm.addEventListener('pointerdown', e => { e.preventDefault(); charm.setPointerCapture(e.pointerId); press(); });
+    charm.addEventListener('pointerup', release); charm.addEventListener('pointercancel', release); charm.addEventListener('lostpointercapture', release);
+    charm.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } });
+    charm.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
+    charm.addEventListener('contextmenu', e => e.preventDefault());
+    new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); replay(dangle, 'drop'); } }), { threshold: .4 }).observe(hook);
   }
 }
 </script>

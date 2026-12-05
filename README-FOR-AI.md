@@ -19,7 +19,8 @@ home · aboutv (About + "The toolkit" skills) · strategy (Marketing: `#kona`, `
 
 ## Marketing case studies (most recent work)
 - **Kona Village** (`#kona`): editorial spread; a sticky scroll scene `.sc-ig` = a day of Instagram Stories (sky changes sunrise→night, stories advance with scroll, posting-plan list); "What we found" five research findings; recommendation slides; one "on request" line.
-- **Burberry** (`#burberry`): editorial spread; `.sc-burb.sc-box` Heritage→Rewritten curtain; **Atelier** (`#atelier`): sewing machine sews a name into an embroidered patch (4 shapes, size slider), drag it onto a model (woman/man, coats, scarves, extras), then "Walk the runway" (perspective catwalk, photographers, soft synthesized sound).
+- **Burberry** (`#burberry`): editorial spread; `.sc-burb.sc-box` Heritage→Rewritten curtain; **Atelier** (`#atelier`): sewing machine sews a name into an embroidered patch (4 shapes, size slider), drag it onto a model (woman/man, coats, scarves, extras), then "Walk the runway" (perspective catwalk, side seating, front photographers with fixed-position shutter lights, soft synthesized sound). Patches: × on the selected patch or Delete key removes one.
+- **Gentle Monster** (`#gentle`): Bakery Squishy, AI-assisted campaign plan (USC Annenberg, team of 4). `#gmHook` squeeze test: pick a pastry charm (`img/gm-charm-*.png` cut-outs), press and hold to squash, slow-rise timer; editorial spread `.ed-gm` (chrome "Squeeze." word, planned targets, not results); AI concept rail `.gm-rail`; full deck on request.
 - **White paper** (`#health`): receipt print hook, "Licensed = protected" strike-through scroll scene.
 
 ## Content rules (from Avery)
