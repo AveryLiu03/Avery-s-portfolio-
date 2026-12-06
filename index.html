@@ -1915,6 +1915,14 @@ html.motion .ivg-q.in { animation: ivIn .55s cubic-bezier(.2,.8,.2,1); }
   .ivg-rcs { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .ivg-probe, .ivg-head2 span, .rd::after { transition: none; } }
+.found.locked { display: none; }
+#konaFound { scroll-margin-top: 90px; }
+html.motion .found.unlocked { animation: ivUnlock .9s cubic-bezier(.2,.8,.2,1); }
+@keyframes ivUnlock { from { opacity: 0; transform: translateY(24px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.ivg-unlock { margin: 12px 0 0; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.ivg-unlock b { color: #0E5C5C; font-weight: 500; }
+.ivg-unlock a { color: #E8604C; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.ivg-vs { display: block; margin-top: 8px; font-size: .9rem; color: #0E5C5C; font-weight: 600; }
 /* ===== Gentle Monster: bakery squishy (lab edition) ===== */
 .ed-gm { --edc: #2B2E34; }
 .ed-gm .ed-word { background: linear-gradient(180deg, #FFFFFF 0%, #A9ADB4 26%, #EEF0F3 44%, #4E525A 60%, #C4C7CD 78%, #6A6E76 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 8px 14px rgba(0,0,0,.28)); }
@@ -2380,12 +2388,13 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <div class="ivg-rank" id="ivRank">
 <div class="ivg-rh"><span class="mono">Try exercise E1</span><button type="button" class="ivg-reset" id="ivReset">Reset</button></div>
 <p class="ivg-rq" id="ivRq">Tap the six cards in order of what matters most to you.</p>
+<p class="ivg-unlock mono" id="ivLock"><span aria-hidden="true">🔒</span> Rank all six to unlock <b>What we found</b></p>
 <div class="ivg-rcs"><button type="button" class="ivg-rc" data-c="0"><em aria-hidden="true"></em><span>Culinary excellence and fine dining</span></button><button type="button" class="ivg-rc" data-c="1"><em aria-hidden="true"></em><span>Personalized, intuitive service</span></button><button type="button" class="ivg-rc" data-c="2"><em aria-hidden="true"></em><span>Room space, layout and privacy</span></button><button type="button" class="ivg-rc" data-c="3"><em aria-hidden="true"></em><span>Photogenic aesthetics and atmosphere</span></button><button type="button" class="ivg-rc" data-c="4"><em aria-hidden="true"></em><span>Standalone accommodations and natural setting</span></button><button type="button" class="ivg-rc" data-c="5"><em aria-hidden="true"></em><span>On-property activities and cultural programming</span></button></div>
 </div>
 </div>
 </div>
 
-<div class="found reveal">
+<div class="found reveal locked" id="konaFound">
 <div class="found-head"><span>The research · team of five</span><h4>What we found</h4><p>Five findings from reviews, interviews and the survey. Small sample, so we read them as directions to test.</p></div>
 <ol class="found-list"><li><span class="fi-n">01</span><b class="fi-s">70%</b><div><h5>Space and privacy are expected, not distinctive.</h5><p>21 of 30 put room space and privacy in their top three, yet the standalone-hale message won only 14%.</p></div></li><li><span class="fi-n">02</span><b class="fi-s">48%</b><div><h5>Show service, don't say it.</h5><p>A concrete service moment was the most-chosen message. “Personalized service” as a top-three attribute: 27%.</p></div></li><li><span class="fi-n">03</span><b class="fi-s">55%</b><div><h5>Trust comes from what guests can check.</h5><p>A typical-day video was the top source of booking confidence. 24% would walk away over unclear pricing; only 3% over price itself.</p></div></li><li><span class="fi-n">04</span><b class="fi-s">4.53 vs 3.33</b><div><h5>Culture lands after the stay.</h5><p>Past guests rated the cultural message far higher than first-time prospects (out of 5).</p></div></li><li><span class="fi-n">05</span><b class="fi-s">25% vs 50%</b><div><h5>Awareness is the first gate.</h5><p>First-time prospects who knew Kona Village vs. Four Seasons. All five who picked Kona had stayed at another Rosewood.</p></div></li></ol>
 </div>
@@ -4488,7 +4497,19 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
       rank.classList.toggle('done', order.length === rcs.length);
       if (!order.length) rq.textContent = 'Tap the six cards in order of what matters most to you.';
       else if (order.length < rcs.length) rq.innerHTML = 'Number ' + order.length + ' placed. Keep going: ' + (rcs.length - order.length) + ' left.';
-      else { rq.innerHTML = 'Now the probe we asked everyone: what would have to change for <b>' + name(order[order.length - 1]).toLowerCase() + '</b> to move up?'; }
+      else {
+        const top3 = order.slice(0, 3).map(c => c.dataset.c);
+        const vs = top3.includes('2') ? 'Like 21 of our 30 survey respondents, you put room space and privacy in your top three.' : '21 of our 30 survey respondents put room space and privacy in their top three. You didn\u2019t.';
+        rq.innerHTML = 'Now the probe we asked everyone: what would have to change for <b>' + name(order[order.length - 1]).toLowerCase() + '</b> to move up? <span class="ivg-vs">' + vs + '</span>';
+        unlock();
+      }
+    }
+    const found = $('konaFound'), lock = $('ivLock');
+    function unlock() {
+      if (!found.classList.contains('locked')) return;
+      found.classList.remove('locked'); found.classList.add('unlocked');
+      lock.innerHTML = '<a href="#konaFound">Unlocked: see what we found \u2193</a>';
+      lock.querySelector('a').addEventListener('click', e => { e.preventDefault(); found.scrollIntoView({ behavior: document.documentElement.classList.contains('motion') ? 'smooth' : 'auto', block: 'start' }); });
     }
     rcs.forEach(c => c.addEventListener('click', () => { const i = order.indexOf(c); if (i > -1) order.splice(i, 1); else order.push(c); paint(); }));
     $('ivReset').addEventListener('click', () => { order = []; paint(); });
