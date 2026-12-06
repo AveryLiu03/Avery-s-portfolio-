@@ -32,4 +32,6 @@ home · aboutv (About + "The toolkit" skills) · strategy (Marketing: `#kona`, `
 - Must work on phone and desktop.
 
 ## Home moodboards
-- The black word strip under the hero (`.mb-strip`, Film / Social / Content / Marketing / Sound / Story) is clickable. Each word opens `#mb`, a full-screen moodboard that scrolls endlessly through all six boards (a clone of Film at the end loops back to the top; tabs follow the board in view). Each board: title, handwritten kicker, a short point of view, "What I reach for" chips, links into the site, and a draggable collage of site images plus a sticky note. Content lives in the `MB` array in the last <script>. The POV lines are Avery's own words (she wrote them in Chinese; translated to English by Claude).
+- Under the hero, `#mbReel` is a film-strip "moodboard reel": six boards (Film, Social, Content, Marketing, Sound, Story), each a text frame in Avery's own words (written in Chinese, translated by Claude) followed by 4–5 image frames. It auto-scrolls in a loop (track duplicated; JS nudges scrollLeft), pauses on hover/focus, can be dragged (mouse) or swiped, and the tabs above jump to a board.
+- Images are hotlinked from the Unsplash CDN (images.unsplash.com, free under the Unsplash License). They show on GitHub Pages; the claude.ai artifact preview blocks remote images, so frames there stay as dark tints. To make them work everywhere, save the files into img/ and swap the src.
+- No portfolio work is referenced inside the moodboards (by Avery's request).
