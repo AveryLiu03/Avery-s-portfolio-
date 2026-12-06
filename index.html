@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap">
 <script>
 (function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(rm)return;d.classList.add('motion');var seen=false;try{seen=sessionStorage.getItem('al-intro')==='1'}catch(e){}if(!seen)d.classList.add('play-intro');})();
@@ -1923,116 +1923,151 @@ html.motion .found.unlocked { animation: ivUnlock .9s cubic-bezier(.2,.8,.2,1); 
 .ivg-unlock b { color: #0E5C5C; font-weight: 500; }
 .ivg-unlock a { color: #E8604C; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
 .ivg-vs { display: block; margin-top: 8px; font-size: .9rem; color: #0E5C5C; font-weight: 600; }
-/* ===== Gentle Monster: bakery squishy (lab edition) ===== */
+/* ===== Gentle Monster: editorial poster + PR box builder ===== */
 .ed-gm { --edc: #2B2E34; }
 .ed-gm .ed-word { background: linear-gradient(180deg, #FFFFFF 0%, #A9ADB4 26%, #EEF0F3 44%, #4E525A 60%, #C4C7CD 78%, #6A6E76 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 8px 14px rgba(0,0,0,.28)); }
 .gm-tnote { margin: 8px 0 0; font-size: .72rem; color: var(--soft); }
-.gm-hook { --steel: #C9CCD2; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 56px); align-items: center; margin: 0 0 clamp(48px, 7vw, 88px); padding: clamp(24px, 4vw, 52px); border-radius: 4px; color: #E6E7EA; overflow: hidden; isolation: isolate;
-  background: radial-gradient(55% 70% at 74% 26%, rgba(220,226,236,.20), transparent 70%), radial-gradient(40% 40% at 74% 92%, rgba(255,255,255,.07), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 48px), linear-gradient(160deg, #17181B, #08090A 70%); }
-.gm-hook::before { content: "GM/BAKERY"; position: absolute; right: -2%; bottom: -6%; z-index: -1; font-family: var(--display); font-size: clamp(5rem, 17vw, 15rem); line-height: .8; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.09); pointer-events: none; white-space: nowrap; }
-.gm-hook::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.08); pointer-events: none; }
-.gmh-kick { margin: 0; font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; color: #8C9099; }
-.gmh-kick::before { content: "● "; color: #E23B2E; }
-.gmh-q { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.1rem, 4.8vw, 4.1rem); line-height: .92; letter-spacing: .005em; margin: 14px 0 0; color: #EEF0F3; }
-.gmh-chr { display: block; background: linear-gradient(180deg, #FFFFFF 0%, #D4D7DC 40%, #8E929A 62%, #EEF0F3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gmh-q em { display: block; font-style: normal; -webkit-text-stroke: 1.2px #C9CCD2; color: transparent; }
-.gmh-ask { margin: 18px 0 0; font-size: .95rem; color: #A3A7AF; }
-.gmh-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.gmh-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border: 1px solid rgba(201,204,210,.35); border-radius: 2px; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #D9DBDF; background: rgba(255,255,255,.03); transition: background .25s, color .25s, border-color .25s, transform .25s; }
-.gmh-pick button img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 78%; background: #1E2024; filter: grayscale(.35) contrast(1.05); transition: filter .25s; }
-.gmh-pick button i { font-style: normal; color: #6E727A; }
-.gmh-pick button:hover { border-color: #C9CCD2; transform: translateY(-2px); }
-.gmh-pick button.on { color: #0B0C0E; border-color: transparent; background: linear-gradient(180deg, #FFFFFF, #C9CCD2 48%, #8E929A 52%, #E9EBEE); }
-.gmh-pick button.on i { color: #3A3D43; }
-.gmh-pick button.on img { filter: none; }
-.gmh-pick button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.gmh-reveal { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .8s ease, opacity .6s ease .1s; }
-.gm-hook.squeezed .gmh-reveal { max-height: 640px; opacity: 1; }
-.gmh-big { margin: 24px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1; color: #F2F3F5; }
-.gmh-big em { font-style: normal; color: transparent; -webkit-text-stroke: 1px #C9CCD2; }
-.gmh-line { margin: 10px 0 0; line-height: 1.55; color: #B4B7BE; }
-.gmh-stats { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
-.gmh-stats li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); }
-.gmh-stats b { font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: 1.55rem; background: linear-gradient(180deg, #FFFFFF, #9A9EA6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gmh-stats span { font-size: .86rem; line-height: 1.4; color: #A3A7AF; }
-.gmh-go { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
-.gmh-src { grid-column: 1 / -1; margin: 0; font-size: .56rem; letter-spacing: .06em; color: #6E727A; }
-.gmh-stage { position: relative; align-self: start; min-height: clamp(380px, 37vw, 470px); display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(28px, 3.4vw, 44px) 0 0 22px; }
-.gmh-stage::before { content: ""; position: absolute; left: 0; top: 0; bottom: 34px; width: 12px; background: repeating-linear-gradient(180deg, rgba(201,204,210,.55) 0 1px, transparent 1px 10px), repeating-linear-gradient(180deg, rgba(201,204,210,.9) 0 1px, transparent 1px 50px); background-size: 6px 100%, 12px 100%; background-repeat: no-repeat; }
-.gmh-stage::after { content: ""; position: absolute; left: 30%; right: 0; bottom: 30px; height: 60px; background: radial-gradient(50% 50% at 62% 50%, rgba(255,255,255,.14), transparent 70%); pointer-events: none; }
-.gmh-spec { position: absolute; top: 0; right: 0; margin: 0; font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: #8C9099; text-align: right; line-height: 1.7; }
-.gmh-spec b { color: #E6E7EA; font-weight: 500; }
-.gmh-glasses { position: relative; width: 84%; max-width: 500px; margin: 0 auto 0 0; aspect-ratio: 600 / 220; }
-.gmh-glasses > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
-.gmh-dangle { position: absolute; left: 93.6%; top: 22%; width: clamp(104px, 12.5vw, 146px); margin-left: calc(clamp(104px, 12.5vw, 146px) / -2); transform-origin: 50% 0; z-index: 2; }
-.gmh-chain { display: block; width: 16px; height: 36px; margin: 0 auto -4px; }
-.gmh-charm { all: unset; display: block; box-sizing: border-box; width: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transform-origin: 50% 92%; transition: transform 2.4s cubic-bezier(.12,.8,.22,1); -webkit-tap-highlight-color: transparent; }
-.gmh-charm img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 16px 16px rgba(0,0,0,.6)); }
-.gmh-charm:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
-.gmh-charm.sq { cursor: grabbing; transition: transform .14s cubic-bezier(.3,0,.5,1); transform: scale(1.17, .7); }
-.gmh-charm.sq img { filter: drop-shadow(0 6px 6px rgba(0,0,0,.65)) brightness(.95); }
-.gmh-x { position: absolute; width: 14px; height: 14px; border-color: rgba(255,255,255,.5); border-style: solid; border-width: 0; pointer-events: none; }
-.gmh-x.a { left: 22px; top: 12px; border-left-width: 1px; border-top-width: 1px; } .gmh-x.b { right: 0; bottom: 34px; border-right-width: 1px; border-bottom-width: 1px; }
-html.motion .gmh-dangle.swing { animation: gmSwing 2.6s cubic-bezier(.3,.1,.3,1); }
-html.motion .gmh-dangle.drop { animation: gmDrop .9s cubic-bezier(.2,1.2,.4,1), gmSwing 2.6s cubic-bezier(.3,.1,.3,1) .5s; }
+#gentle { --gmi: #16171A; --gmg: #6B6E74; --gms: "Cormorant Garamond", "Didot", "Bodoni 72", Georgia, serif; }
+.gmp-mi, .gmb-mi { margin: 0; font-family: var(--body); font-size: .62rem; line-height: 1.35; letter-spacing: .02em; text-transform: uppercase; color: var(--gmi); }
+.gmp-mi.r { text-align: right; }
+/* poster */
+.gmp { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 10.4; min-height: 560px; background: #E4E2DE; color: var(--gmi); margin: 0; }
+.gmp::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .22; mix-blend-mode: multiply; }
+.gmp-bg { position: absolute; inset: -6%; z-index: -1; }
+.gmp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; filter: blur(22px) grayscale(.55) brightness(1.08) contrast(.9); opacity: .78; }
+.gmp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(232,230,226,.55), rgba(232,230,226,.15) 45%, rgba(232,230,226,.5)); }
+.gmp-rules { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(33.3% - .5px), rgba(22,23,26,.16) calc(33.3% - .5px) calc(33.3% + .5px), transparent calc(33.3% + .5px), transparent calc(66.6% - .5px), rgba(22,23,26,.16) calc(66.6% - .5px) calc(66.6% + .5px), transparent calc(66.6% + .5px)), linear-gradient(180deg, transparent calc(58% - .5px), rgba(22,23,26,.16) calc(58% - .5px) calc(58% + .5px), transparent calc(58% + .5px)); }
+.gmp-top, .gmp-foot { position: absolute; left: 4.5%; right: 4.5%; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 12px; }
+.gmp-top { top: 5%; } .gmp-foot { bottom: 5%; align-items: end; }
+.gmp-mark { text-align: center; }
+.gmp-mark b { display: block; font-family: var(--gms); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.7rem); letter-spacing: .06em; line-height: 1; }
+.gmp-mark span { display: block; margin-top: 6px; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
+.gmp-card { position: absolute; z-index: 1; margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.55); background: radial-gradient(70% 60% at 40% 30%, #8A8D93, transparent 70%), linear-gradient(180deg, #6A6D72, #3A3C40 70%); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); color: #EEF0F2; }
+.gmp-card.c1 { left: 9%; top: 19%; width: 48%; height: 46%; }
+.gmp-card.c2 { right: 9%; top: 40%; width: 31%; height: 44%; }
+.gmp-no { position: absolute; right: 14px; top: 12px; z-index: 2; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
+.gmp-card figcaption { position: absolute; left: 16px; bottom: 12px; z-index: 2; font-size: .58rem; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
+.gmp-plinth { position: absolute; left: -2%; right: -2%; bottom: 0; height: 34%; background: linear-gradient(180deg, #2A2B2E 0 18%, #151618 18% 100%); }
+.gmp-plinth::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18%; background: linear-gradient(180deg, #4A4C50, #2A2B2E); }
+.gmp-prod { position: absolute; z-index: 1; left: 50%; bottom: 25%; width: 78%; height: auto; transform: translateX(-50%) rotate(-4deg); filter: drop-shadow(0 18px 14px rgba(0,0,0,.55)); }
+html.motion .gmp.in .gmp-prod { animation: gmFloat 6s ease-in-out infinite; }
+@keyframes gmFloat { 50% { transform: translateX(-50%) translateY(-6px) rotate(-3deg); } }
+.gmp-hang { position: absolute; z-index: 1; left: 50%; top: 0; width: 34%; margin-left: -17%; transform-origin: 50% 0; }
+.gmp-hang::before { content: ""; display: block; width: 1.5px; height: clamp(26px, 5vw, 54px); margin: 0 auto; background: linear-gradient(#C9CCD2, #8E929A); }
+.gmp-charm { all: unset; display: block; width: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transform-origin: 50% 92%; transition: transform 2.4s cubic-bezier(.12,.8,.22,1); -webkit-tap-highlight-color: transparent; }
+.gmp-charm img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 14px 12px rgba(0,0,0,.55)); }
+.gmp-charm.sq { cursor: grabbing; transition: transform .14s cubic-bezier(.3,0,.5,1); transform: scale(1.17, .7); }
+.gmp-charm:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+.gmp-bar { position: absolute; z-index: 2; right: 16px; bottom: 16px; width: 34%; height: 2px; background: rgba(255,255,255,.25); }
+.gmp-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--pr, 0)); background: #fff; }
+html.motion .gmp-hang.swing { animation: gmSwing 2.6s cubic-bezier(.3,.1,.3,1); }
+html.motion .gmp-hang.drop { animation: gmDrop .9s cubic-bezier(.2,1.2,.4,1), gmSwing 2.6s cubic-bezier(.3,.1,.3,1) .5s; }
 @keyframes gmSwing { 0% { transform: rotate(0); } 15% { transform: rotate(9deg); } 35% { transform: rotate(-6deg); } 55% { transform: rotate(3.5deg); } 75% { transform: rotate(-1.5deg); } 100% { transform: rotate(0); } }
 @keyframes gmDrop { 0% { transform: translateY(-60px) rotate(-8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(0); } }
-html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2s ease-in-out 1.2s infinite; }
+html.motion .gmp:not(.squeezed) .gmp-charm:not(.sq) { animation: gmNudge 3.2s ease-in-out 1.2s infinite; }
 @keyframes gmNudge { 0%, 82%, 100% { transform: scale(1); } 88% { transform: scale(1.06, .9); } 94% { transform: scale(.98, 1.03); } }
-.gmh-meter { position: absolute; left: 22px; right: 0; bottom: 0; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: #8C9099; }
-.gmh-bar { position: relative; height: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
-.gmh-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--pr, 0)); background: linear-gradient(90deg, #8E929A, #FFFFFF); }
-.gm-hook.sqz .gmh-bar i { background: linear-gradient(90deg, #8E929A, #FFFFFF 70%, #E23B2E); }
-.gmh-meter b { font-weight: 500; color: #FFFFFF; min-width: 3.6em; display: inline-block; }
-.gm-head { margin-top: clamp(30px, 5vw, 56px); }
-.gm-head h4 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; }
-.gm-head h4 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--ink); }
-.gm-head .mono { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-#gentle .gm-rail .frame { background: #0B0C0E; }
-@media (max-width: 820px) {
-  .gm-hook { grid-template-columns: minmax(0, 1fr); }
-  .gmh-stage { order: -1; min-height: 370px; }
-  .gmh-src { order: 3; }
-  .gmh-dangle { width: 104px; margin-left: -52px; }
-  .gmh-glasses { width: 80%; }
-  .gmh-meter { grid-template-columns: auto minmax(0, 1fr) auto; } .gmh-meter .gmh-cnt { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .gmh-charm, .gmh-reveal { transition: none; } }
-/* GM hook · brushed-aluminum light version (overrides lab edition) */
-.gm-hook { color: #15171A; background: radial-gradient(45% 60% at 72% 30%, rgba(255,255,255,.95), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(120,126,136,.25), transparent 70%), repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.01) 1px 3px), linear-gradient(160deg, #F1F2F4, #CDD0D5 55%, #A7ACB3); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 50px -30px rgba(20,22,26,.55); }
-.gm-hook::before { -webkit-text-stroke: 1px rgba(20,22,26,.13); }
-.gm-hook::after { border-color: rgba(20,22,26,.16); }
-.gmh-kick { color: #50545C; }
-.gmh-chr { background: linear-gradient(180deg, #4A4E56 0%, #15171A 38%, #6C7079 56%, #1E2024 78%, #3A3D43 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gmh-q em { -webkit-text-stroke: 1.2px #1E2024; }
-.gmh-ask { color: #3A3D43; }
-.gmh-pick button { color: #15171A; border-color: rgba(20,22,26,.3); background: rgba(255,255,255,.4); }
-.gmh-pick button img { background: #fff; }
-.gmh-pick button i { color: #7A7E86; }
-.gmh-pick button:hover { border-color: #15171A; }
-.gmh-pick button.on { color: #EEF0F3; background: linear-gradient(180deg, #2C2F35, #0E0F11); }
-.gmh-pick button.on i { color: #8C9099; }
-.gmh-pick button:focus-visible { outline-color: #15171A; }
-.gmh-big { color: #15171A; } .gmh-big em { -webkit-text-stroke: 1px #15171A; }
-.gmh-line { color: #33363C; }
-.gmh-stats li { border-top-color: rgba(20,22,26,.18); }
-.gmh-stats b { background: linear-gradient(180deg, #15171A, #6C7079); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gmh-stats span { color: #3A3D43; }
-.gmh-go { color: #15171A; }
-.gmh-src { color: #5E626A; }
-.gmh-stage::before { background: repeating-linear-gradient(180deg, rgba(20,22,26,.45) 0 1px, transparent 1px 10px), repeating-linear-gradient(180deg, rgba(20,22,26,.85) 0 1px, transparent 1px 50px); background-size: 6px 100%, 12px 100%; background-repeat: no-repeat; }
-.gmh-stage::after { background: radial-gradient(50% 50% at 62% 50%, rgba(20,22,26,.18), transparent 70%); }
-.gmh-spec { color: #50545C; } .gmh-spec b { color: #15171A; }
-.gmh-x { border-color: rgba(20,22,26,.5); }
-.gmh-glasses > svg { filter: drop-shadow(0 1px 0 rgba(20,22,26,.35)) drop-shadow(0 14px 16px rgba(20,22,26,.35)); }
-.gmh-charm img { filter: drop-shadow(0 16px 14px rgba(20,22,26,.35)); }
-.gmh-charm.sq img { filter: drop-shadow(0 6px 6px rgba(20,22,26,.4)) brightness(.97); }
-.gmh-charm:focus-visible { outline-color: #15171A; }
-.gmh-meter { color: #50545C; } .gmh-meter b { color: #15171A; }
-.gmh-bar { background: rgba(20,22,26,.14); }
-.gmh-bar i { background: linear-gradient(90deg, #6C7079, #15171A); }
-.gm-hook.sqz .gmh-bar i { background: linear-gradient(90deg, #6C7079, #15171A 70%, #E23B2E); }
+.gmp-pill { justify-self: center; display: inline-flex; align-items: center; gap: 14px; padding: 5px 8px; border: 1px solid rgba(22,23,26,.45); border-radius: 99px; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.gmp-pill span { min-width: 9em; text-align: center; }
+.gmp-pill button { all: unset; cursor: pointer; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; font-size: 1rem; line-height: 1; transition: background .2s, color .2s; }
+.gmp-pill button:hover, .gmp-pill button:focus-visible { background: var(--gmi); color: #fff; }
+.gmp-hint { margin: 10px 0 0; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.gmp.squeezed + .gmp-after + .gmp-hint { display: none; }
+.gmp-after { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 8px 40px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .9s ease, opacity .6s ease .15s, margin .6s ease; }
+.gmp-after.on { max-height: 700px; opacity: 1; margin: 22px 0 8px; }
+.gmp-big { grid-column: 1; margin: 0; font-family: var(--gms); font-weight: 500; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1; color: var(--gmi); }
+.gmp-big em { font-style: italic; }
+.gmp-line { grid-column: 1; margin: 6px 0 0; line-height: 1.55; color: var(--soft); }
+.gmp-stats { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--gmi); }
+.gmp-stats li { padding: 12px 14px 0 0; display: grid; gap: 6px; align-content: start; }
+.gmp-stats b { font-family: var(--gms); font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; color: var(--gmi); }
+.gmp-stats span { font-size: .86rem; line-height: 1.4; }
+.gmp-stats i { font-style: normal; font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+/* PR box builder */
+.gmb { margin-top: clamp(40px, 6vw, 72px); }
+.gmb-head .mono, .gm-head .mono { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.gmb-head h4, .gm-head h4 { margin: 6px 0 0; font-family: var(--gms); font-weight: 500; font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: .95; letter-spacing: -.01em; color: var(--gmi); }
+.gmb-head h4 em, .gm-head h4 em { font-style: italic; }
+.gmb-head p { margin: 10px 0 0; max-width: 58ch; color: var(--soft); }
+.gmb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(16px, 2.6vw, 32px); margin-top: 22px; align-items: start; }
+.gmb-stage { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(460px, 44vw, 580px); background: radial-gradient(60% 55% at 30% 18%, #8E9196, transparent 70%), linear-gradient(160deg, #6C6F74 0%, #3B3D41 55%, #1F2023 100%); color: #EEF0F2; }
+.gmb-stage::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .28; mix-blend-mode: overlay; }
+.gmb-mi { position: absolute; z-index: 3; color: #EEF0F2; }
+.gmb-mi.a { left: 6%; top: 6%; } .gmb-mi.b { right: 5%; top: 6%; text-align: right; }
+.gmb-mi b { font-weight: 500; }
+.gmb-vert { position: absolute; z-index: 3; left: 3%; bottom: 8%; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .6rem; letter-spacing: .08em; color: #EEF0F2; }
+.gmb-fit { position: absolute; z-index: 2; left: 50%; top: 20%; width: 70%; aspect-ratio: var(--ar); transform: translateX(-50%) rotate(-5deg); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.gmb-frame { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 16px rgba(0,0,0,.55)); }
+.gmb-hang { position: absolute; left: calc(var(--ax) * 100%); top: calc(var(--ay) * 100%); width: calc(var(--w) * 100%); transform: translateX(-50%) rotate(5deg); transform-origin: 50% 0; }
+.gmb-hang img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 10px rgba(0,0,0,.5)); }
+html.motion .gmb-hang.swing { animation: gmbSwing 2.4s cubic-bezier(.3,.1,.3,1); }
+@keyframes gmbSwing { 0% { transform: translateX(-50%) translateY(-24px) rotate(5deg); opacity: 0; } 25% { opacity: 1; transform: translateX(-50%) rotate(16deg); } 50% { transform: translateX(-50%) rotate(-2deg); } 75% { transform: translateX(-50%) rotate(8deg); } 100% { transform: translateX(-50%) rotate(5deg); } }
+html.motion .gmb-fit.pop { animation: gmbPop .6s cubic-bezier(.2,1.3,.4,1); }
+@keyframes gmbPop { 0% { opacity: 0; transform: translateX(-50%) translateY(14px) rotate(-8deg) scale(.94); } }
+.gmb-tray { position: absolute; z-index: 1; left: 9%; right: 9%; bottom: 9%; height: 30%; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 0 5%; border-radius: 6px; transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1);
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.28) 1.2px, transparent 1.7px) 0 0 / 9px 9px, linear-gradient(170deg, #E9EBEE 0%, #B8BCC2 40%, #D8DBDF 60%, #9A9EA5 100%);
+  box-shadow: inset 0 0 0 5px #C9CCD1, inset 0 0 0 6px #8E929A, inset 0 8px 14px rgba(0,0,0,.25), 0 24px 30px -14px rgba(0,0,0,.6); transform: perspective(700px) rotateX(18deg); }
+.gmb-tray .it { position: relative; flex: 0 1 auto; min-width: 0; height: 70%; }
+.gmb-tray .it img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
+html.motion .gmb-tray .it.new { animation: gmbIn .55s cubic-bezier(.2,1.4,.4,1); }
+@keyframes gmbIn { from { opacity: 0; transform: translateY(-30px) scale(.8); } }
+.gmb-tray .note { flex: none; align-self: center; width: clamp(84px, 11vw, 120px); aspect-ratio: 5 / 6; padding: 10px; background: #F7F5F0; color: var(--gmi); box-shadow: 0 6px 10px rgba(0,0,0,.25); transform: rotate(4deg); display: flex; flex-direction: column; justify-content: space-between; }
+.gmb-tray .note span { font-size: .5rem; letter-spacing: .08em; text-transform: uppercase; }
+.gmb-tray .note b { font-family: var(--gms); font-weight: 600; font-size: clamp(.8rem, 1.3vw, 1.05rem); line-height: 1.05; overflow-wrap: anywhere; }
+.gmb-box { position: absolute; z-index: 4; left: 50%; top: 52%; width: 66%; transform: translate(-50%, -50%) translateY(-140%); opacity: 0; pointer-events: none; transition: transform .8s cubic-bezier(.3,1.25,.4,1), opacity .3s; }
+.gmb-box > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 24px rgba(0,0,0,.6)); }
+.gmb-tag { position: absolute; left: 6%; bottom: -4%; transform: rotate(-6deg); padding: 9px 12px; background: #F7F5F0; color: var(--gmi); display: grid; gap: 2px; box-shadow: 0 8px 14px rgba(0,0,0,.35); }
+.gmb-tag span, .gmb-tag i { font-style: normal; font-size: .52rem; letter-spacing: .1em; text-transform: uppercase; }
+.gmb-tag b { font-family: var(--gms); font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
+.gmb-stamp { position: absolute; right: 4%; top: -6%; padding: 6px 12px; border: 2px solid #E8EAED; color: #E8EAED; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; transform: rotate(8deg) scale(1.6); opacity: 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1) .7s, opacity .2s .7s; }
+.gmb-stage.sealed .gmb-box { transform: translate(-50%, -50%); opacity: 1; }
+.gmb-stage.sealed .gmb-stamp { transform: rotate(8deg) scale(1); opacity: 1; }
+.gmb-stage.sealed .gmb-fit { opacity: 0; transform: translateX(-50%) translateY(40px) rotate(-5deg) scale(.7); }
+.gmb-stage.sealed .gmb-tray { opacity: 0; transform: perspective(700px) rotateX(18deg) translateY(30px) scale(.9); }
+.gmb-ctrl { display: grid; gap: 18px; }
+.gmb-l { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gmi); }
+.gmb-l b { font-family: var(--gms); font-weight: 600; font-size: 1.1rem; letter-spacing: 0; }
+.gmb-l i { font-style: normal; color: var(--soft); }
+.gmb-os { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gmb-o { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 4px; padding: 5px; border: 1px solid rgba(22,23,26,.18); background: rgba(255,255,255,.35); transition: border-color .2s, background .2s, transform .25s; }
+.gmb-o:hover { border-color: var(--gmi); transform: translateY(-2px); }
+.gmb-o.on { border-color: var(--gmi); background: #fff; box-shadow: inset 0 0 0 1px var(--gmi); }
+.gmb-o:focus-visible { outline: 2px solid var(--gmi); outline-offset: 2px; }
+.gmb-o:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.gmb-th { display: grid; place-items: center; height: 54px; background: linear-gradient(160deg, #8A8D92, #3B3D41); overflow: hidden; }
+.gmb-os.f3 .gmb-th { height: 58px; }
+.gmb-th img { display: block; height: 46px; width: auto; max-width: 88%; object-fit: contain; }
+.gmb-os.f3 .gmb-th img { height: 50px; }
+.gmb-o.sq .gmb-th img { height: 48px; }
+.gmb-ol { font-size: .6rem; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: var(--gmi); }
+.gmb-ol i { display: block; font-style: normal; color: var(--soft); }
+.gmb-in { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid rgba(22,23,26,.3); background: #fff; font: 500 1.05rem/1 var(--gms); color: var(--gmi); border-radius: 0; }
+.gmb-in:focus { outline: 2px solid var(--gmi); outline-offset: 1px; }
+.gmb-seal { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 14px 18px; background: var(--gmi); color: #F2F3F5; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; transition: background .2s, transform .2s; }
+.gmb-seal:hover { background: #2E3036; transform: translateY(-2px); }
+.gmb-seal:focus-visible { outline: 2px solid var(--gmi); outline-offset: 3px; }
+.gm-head { margin-top: clamp(40px, 6vw, 72px); }
 #gentle .gm-rail .frame { background: #D9DCE0; }
+@media (max-width: 820px) {
+  .gmp { aspect-ratio: auto; min-height: 0; display: grid; gap: 14px; padding: 18px 16px; }
+  .gmp-top, .gmp-foot { position: static; grid-template-columns: 1fr 1fr; }
+  .gmp-mark { grid-column: 1 / -1; grid-row: 1; margin-bottom: 4px; }
+  .gmp-foot .gmp-pill { grid-column: 1 / -1; grid-row: 1; margin-bottom: 6px; }
+  .gmp-card { position: relative; left: auto !important; right: auto !important; top: auto !important; }
+  .gmp-card.c1 { width: 100%; aspect-ratio: 4 / 3; height: auto; }
+  .gmp-card.c2 { width: 74%; aspect-ratio: 3 / 4; height: auto; margin: -26px 0 0 auto; }
+  .gmp-rules { display: none; }
+  .gmp-after { grid-template-columns: minmax(0, 1fr); }
+  .gmp-stats { grid-column: 1; grid-row: auto; grid-template-columns: minmax(0, 1fr); margin-top: 10px; }
+  .gmp-stats li { grid-template-columns: 5.4em minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid rgba(22,23,26,.15); } .gmp-stats i { grid-column: 2; }
+  .gmb-grid { grid-template-columns: minmax(0, 1fr); }
+  .gmb-stage { min-height: 440px; }
+  .gmb-mi.b { display: none; }
+  .gmb-tray .note { width: 78px; padding: 7px; } .gmb-tray .note b { font-size: .74rem; }
+  .gmb-fit { width: 82%; top: 22%; }
+  .gmb-tray { left: 5%; right: 5%; height: 27%; }
+  .gmb-box { width: 82%; }
+}
+@media (prefers-reduced-motion: reduce) { .gmp-charm, .gmp-after, .gmb-box, .gmb-fit, .gmb-tray, .gmb-stamp { transition: none; } }
 /* ===== runway v3: side seating, front photographers, fixed-position shutter lights ===== */
 .rw-stage { z-index: 1; background: radial-gradient(ellipse at 50% 13%, #5b5354, transparent 57%), linear-gradient(#221d24, #0f0d12 62%); transition: opacity .45s ease; }
 .room.runway .spot { opacity: 0; }
@@ -2739,60 +2774,43 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 </section>
 <section class="case" data-scene="SC 03 · Gentle Monster" id="gentle">
 <div class="wrap">
-<div class="gm-hook reveal" id="gmHook">
-<div class="gmh-copy">
-<p class="gmh-kick mono">GM Bakery Lab · test before the case study</p>
-<h3 class="gmh-q"><span class="gmh-chr">Frame your look.</span><em>Squeeze out the stress.</em></h3>
-<p class="gmh-ask">Pick a specimen, then press and hold the charm.</p>
-<div class="gmh-pick" role="group" aria-label="Pick your pastry">
-<button type="button" class="on" data-p="croissant" aria-pressed="true"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600"><span><i>01</i> Croissant</span></button>
-<button type="button" data-p="toast" aria-pressed="false"><img src="img/gm-charm-toast.png" alt="" width="280" height="562"><span><i>02</i> Toast</span></button>
-<button type="button" data-p="bun" aria-pressed="false"><img src="img/gm-charm-bun.png" alt="" width="338" height="588"><span><i>03</i> Brioche</span></button>
+<div class="gmp reveal" id="gmPoster">
+<div class="gmp-bg" aria-hidden="true"><img src="img/gm-look2.jpg" alt="" loading="lazy"></div>
+<div class="gmp-rules" aria-hidden="true"></div>
+<div class="gmp-top">
+<p class="gmp-mi">Curated for<br>first-time buyers</p>
+<div class="gmp-mark"><b>GENTLE MONSTER</b><span>Bakery Squishy</span></div>
+<p class="gmp-mi r">AI-assisted campaign<br>USC Annenberg · 2026</p>
 </div>
-<div class="gmh-reveal" aria-live="polite">
-<p class="gmh-big">Felt good? <em>That's the pitch.</em></p>
-<p class="gmh-line">A sculptural frame is a considered purchase. A pastry charm you can touch, swap and squeeze is an easy first one, and a reason to walk into the store.</p>
-<ul class="gmh-stats">
-<li><b>86%</b><span>of shoppers 18–44 say touching a product is essential to buying it</span></li>
-<li><b>+168%</b><span>Google search interest in bag charms in 2025</span></li>
-<li><b>2×+</b><span>adults 18–44 vs. 45+ likely to buy fidget toys and collectibles</span></li>
+<figure class="gmp-card c1">
+<span class="gmp-no">No. 001</span>
+<span class="gmp-plinth" aria-hidden="true"></span>
+<img class="gmp-prod" src="img/gm-hero-frame.webp" alt="AI concept: molten chrome sunglasses with baguette squishy charms" width="854" height="406">
+<figcaption>Eyewear — molten series<br>Charm-ready / limited</figcaption>
+</figure>
+<figure class="gmp-card c2" id="gmSq">
+<span class="gmp-no">No. 002</span>
+<span class="gmp-plinth" aria-hidden="true"></span>
+<div class="gmp-hang" id="gmDangle"><button type="button" class="gmp-charm" id="gmCharm" aria-label="Squeeze the croissant charm (press and hold)"><img src="img/gm-charm-croissant.webp" alt="" draggable="false" width="300" height="598"></button></div>
+<figcaption><span id="gmRise">Squishy — press &amp; hold</span><br><span id="gmCnt">Slow rise —</span></figcaption>
+<span class="gmp-bar" aria-hidden="true"><i id="gmBar"></i></span>
+</figure>
+<div class="gmp-foot">
+<p class="gmp-mi">Pop-up · Melrose Ave<br>Feb 2027</p>
+<div class="gmp-pill" role="group" aria-label="Pick a pastry"><button type="button" id="gmPrev" aria-label="Previous pastry">+</button><span id="gmName">Croissant</span><button type="button" id="gmNext" aria-label="Next pastry">+</button></div>
+<p class="gmp-mi r">Frame your look.<br>Squeeze out the stress.</p>
+</div>
+</div>
+<div class="gmp-after" id="gmAfter" aria-live="polite">
+<p class="gmp-big">Felt good? <em>That’s the pitch.</em></p>
+<p class="gmp-line">A sculptural frame is a considered purchase. A pastry charm you can touch, swap and squeeze is an easy first one, and a reason to walk into the store.</p>
+<ul class="gmp-stats">
+<li><b>86%</b><span>of shoppers 18–44 say touching a product is essential to buying it</span><i>Quad + The Harris Poll, 2025</i></li>
+<li><b>+168%</b><span>Google search interest in bag charms in 2025</span><i>JOOR, 2025</i></li>
+<li><b>2×+</b><span>adults 18–44 vs. 45+ likely to buy fidget toys and collectibles</span><i>CivicScience, 2026</i></li>
 </ul>
-<a class="gmh-go" href="#gmCase">See the campaign ↓</a>
 </div>
-</div>
-<div class="gmh-stage">
-<span class="gmh-x a" aria-hidden="true"></span><span class="gmh-x b" aria-hidden="true"></span>
-<p class="gmh-spec" aria-hidden="true">Specimen <b id="gmSpec">01 / Croissant</b><br>Squishy PU · silver chain<br>Frame · chrome</p>
-<div class="gmh-glasses">
-<svg viewBox="0 0 600 220" aria-hidden="true">
-<defs>
-<linearGradient id="gmChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#C9CCD2"/><stop offset=".45" stop-color="#F6F7F9"/><stop offset=".62" stop-color="#80848C"/><stop offset=".8" stop-color="#E4E6EA"/><stop offset="1" stop-color="#9A9EA6"/></linearGradient>
-<linearGradient id="gmLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3E46" stop-opacity=".9"/><stop offset=".5" stop-color="#121316" stop-opacity=".94"/><stop offset="1" stop-color="#050506" stop-opacity=".96"/></linearGradient>
-<radialGradient id="gmDrop" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3C7CE"/><stop offset=".8" stop-color="#6F737B"/><stop offset="1" stop-color="#D9DCE1"/></radialGradient>
-</defs>
-<path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" fill="url(#gmLens)"/>
-<path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" fill="url(#gmLens)"/>
-<g fill="#fff" opacity=".16"><path d="M96 70c20-26 70-32 110-26L120 150c-30-20-36-52-24-80z"/><path d="M366 70c20-26 70-32 110-26L390 150c-30-20-36-52-24-80z"/></g>
-<g fill="none" stroke="url(#gmChrome)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" stroke-width="15"/>
-<path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" stroke-width="15"/>
-<path d="M262 66c16-20 60-20 76 0" stroke-width="13"/>
-<path d="M72 60 30 48M528 60l42-12" stroke-width="14"/>
-</g>
-<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".85"><path d="M92 46c22-12 60-16 92-12" stroke-width="3"/><path d="M508 46c-22-12-60-16-92-12" stroke-width="3"/><path d="M276 58c12-8 36-8 48 0" stroke-width="2.4"/></g>
-<circle cx="86" cy="34" r="15" fill="url(#gmDrop)"/><circle cx="514" cy="34" r="15" fill="url(#gmDrop)"/>
-<circle cx="236" cy="150" r="9" fill="url(#gmDrop)"/><circle cx="364" cy="150" r="9" fill="url(#gmDrop)"/>
-<circle cx="562" cy="51" r="8" fill="url(#gmDrop)"/><circle cx="38" cy="51" r="8" fill="url(#gmDrop)"/>
-</svg>
-<div class="gmh-dangle" id="gmDangle">
-<svg class="gmh-chain" viewBox="0 0 20 46" aria-hidden="true"><g fill="none" stroke="url(#gmChrome)" stroke-width="3.2"><ellipse cx="10" cy="7" rx="5" ry="6"/><ellipse cx="10" cy="22" rx="3.6" ry="6.5"/><ellipse cx="10" cy="37" rx="5" ry="6"/></g></svg>
-<button type="button" class="gmh-charm" id="gmCharm" aria-label="Squeeze the croissant charm (press and hold)"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600" draggable="false"></button>
-</div>
-</div>
-<p class="gmh-meter mono" id="gmMeter"><span>Pressure</span><span class="gmh-bar" aria-hidden="true"><i id="gmBar"></i></span><span id="gmRise" aria-live="polite">Press &amp; hold</span><span class="gmh-cnt" id="gmCnt"></span></p>
-</div>
-<p class="gmh-src mono">Charms: AI concept visuals from our team deck · stats: Quad + The Harris Poll 2025 · JOOR 2025 · CivicScience 2026</p>
-</div>
+<p class="gmp-hint mono" id="gmHint">Press and hold No. 002 · tap + to change the pastry</p>
 
 <div class="case-top reveal" id="gmCase">
 <div>
@@ -2810,6 +2828,30 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <p class="gm-tnote">Planned targets from the proposal, not results.</p>
 <div class="ed-rows"><div class="ed-row"><b>The brief</b><p>An AI-assisted digital campaign for Gentle Monster, from audience research to budget and timeline.</p></div><div class="ed-row"><b>The audience</b><p>Fashion-forward women 18–34 in LA who know the brand but haven't bought yet, plus existing customers looking for a reason to come back.</p></div><div class="ed-row"><b>The idea</b><p>Silver frames with croissant, toast and pastry squishy charms, launched from a bakery-themed pop-up on Melrose.</p></div><div class="ed-row"><b>Positioning</b><p>Not the cheapest eyewear, not another classic reissue: a playful, original reason to visit and take part.</p></div><div class="ed-row"><b>The rollout</b><p>Instagram, TikTok and a YouTube campaign film · brioche PR boxes for creators · an in-store squishy workshop · a public pop-up · email.</p></div></div>
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 03</i><i>TAKE 1</i><i>A. LIU</i></span></div>
+</div>
+
+<div class="gmb reveal" id="gmBuild">
+<div class="gmb-head"><span class="mono">The rollout · creator seeding</span><h4>Build the <em>PR box</em></h4><p>Pair a frame with a charm, pack the box and address it to a creator. Same moves as the brioche PR kit in our plan.</p></div>
+<div class="gmb-grid">
+<div class="gmb-stage" id="gmStage">
+<p class="gmb-mi a" aria-hidden="true">Frame — <b id="gmF">Molten Round · Optical</b><br>Charm — <b id="gmC">Croissant</b><br>In the box — <b id="gmN">3 charms</b><br>To — <b id="gmT">@creator</b></p>
+<p class="gmb-vert" aria-hidden="true">PR_SAMPLE_GM_BAKERY</p>
+<p class="gmb-mi b" aria-hidden="true">Gentle Monster<br>Bakery Squishy<br>Creator kit</p>
+<div class="gmb-fit" id="gmFit" style="--ar: 732 / 338">
+<img class="gmb-frame" id="gmFrame" src="img/gm-frame-round.webp" alt="Selected frame: Molten Round" width="732" height="338">
+<div class="gmb-hang" id="gmHang" style="--ax:.836;--ay:.58;--w:.17"><img id="gmHangImg" src="img/gm-charm-croissant.webp" alt=""></div>
+</div>
+<div class="gmb-tray" id="gmTray" aria-label="Box contents"></div>
+<div class="gmb-box" id="gmBoxed" aria-hidden="true"><img src="img/gm-brioche-box.webp" alt="" width="714" height="418"><div class="gmb-tag"><span>Bakery Squishy · PR</span><b id="gmTagTo">@creator</b><i id="gmTagNo">No. 001</i></div><span class="gmb-stamp">Sealed</span></div>
+</div>
+<div class="gmb-ctrl">
+<div class="gmb-f"><p class="gmb-l"><b>01</b> Frame</p><div class="gmb-os f3" role="group" aria-label="Frame"><button type="button" class="gmb-o on" data-f="round" aria-pressed="true"><span class="gmb-th"><img src="img/gm-frame-round.webp" alt="" loading="lazy"></span><span class="gmb-ol">Molten Round<i>Optical</i></span></button><button type="button" class="gmb-o" data-f="rect" aria-pressed="false"><span class="gmb-th"><img src="img/gm-frame-rect.webp" alt="" loading="lazy"></span><span class="gmb-ol">Molten Rect<i>Sun</i></span></button><button type="button" class="gmb-o" data-f="shield" aria-pressed="false"><span class="gmb-th"><img src="img/gm-frame-shield.webp" alt="" loading="lazy"></span><span class="gmb-ol">Shield<i>Sport</i></span></button></div></div>
+<div class="gmb-f"><p class="gmb-l"><b>02</b> Charm on the frame</p><div class="gmb-os" role="group" aria-label="Charm on the frame"><button type="button" class="gmb-o sq on" data-c="croissant" aria-pressed="true"><span class="gmb-th"><img src="img/gm-charm-croissant.webp" alt="" loading="lazy"></span><span class="gmb-ol">Croissant</span></button><button type="button" class="gmb-o sq" data-c="toast" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-toast.webp" alt="" loading="lazy"></span><span class="gmb-ol">Toast</span></button><button type="button" class="gmb-o sq" data-c="bun" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-bun.webp" alt="" loading="lazy"></span><span class="gmb-ol">Brioche</span></button><button type="button" class="gmb-o sq" data-c="pretzel" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-pretzel.webp" alt="" loading="lazy"></span><span class="gmb-ol">Pretzel</span></button><button type="button" class="gmb-o sq" data-c="baguette" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-baguette.webp" alt="" loading="lazy"></span><span class="gmb-ol">Baguette</span></button><button type="button" class="gmb-o sq" data-c="silver" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-silver.webp" alt="" loading="lazy"></span><span class="gmb-ol">Silver croissant</span></button></div></div>
+<div class="gmb-f"><p class="gmb-l"><b>03</b> In the box <i>up to 3</i></p><div class="gmb-os" role="group" aria-label="Charms in the box"><button type="button" class="gmb-o sq" data-x="croissant" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-croissant.webp" alt="" loading="lazy"></span><span class="gmb-ol">Croissant</span></button><button type="button" class="gmb-o sq on" data-x="toast" aria-pressed="true"><span class="gmb-th"><img src="img/gm-charm-toast.webp" alt="" loading="lazy"></span><span class="gmb-ol">Toast</span></button><button type="button" class="gmb-o sq" data-x="bun" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-bun.webp" alt="" loading="lazy"></span><span class="gmb-ol">Brioche</span></button><button type="button" class="gmb-o sq on" data-x="pretzel" aria-pressed="true"><span class="gmb-th"><img src="img/gm-charm-pretzel.webp" alt="" loading="lazy"></span><span class="gmb-ol">Pretzel</span></button><button type="button" class="gmb-o sq" data-x="baguette" aria-pressed="false"><span class="gmb-th"><img src="img/gm-charm-baguette.webp" alt="" loading="lazy"></span><span class="gmb-ol">Baguette</span></button><button type="button" class="gmb-o sq on" data-x="silver" aria-pressed="true"><span class="gmb-th"><img src="img/gm-charm-silver.webp" alt="" loading="lazy"></span><span class="gmb-ol">Silver croissant</span></button></div></div>
+<div class="gmb-f"><label class="gmb-l" for="gmTo"><b>04</b> Send to</label><input id="gmTo" class="gmb-in" type="text" maxlength="22" placeholder="@creator" autocomplete="off" spellcheck="false"></div>
+<button type="button" class="gmb-seal" id="gmSeal">Seal the box →</button>
+</div>
+</div>
 </div>
 
 <div class="gm-head reveal"><span class="mono">The campaign world · AI concept visuals</span><h4>Out of <em>the lab</em></h4></div>
@@ -4455,42 +4497,76 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 </script>
 <script>
 {
-  const hook = document.getElementById('gmHook'); if (hook) {
-    const charm = document.getElementById('gmCharm'), img = charm.querySelector('img'), dangle = document.getElementById('gmDangle'), meter = document.getElementById('gmMeter');
-    const still = !document.documentElement.classList.contains('motion');
-    const NAMES = { croissant: 'croissant', toast: 'toast', bun: 'brioche' };
-    let down = 0, count = 0, tick = 0;
+  const poster = document.getElementById('gmPoster'); if (poster) {
+    const motion = () => document.documentElement.classList.contains('motion');
     const replay = (el, c) => { el.classList.remove('swing', 'drop'); void el.offsetWidth; el.classList.add(c); };
-    hook.querySelector('.gmh-pick').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
-      hook.querySelectorAll('.gmh-pick button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-      const p = b.dataset.p; img.src = 'img/gm-charm-' + p + '.png';
-      charm.setAttribute('aria-label', 'Squeeze the ' + NAMES[p] + ' charm (press and hold)');
-      spec.textContent = { croissant: '01 / Croissant', toast: '02 / Toast', bun: '03 / Brioche' }[p];
-      replay(dangle, 'drop');
-    });
-    const bar = document.getElementById('gmBar'), riseEl = document.getElementById('gmRise'), cntEl = document.getElementById('gmCnt'), spec = document.getElementById('gmSpec');
+    /* poster: squeeze */
+    const P = [['croissant', 'Croissant'], ['toast', 'Toast'], ['bun', 'Brioche'], ['pretzel', 'Pretzel'], ['baguette', 'Baguette'], ['silver', 'Silver croissant']];
+    const charm = document.getElementById('gmCharm'), cimg = charm.querySelector('img'), dangle = document.getElementById('gmDangle');
+    const bar = document.getElementById('gmBar'), rise = document.getElementById('gmRise'), cnt = document.getElementById('gmCnt'), nameEl = document.getElementById('gmName'), after = document.getElementById('gmAfter');
+    let pi = 0, down = 0, count = 0, tick = 0;
     const setP = v => bar.style.setProperty('--pr', v.toFixed(3));
-    function press() {
-      if (down) return; down = performance.now(); cancelAnimationFrame(tick); charm.style.transitionDuration = ''; charm.classList.add('sq'); hook.classList.add('sqz'); riseEl.textContent = 'Squeezing';
-      (function grow(now) { if (!down) return; setP(Math.min(1, .25 + (now - down) / 1600)); tick = requestAnimationFrame(grow); })(down);
-    }
+    function pick(d) { pi = (pi + d + P.length) % P.length; cimg.src = 'img/gm-charm-' + P[pi][0] + '.webp'; nameEl.textContent = P[pi][1]; charm.setAttribute('aria-label', 'Squeeze the ' + P[pi][1].toLowerCase() + ' charm (press and hold)'); replay(dangle, 'drop'); }
+    document.getElementById('gmPrev').addEventListener('click', () => pick(-1));
+    document.getElementById('gmNext').addEventListener('click', () => pick(1));
+    function press() { if (down) return; down = performance.now(); cancelAnimationFrame(tick); charm.style.transitionDuration = ''; charm.classList.add('sq'); rise.textContent = 'Squishy — squeezing';
+      (function grow(n) { if (!down) return; setP(Math.min(1, .25 + (n - down) / 1600)); tick = requestAnimationFrame(grow); })(down); }
     function release() {
-      if (!down) return; const held = (performance.now() - down) / 1000; down = 0; cancelAnimationFrame(tick); hook.classList.remove('sqz');
-      const rise = still ? 0 : Math.min(3.6, 1.4 + held * 1.1), p0 = Math.min(1, .25 + held / 1.6);
-      charm.style.transitionDuration = rise ? rise + 's' : '0s'; charm.classList.remove('sq');
-      count++; hook.classList.add('squeezed'); cntEl.innerHTML = 'No. <b>' + String(count).padStart(2, '0') + '</b>';
-      if (!rise) { setP(0); riseEl.innerHTML = 'Squeezed'; return; }
-      replay(dangle, 'swing');
-      const t0 = performance.now();
-      (function step(now) { const t = Math.min(rise, (now - t0) / 1000), k = t / rise; setP(p0 * (1 - (1 - Math.pow(1 - k, 3)))); riseEl.innerHTML = 'Slow rise <b>' + t.toFixed(1) + 's</b>'; if (t < rise) tick = requestAnimationFrame(step); })(t0);
+      if (!down) return; const held = (performance.now() - down) / 1000; down = 0; cancelAnimationFrame(tick);
+      const r = motion() ? Math.min(3.6, 1.4 + held * 1.1) : 0, p0 = Math.min(1, .25 + held / 1.6);
+      charm.style.transitionDuration = r ? r + 's' : '0s'; charm.classList.remove('sq');
+      count++; poster.classList.add('squeezed'); after.classList.add('on'); rise.textContent = 'Squishy — No. ' + String(count).padStart(3, '0');
+      if (!r) { setP(0); cnt.textContent = 'Slow rise —'; return; }
+      replay(dangle, 'swing'); const t0 = performance.now();
+      (function step(n) { const t = Math.min(r, (n - t0) / 1000), k = t / r; setP(p0 * Math.pow(1 - k, 3)); cnt.textContent = 'Slow rise ' + t.toFixed(1) + 's'; if (t < r) tick = requestAnimationFrame(step); })(t0);
     }
     charm.addEventListener('pointerdown', e => { e.preventDefault(); charm.setPointerCapture(e.pointerId); press(); });
-    charm.addEventListener('pointerup', release); charm.addEventListener('pointercancel', release); charm.addEventListener('lostpointercapture', release);
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => charm.addEventListener(ev, release));
     charm.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } });
     charm.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
     charm.addEventListener('contextmenu', e => e.preventDefault());
-    new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); replay(dangle, 'drop'); } }), { threshold: .4 }).observe(hook);
+    new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); poster.classList.add('in'); replay(dangle, 'drop'); } }), { threshold: .35 }).observe(poster);
+
+    /* PR box builder */
+    const B = document.getElementById('gmBuild');
+    const FR = { round: ['Molten Round', 'Optical', .836, .58, '732 / 338'], rect: ['Molten Rect', 'Sun', .857, .519, '854 / 395'], shield: ['Shield', 'Sport', .823, .70, '1205 / 460'] };
+    const CW = { croissant: .17, toast: .15, bun: .18, pretzel: .21, baguette: .13, silver: .2 };
+    const CN = Object.fromEntries(P);
+    const $ = id => document.getElementById(id);
+    const stage = $('gmStage'), fit = $('gmFit'), frame = $('gmFrame'), hang = $('gmHang'), himg = $('gmHangImg'), tray = $('gmTray'), to = $('gmTo'), seal = $('gmSeal');
+    let st = { f: 'round', c: 'croissant', x: ['toast', 'pretzel', 'silver'] }, sealed = false, no = 0;
+    const handle = () => { let v = to.value.trim().replace(/\s+/g, ''); if (!v) return '@creator'; return v[0] === '@' ? v : '@' + v; };
+    function info() {
+      $('gmF').textContent = FR[st.f][0] + ' · ' + FR[st.f][1]; $('gmC').textContent = CN[st.c];
+      $('gmN').textContent = st.x.length + (st.x.length === 1 ? ' charm' : ' charms'); $('gmT').textContent = handle();
+      const nb = tray.querySelector('.note b'); if (nb) nb.textContent = handle();
+    }
+    function drawTray(added) {
+      tray.innerHTML = st.x.map(k => '<span class="it' + (k === added ? ' new' : '') + '"><img src="img/gm-charm-' + k + '.webp" alt="' + CN[k] + ' charm"></span>').join('') + '<span class="note"><span>For you, from the bakery</span><b></b></span>';
+      info();
+    }
+    function setFrame(k) { st.f = k; const f = FR[k]; frame.src = 'img/gm-frame-' + k + '.webp'; frame.alt = 'Selected frame: ' + f[0]; fit.style.setProperty('--ar', f[4]); hang.style.setProperty('--ax', f[2]); hang.style.setProperty('--ay', f[3]); fit.classList.remove('pop'); void fit.offsetWidth; fit.classList.add('pop'); info(); }
+    function setCharm(k) { st.c = k; himg.src = 'img/gm-charm-' + k + '.webp'; hang.style.setProperty('--w', CW[k]); hang.classList.remove('swing'); void hang.offsetWidth; hang.classList.add('swing'); info(); }
+    function sync() {
+      B.querySelectorAll('[data-f]').forEach(b => { const on = b.dataset.f === st.f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      B.querySelectorAll('[data-c]').forEach(b => { const on = b.dataset.c === st.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      B.querySelectorAll('[data-x]').forEach(b => { const on = st.x.includes(b.dataset.x); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.disabled = !on && st.x.length >= 3; });
+    }
+    function unseal() { if (!sealed) return; sealed = false; stage.classList.remove('sealed'); seal.textContent = 'Seal the box →'; }
+    B.addEventListener('click', e => {
+      const b = e.target.closest('.gmb-o'); if (!b || b.disabled) return; unseal();
+      if (b.dataset.f && b.dataset.f !== st.f) setFrame(b.dataset.f);
+      else if (b.dataset.c && b.dataset.c !== st.c) setCharm(b.dataset.c);
+      else if (b.dataset.x) { const k = b.dataset.x, i = st.x.indexOf(k); if (i > -1) { st.x.splice(i, 1); drawTray(); } else if (st.x.length < 3) { st.x.push(k); drawTray(k); } }
+      sync();
+    });
+    to.addEventListener('input', () => { unseal(); info(); });
+    seal.addEventListener('click', () => {
+      if (sealed) { unseal(); return; }
+      sealed = true; no++; $('gmTagTo').textContent = handle(); $('gmTagNo').textContent = 'No. ' + String(no).padStart(3, '0') + ' · ' + FR[st.f][0] + ' + ' + CN[st.c];
+      stage.classList.add('sealed'); seal.textContent = 'Open it again ↺';
+    });
+    drawTray(); sync(); info();
   }
 }
 </script>
