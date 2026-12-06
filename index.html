@@ -1946,14 +1946,13 @@ html.motion .gmp.in .gmp-bg img { animation: gmPan 24s ease-in-out infinite alte
 .gmp-mark { color: #F4F1EC; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
 .gmp-mark b { display: block; font-family: var(--gms); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.7rem); letter-spacing: .06em; line-height: 1; }
 .gmp-mark span { display: block; margin-top: 6px; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
-.gmp-card { position: absolute; z-index: 1; margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.55); background: radial-gradient(70% 60% at 40% 30%, #8A8D93, transparent 70%), linear-gradient(180deg, #6A6D72, #3A3C40 70%); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); color: #EEF0F2; }
+.gmp-card { position: absolute; z-index: 1; margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.38); border-radius: 2px; background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 60%); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 24px 50px -30px rgba(0,0,0,.5); color: #F4F1EC; }
 .gmp-card.c1 { left: 9%; top: 19%; width: 48%; height: 46%; }
 .gmp-card.c2 { right: 9%; top: 40%; width: 31%; height: 44%; }
 .gmp-no { position: absolute; right: 14px; top: 12px; z-index: 2; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
-.gmp-card figcaption { position: absolute; left: 16px; bottom: 12px; z-index: 2; font-size: .58rem; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
-.gmp-plinth { position: absolute; left: -2%; right: -2%; bottom: 0; height: 34%; background: linear-gradient(180deg, #2A2B2E 0 18%, #151618 18% 100%); }
-.gmp-plinth::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18%; background: linear-gradient(180deg, #4A4C50, #2A2B2E); }
-.gmp-prod { position: absolute; z-index: 1; left: 50%; bottom: 25%; width: 78%; height: auto; transform: translateX(-50%) rotate(-4deg); filter: drop-shadow(0 18px 14px rgba(0,0,0,.55)); }
+.gmp-card figcaption { color: #F4F1EC; position: absolute; left: 16px; bottom: 12px; z-index: 2; text-shadow: 0 1px 6px rgba(0,0,0,.5); font-size: .58rem; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
+.gmp-plinth { position: absolute; left: 12%; right: 12%; bottom: 20%; height: 10%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.38), transparent 70%); }
+.gmp-prod { position: absolute; z-index: 1; left: 50%; bottom: 27%; width: 80%; height: auto; transform: translateX(-50%) rotate(-4deg); filter: drop-shadow(0 18px 14px rgba(0,0,0,.55)); }
 html.motion .gmp.in .gmp-prod { animation: gmFloat 6s ease-in-out infinite; }
 @keyframes gmFloat { 50% { transform: translateX(-50%) translateY(-6px) rotate(-3deg); } }
 .gmp-hang { position: absolute; z-index: 1; left: 50%; top: 0; width: 34%; margin-left: -17%; transform-origin: 50% 0; }
@@ -2814,7 +2813,7 @@ html.motion .gmb-tray .it.new { animation: gmbIn .55s cubic-bezier(.2,1.4,.4,1);
 <span class="gmp-bar" aria-hidden="true"><i id="gmBar"></i></span>
 </figure>
 <div class="gmp-foot">
-<p class="gmp-mi">Pop-up · Melrose Ave<br>Feb 2027</p>
+<p class="gmp-mi">Pop-up · Melrose Ave<br>Date TBD</p>
 <div class="gmp-pill" role="group" aria-label="Pick a pastry"><button type="button" id="gmPrev" aria-label="Previous pastry">+</button><span id="gmName">Croissant</span><button type="button" id="gmNext" aria-label="Next pastry">+</button></div>
 <p class="gmp-mi r">Frame your look.<br>Squeeze out the stress.</p>
 </div>
@@ -2878,7 +2877,7 @@ html.motion .gmb-tray .it.new { animation: gmbIn .55s cubic-bezier(.2,1.4,.4,1);
 <figure class="shot"><div class="frame"><img alt="Silver frames with pastry charms on a baking tray" loading="lazy" src="img/gm-tray.jpg" width="1400" height="788"></div><figcaption><span>01</span>The product · silver frames, pastry charms</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Brioche-shaped PR gift box holding frames, a chef's hat and four pastry charms" loading="lazy" src="img/gm-box.jpg" width="1400" height="933"></div><figcaption><span>02</span>PR gifting · the brioche box</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Two creators laughing with croissant and melon-pan charms" loading="lazy" src="img/gm-workshop.jpg" width="505" height="372"></div><figcaption><span>03</span>In-store creator workshop</figcaption></figure>
-<figure class="shot"><div class="frame"><img alt="Bakery-themed pop-up store with a giant croissant arch" loading="lazy" src="img/gm-popup.jpg" width="1171" height="659"></div><figcaption><span>04</span>Public pop-up · Melrose Ave, Feb 2027</figcaption></figure>
+<figure class="shot"><div class="frame"><img alt="Bakery-themed pop-up store with a giant croissant arch" loading="lazy" src="img/gm-popup.jpg" width="1171" height="659"></div><figcaption><span>04</span>Public pop-up · Melrose Ave · date TBD</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="TikTok concept: Pick your pastry, with croissant, pineapple bun, baguette and toast" loading="lazy" src="img/gm-pick.jpg" width="720" height="1280"></div><figcaption><span>05</span>TikTok hook · “Pick your pastry”</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Product sketch: silver frame, croissant squishy and toast charm" loading="lazy" src="img/gm-sketch.jpg" width="449" height="561"></div><figcaption><span>06</span>Product sheet</figcaption></figure>
 </div>
