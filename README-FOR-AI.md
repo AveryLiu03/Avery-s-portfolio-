@@ -32,4 +32,4 @@ home · aboutv (About + "The toolkit" skills) · strategy (Marketing: `#kona`, `
 - Must work on phone and desktop.
 
 ## Home moodboards
-- The black word strip under the hero (`.mb-strip`, Film / Social / Content / Marketing / Sound / Story) is clickable. Each word opens `#mb`, a full-screen moodboard: title, handwritten kicker, a short point of view, "What I reach for" chips, links into the site, and a draggable collage of site images plus a sticky note. Content lives in the `MB` array in the last <script>. The POV lines are Claude-drafted copy for Avery to edit.
+- The black word strip under the hero (`.mb-strip`, Film / Social / Content / Marketing / Sound / Story) is clickable. Each word opens `#mb`, a full-screen moodboard that scrolls endlessly through all six boards (a clone of Film at the end loops back to the top; tabs follow the board in view). Each board: title, handwritten kicker, a short point of view, "What I reach for" chips, links into the site, and a draggable collage of site images plus a sticky note. Content lives in the `MB` array in the last <script>. The POV lines are Claude-drafted copy for Avery to edit.
