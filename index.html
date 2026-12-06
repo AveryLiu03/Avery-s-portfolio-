@@ -1840,63 +1840,154 @@ html:not(.motion) .scene-in { position: relative; height: 92vh; }
 .patch .p-x:hover, .patch .p-x:focus-visible { background: #C2327A; outline: 0; }
 .patch.grab .p-x, .room.runway .patch .p-x { display: none; }
 @media (pointer: coarse) { .patch .p-x { width: 24px; height: 24px; top: -13px; right: -15px; font-size: 16px; line-height: 21px; } }
-/* ===== Gentle Monster: bakery squishy ===== */
-.ed-gm { --edc: #8A5527; }
-.ed-gm .ed-word { background: linear-gradient(180deg, #FFFFFF 0%, #A9ADB4 26%, #EEF0F3 44%, #5B5F67 60%, #C4C7CD 78%, #767A82 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(60,40,20,.35)) drop-shadow(0 8px 14px rgba(60,40,20,.3)); }
+/* ===== Kona interview guide (interactive) ===== */
+.ivg { margin-top: clamp(36px, 6vw, 64px); }
+.ivg-head .mono { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #0E5C5C; }
+.ivg-head h4 { margin: 8px 0 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.9rem, 4.4vw, 3.3rem); line-height: .95; }
+.ivg-head h4 em { font-style: normal; text-transform: none; font-family: var(--bubble); color: #E8604C; font-size: .86em; }
+.ivg-head p { margin: 10px 0 0; max-width: 56ch; color: var(--soft); }
+.ivg-deck { margin-top: 20px; border-radius: 22px; overflow: hidden; background: #FBF4E8; box-shadow: 0 1px 0 #E6D6BE, 0 18px 40px -24px rgba(14,92,92,.45); }
+.ivg-tape { position: relative; padding: 18px clamp(14px, 2.4vw, 26px) 26px; background: radial-gradient(80% 140% at 85% 0%, rgba(232,96,76,.18), transparent 60%), linear-gradient(160deg, #0B3B3E, #0E5C5C 70%, #2C7A6E); color: #EAF3EF; }
+.ivg-rec { display: flex; align-items: center; gap: 8px; font-size: .64rem; letter-spacing: .16em; color: rgba(234,243,239,.7); }
+.ivg-rec i { width: 8px; height: 8px; border-radius: 50%; background: #E8604C; box-shadow: 0 0 0 4px rgba(232,96,76,.2); }
+html.motion .ivg-rec i { animation: ivBlink 1.4s steps(2, jump-none) infinite; }
+@keyframes ivBlink { 50% { opacity: .25; } }
+.ivg-rec b { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ivg-segs { position: relative; display: flex; gap: 4px; margin-top: 14px; }
+.ivg-seg { all: unset; box-sizing: border-box; cursor: pointer; flex: var(--m) 1 0; min-width: 0; min-height: 74px; padding: 9px 10px; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); transition: background .25s, transform .3s cubic-bezier(.2,1.4,.4,1), border-color .25s; }
+.ivg-seg.g { background: rgba(247,185,166,.12); } .ivg-seg.p { background: rgba(234,243,239,.16); }
+.ivg-seg b { font-family: var(--mono); font-weight: 500; font-size: .62rem; letter-spacing: .1em; color: rgba(234,243,239,.6); }
+.ivg-seg span { font-size: .82rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.ivg-seg i { font-style: normal; font-family: var(--mono); font-size: .6rem; color: rgba(234,243,239,.55); }
+.ivg-seg:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.4); }
+.ivg-seg.on { background: #FBF4E8; color: #0B3B3E; border-color: #FBF4E8; transform: translateY(-4px); }
+.ivg-seg.on b, .ivg-seg.on i { color: #E8604C; }
+.ivg-seg:focus-visible { outline: 2px solid #F7B9A6; outline-offset: 3px; }
+.ivg-head2 { position: absolute; left: clamp(14px, 2.4vw, 26px); right: clamp(14px, 2.4vw, 26px); bottom: 10px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); }
+.ivg-head2 span { position: absolute; left: 0; top: 0; bottom: 0; width: var(--x, 0%); border-radius: 4px; background: #E8604C; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.ivg-head2 span::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #E8604C; }
+.ivg-card { padding: clamp(20px, 3vw, 34px) clamp(18px, 3vw, 36px) clamp(18px, 2.4vw, 26px); }
+.ivg-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: #0E5C5C; }
+.ivg-meta span:last-child { color: #E8604C; }
+.ivg-q { margin: 14px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 3.1vw, 2.35rem); line-height: 1.04; color: #0B3B3E; max-width: 30ch; min-height: 3.1em; }
+.ivg-q::before { content: "“"; color: #E8604C; }
+.ivg-q::after { content: "”"; color: #E8604C; }
+html.motion .ivg-q.in { animation: ivIn .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes ivIn { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } }
+.ivg-probe { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s ease, opacity .35s ease, margin .45s ease; margin-top: 0; }
+.ivg-probe > * { overflow: hidden; }
+.ivg-probe.open { grid-template-rows: 1fr; opacity: 1; margin-top: 14px; }
+.ivg-probe .mono { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: #E8604C; }
+.ivg-probe p { margin: 4px 0 0; padding-left: 14px; border-left: 2px solid #E8604C; font-size: 1.02rem; line-height: 1.5; color: #24403F; max-width: 60ch; }
+.ivg-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+.ivg-pb, .ivg-arr button, .ivg-reset { all: unset; box-sizing: border-box; cursor: pointer; font-size: .86rem; font-weight: 600; color: #0B3B3E; padding: 9px 16px; border-radius: 99px; border: 1.5px solid #0E5C5C; transition: background .2s, color .2s; }
+.ivg-pb:hover, .ivg-pb[aria-expanded="true"], .ivg-arr button:hover { background: #0E5C5C; color: #FBF4E8; }
+.ivg-arr { display: flex; gap: 6px; } .ivg-arr button { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
+.ivg-pb:focus-visible, .ivg-arr button:focus-visible, .ivg-reset:focus-visible, .ivg-rc:focus-visible, .rd:focus-visible { outline: 2px solid #E8604C; outline-offset: 3px; }
+.ivg-sub { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px; margin-top: 16px; }
+.ivg-blind, .ivg-rank { background: #FBF4E8; border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); box-shadow: 0 1px 0 #E6D6BE; }
+.ivg-blind .mono, .ivg-rh .mono { font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: #0E5C5C; }
+.ivg-blind p { margin: 10px 0 0; line-height: 1.75; color: #24403F; }
+.ivg-blind b { color: #0E5C5C; }
+.ivg-tiny { font-size: .6rem !important; letter-spacing: .08em; color: var(--soft) !important; line-height: 1.4 !important; }
+.rd { all: unset; cursor: pointer; position: relative; display: inline-block; padding: 0 3px; border-radius: 3px; }
+.rd span { color: #0B3B3E; font-weight: 600; }
+.rd::after { content: ""; position: absolute; inset: 1px -1px; background: #111; border-radius: 3px; transform-origin: 100% 50%; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+.rd.show::after { transform: scaleX(0); }
+.rd.show span { text-decoration: line-through #E8604C 2px; }
+.ivg-rh { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ivg-reset { font-size: .74rem; padding: 5px 12px; border-width: 1px; }
+.ivg-reset:hover { background: #0E5C5C; color: #FBF4E8; }
+.ivg-rq { margin: 10px 0 0; min-height: 2.9em; line-height: 1.45; color: #24403F; }
+.ivg-rq b { color: #E8604C; }
+.ivg-rcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.ivg-rc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px 8px 8px; border-radius: 12px; background: #fff; border: 1.5px dashed #CDBA9C; font-size: .84rem; line-height: 1.25; color: #24403F; transition: transform .3s cubic-bezier(.2,1.4,.4,1), border-color .2s, background .2s; }
+.ivg-rc em { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--display); font-size: 1rem; color: #fff; background: #E6D6BE; transition: background .25s, transform .35s cubic-bezier(.2,1.6,.4,1); }
+.ivg-rc:hover { transform: translateY(-2px); border-color: #0E5C5C; }
+.ivg-rc.r { border-style: solid; border-color: #0E5C5C; background: #EEF5F1; }
+.ivg-rc.r em { background: #0E5C5C; transform: scale(1.08); }
+.ivg-rc.r[data-r="1"] em { background: #E8604C; }
+.ivg-rank.done .ivg-rc:not(.r) { opacity: .5; }
+@media (max-width: 820px) {
+  .ivg-sub { grid-template-columns: minmax(0, 1fr); }
+  .ivg-seg { min-height: 58px; padding: 8px 6px; } .ivg-seg span { display: none; } .ivg-seg i { font-size: .56rem; }
+  .ivg-seg b { font-size: .8rem; color: #fff; }
+  .ivg-rcs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ivg-probe, .ivg-head2 span, .rd::after { transition: none; } }
+/* ===== Gentle Monster: bakery squishy (lab edition) ===== */
+.ed-gm { --edc: #2B2E34; }
+.ed-gm .ed-word { background: linear-gradient(180deg, #FFFFFF 0%, #A9ADB4 26%, #EEF0F3 44%, #4E525A 60%, #C4C7CD 78%, #6A6E76 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 8px 14px rgba(0,0,0,.28)); }
 .gm-tnote { margin: 8px 0 0; font-size: .72rem; color: var(--soft); }
-.gm-hook { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 56px); align-items: center; margin: 0 0 clamp(48px, 7vw, 88px); padding: clamp(24px, 4vw, 52px); border-radius: 28px; color: #3B2413; background: radial-gradient(70% 90% at 78% 30%, #FFF6E8, transparent 70%), linear-gradient(160deg, #F4E3C8, #E8CBA2); overflow: hidden; }
-.gm-hook::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, transparent, rgba(138,85,39,.12)); pointer-events: none; }
-.gmh-kick { margin: 0; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #8A5527; }
-.gmh-q { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: .95; margin: 12px 0 0; color: #3B2413; }
-.gmh-q em { font-style: normal; text-transform: none; font-family: var(--bubble); font-size: .78em; color: #B8651F; }
-.gmh-ask { margin: 16px 0 0; font-size: 1rem; color: #6B4523; }
-.gmh-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.gmh-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1.5px solid rgba(138,85,39,.25); font-size: .9rem; font-weight: 600; color: #3B2413; transition: transform .3s cubic-bezier(.2,1.4,.4,1), background .2s, border-color .2s; }
-.gmh-pick button img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 78%; border-radius: 50%; background: #fff; }
-.gmh-pick button:hover { transform: translateY(-3px); }
-.gmh-pick button.on { background: #3B2413; color: #F8EBD7; border-color: #3B2413; }
-.gmh-pick button:focus-visible { outline: 3px solid #B8651F; outline-offset: 3px; }
+.gm-hook { --steel: #C9CCD2; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 56px); align-items: center; margin: 0 0 clamp(48px, 7vw, 88px); padding: clamp(24px, 4vw, 52px); border-radius: 4px; color: #E6E7EA; overflow: hidden; isolation: isolate;
+  background: radial-gradient(55% 70% at 74% 26%, rgba(220,226,236,.20), transparent 70%), radial-gradient(40% 40% at 74% 92%, rgba(255,255,255,.07), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 48px), linear-gradient(160deg, #17181B, #08090A 70%); }
+.gm-hook::before { content: "GM/BAKERY"; position: absolute; right: -2%; bottom: -6%; z-index: -1; font-family: var(--display); font-size: clamp(5rem, 17vw, 15rem); line-height: .8; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.09); pointer-events: none; white-space: nowrap; }
+.gm-hook::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.08); pointer-events: none; }
+.gmh-kick { margin: 0; font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; color: #8C9099; }
+.gmh-kick::before { content: "● "; color: #E23B2E; }
+.gmh-q { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.1rem, 4.8vw, 4.1rem); line-height: .92; letter-spacing: .005em; margin: 14px 0 0; color: #EEF0F3; }
+.gmh-chr { display: block; background: linear-gradient(180deg, #FFFFFF 0%, #D4D7DC 40%, #8E929A 62%, #EEF0F3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gmh-q em { display: block; font-style: normal; -webkit-text-stroke: 1.2px #C9CCD2; color: transparent; }
+.gmh-ask { margin: 18px 0 0; font-size: .95rem; color: #A3A7AF; }
+.gmh-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.gmh-pick button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border: 1px solid rgba(201,204,210,.35); border-radius: 2px; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #D9DBDF; background: rgba(255,255,255,.03); transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.gmh-pick button img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 78%; background: #1E2024; filter: grayscale(.35) contrast(1.05); transition: filter .25s; }
+.gmh-pick button i { font-style: normal; color: #6E727A; }
+.gmh-pick button:hover { border-color: #C9CCD2; transform: translateY(-2px); }
+.gmh-pick button.on { color: #0B0C0E; border-color: transparent; background: linear-gradient(180deg, #FFFFFF, #C9CCD2 48%, #8E929A 52%, #E9EBEE); }
+.gmh-pick button.on i { color: #3A3D43; }
+.gmh-pick button.on img { filter: none; }
+.gmh-pick button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .gmh-reveal { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .8s ease, opacity .6s ease .1s; }
 .gm-hook.squeezed .gmh-reveal { max-height: 640px; opacity: 1; }
-.gmh-big { margin: 22px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1; }
-.gmh-big em { font-style: normal; text-transform: none; font-family: var(--bubble); color: #B8651F; }
-.gmh-line { margin: 10px 0 0; line-height: 1.5; color: #4A2E19; }
-.gmh-stats { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.gmh-stats li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 10px; align-items: baseline; padding-top: 8px; border-top: 1px solid rgba(138,85,39,.25); }
-.gmh-stats b { font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: 1.5rem; color: #8A5527; }
-.gmh-stats span { font-size: .88rem; line-height: 1.4; color: #4A2E19; }
-.gmh-go { display: inline-block; margin-top: 14px; font-weight: 600; color: #3B2413; }
-.gmh-src { grid-column: 1 / -1; margin: 0; font-size: .58rem; color: #8F6B4C; }
-.gmh-stage { position: relative; align-self: start; min-height: clamp(360px, 36vw, 450px); display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(10px, 3vw, 34px); }
+.gmh-big { margin: 24px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1; color: #F2F3F5; }
+.gmh-big em { font-style: normal; color: transparent; -webkit-text-stroke: 1px #C9CCD2; }
+.gmh-line { margin: 10px 0 0; line-height: 1.55; color: #B4B7BE; }
+.gmh-stats { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+.gmh-stats li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.gmh-stats b { font-family: var(--body); font-weight: 800; letter-spacing: -.04em; font-size: 1.55rem; background: linear-gradient(180deg, #FFFFFF, #9A9EA6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gmh-stats span { font-size: .86rem; line-height: 1.4; color: #A3A7AF; }
+.gmh-go { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.gmh-src { grid-column: 1 / -1; margin: 0; font-size: .56rem; letter-spacing: .06em; color: #6E727A; }
+.gmh-stage { position: relative; align-self: start; min-height: clamp(380px, 37vw, 470px); display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(28px, 3.4vw, 44px) 0 0 22px; }
+.gmh-stage::before { content: ""; position: absolute; left: 0; top: 0; bottom: 34px; width: 12px; background: repeating-linear-gradient(180deg, rgba(201,204,210,.55) 0 1px, transparent 1px 10px), repeating-linear-gradient(180deg, rgba(201,204,210,.9) 0 1px, transparent 1px 50px); background-size: 6px 100%, 12px 100%; background-repeat: no-repeat; }
+.gmh-stage::after { content: ""; position: absolute; left: 30%; right: 0; bottom: 30px; height: 60px; background: radial-gradient(50% 50% at 62% 50%, rgba(255,255,255,.14), transparent 70%); pointer-events: none; }
+.gmh-spec { position: absolute; top: 0; right: 0; margin: 0; font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: #8C9099; text-align: right; line-height: 1.7; }
+.gmh-spec b { color: #E6E7EA; font-weight: 500; }
 .gmh-glasses { position: relative; width: 84%; max-width: 500px; margin: 0 auto 0 0; aspect-ratio: 600 / 220; }
-.gmh-glasses > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(70,40,15,.22)); }
+.gmh-glasses > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
 .gmh-dangle { position: absolute; left: 93.6%; top: 22%; width: clamp(104px, 12.5vw, 146px); margin-left: calc(clamp(104px, 12.5vw, 146px) / -2); transform-origin: 50% 0; z-index: 2; }
 .gmh-chain { display: block; width: 16px; height: 36px; margin: 0 auto -4px; }
 .gmh-charm { all: unset; display: block; box-sizing: border-box; width: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transform-origin: 50% 92%; transition: transform 2.4s cubic-bezier(.12,.8,.22,1); -webkit-tap-highlight-color: transparent; }
-.gmh-charm img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(70,40,15,.3)); }
-.gmh-charm:focus-visible { outline: 3px solid #B8651F; outline-offset: 4px; border-radius: 14px; }
+.gmh-charm img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 16px 16px rgba(0,0,0,.6)); }
+.gmh-charm:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
 .gmh-charm.sq { cursor: grabbing; transition: transform .14s cubic-bezier(.3,0,.5,1); transform: scale(1.17, .7); }
-.gmh-charm.sq img { filter: drop-shadow(0 5px 6px rgba(70,40,15,.35)) brightness(.97); }
+.gmh-charm.sq img { filter: drop-shadow(0 6px 6px rgba(0,0,0,.65)) brightness(.95); }
+.gmh-x { position: absolute; width: 14px; height: 14px; border-color: rgba(255,255,255,.5); border-style: solid; border-width: 0; pointer-events: none; }
+.gmh-x.a { left: 22px; top: 12px; border-left-width: 1px; border-top-width: 1px; } .gmh-x.b { right: 0; bottom: 34px; border-right-width: 1px; border-bottom-width: 1px; }
 html.motion .gmh-dangle.swing { animation: gmSwing 2.6s cubic-bezier(.3,.1,.3,1); }
 html.motion .gmh-dangle.drop { animation: gmDrop .9s cubic-bezier(.2,1.2,.4,1), gmSwing 2.6s cubic-bezier(.3,.1,.3,1) .5s; }
 @keyframes gmSwing { 0% { transform: rotate(0); } 15% { transform: rotate(9deg); } 35% { transform: rotate(-6deg); } 55% { transform: rotate(3.5deg); } 75% { transform: rotate(-1.5deg); } 100% { transform: rotate(0); } }
 @keyframes gmDrop { 0% { transform: translateY(-60px) rotate(-8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(0); } }
 html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2s ease-in-out 1.2s infinite; }
 @keyframes gmNudge { 0%, 82%, 100% { transform: scale(1); } 88% { transform: scale(1.06, .9); } 94% { transform: scale(.98, 1.03); } }
-.gmh-meter { position: absolute; right: 0; bottom: 0; margin: 0; display: flex; gap: 10px; align-items: center; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: #6B4523; }
-.gmh-meter span { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.6); }
-.gmh-meter b { font-weight: 600; color: #8A5527; }
+.gmh-meter { position: absolute; left: 22px; right: 0; bottom: 0; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: #8C9099; }
+.gmh-bar { position: relative; height: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.gmh-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--pr, 0)); background: linear-gradient(90deg, #8E929A, #FFFFFF); }
+.gm-hook.sqz .gmh-bar i { background: linear-gradient(90deg, #8E929A, #FFFFFF 70%, #E23B2E); }
+.gmh-meter b { font-weight: 500; color: #FFFFFF; min-width: 3.6em; display: inline-block; }
 .gm-head { margin-top: clamp(30px, 5vw, 56px); }
 .gm-head h4 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; }
-.gm-head h4 em { font-style: normal; text-transform: none; font-family: var(--bubble); color: #B8651F; font-size: .85em; }
+.gm-head h4 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--ink); }
 .gm-head .mono { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-#gentle .gm-rail .shot:nth-child(odd) .frame { transform: rotate(-.8deg); } #gentle .gm-rail .shot:nth-child(even) .frame { transform: rotate(.8deg); }
+#gentle .gm-rail .frame { background: #0B0C0E; }
 @media (max-width: 820px) {
   .gm-hook { grid-template-columns: minmax(0, 1fr); }
-  .gmh-stage { order: -1; min-height: 330px; }
+  .gmh-stage { order: -1; min-height: 370px; }
   .gmh-src { order: 3; }
   .gmh-dangle { width: 104px; margin-left: -52px; }
   .gmh-glasses { width: 80%; }
+  .gmh-meter { grid-template-columns: auto minmax(0, 1fr) auto; } .gmh-meter .gmh-cnt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gmh-charm, .gmh-reveal { transition: none; } }
 /* ===== runway v3: side seating, front photographers, fixed-position shutter lights ===== */
@@ -2265,20 +2356,33 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <figcaption>Share of Expedia reviews mentioning each theme · Kona Village n=63, Four Seasons Hualālai n=100 · our team's coding</figcaption>
 </figure>
 
-<div class="design reveal">
-<div class="design-card">
-<span class="mono">Our interview guide · 30 minutes</span>
-<div class="timeline" role="list">
-<span role="listitem" style="--m:6">Warm-up<i>6</i></span>
-<span class="g" role="listitem" style="--m:4">Decision journey<i>4</i></span>
-<span class="g" role="listitem" style="--m:5">What matters<i>5</i></span>
-<span class="p" role="listitem" style="--m:4">Travel party<i>4</i></span>
-<span class="p" role="listitem" style="--m:5">Messaging<i>5</i></span>
-<span role="listitem" style="--m:6">Ranking &amp; close<i>6</i></span>
+<div class="ivg reveal" id="ivGuide">
+<div class="ivg-head"><span class="mono">Our interview guide · 30 min · semi-structured</span><h4>Sit in on <em>the interview</em></h4><p>Eleven depth interviews ran on this guide. Tap the tape to jump to a section, then probe deeper.</p></div>
+<div class="ivg-deck">
+<div class="ivg-tape">
+<div class="ivg-rec mono" aria-hidden="true"><i></i>REC <b id="ivClock">00:00</b> / 30:00</div>
+<div class="ivg-segs" role="tablist" aria-label="Interview sections"><button type="button" class="ivg-seg on" role="tab" aria-selected="true" data-i="0" style="--m:6"><b>01</b><span>Warm-up</span><i>00:00</i></button><button type="button" class="ivg-seg g" role="tab" aria-selected="false" data-i="1" style="--m:4"><b>02</b><span>Decision journey</span><i>06:00</i></button><button type="button" class="ivg-seg g" role="tab" aria-selected="false" data-i="2" style="--m:5"><b>03</b><span>What matters</span><i>10:00</i></button><button type="button" class="ivg-seg p" role="tab" aria-selected="false" data-i="3" style="--m:4"><b>04</b><span>Travel party</span><i>15:00</i></button><button type="button" class="ivg-seg p" role="tab" aria-selected="false" data-i="4" style="--m:5"><b>05</b><span>Messaging</span><i>19:00</i></button><button type="button" class="ivg-seg" role="tab" aria-selected="false" data-i="5" style="--m:6"><b>06</b><span>Ranking & close</span><i>24:00</i></button></div>
+<div class="ivg-head2" aria-hidden="true"><span id="ivHead"></span></div>
 </div>
-<p class="design-note">Blind by design: Kona Village and Four Seasons are never named. Participants react to unbranded photos, review excerpts and two ad concepts labeled Resort A and Resort B.</p>
+<div class="ivg-card" id="ivCard" role="tabpanel" aria-live="polite">
+<div class="ivg-meta mono"><span id="ivPart"></span><span id="ivTech"></span></div>
+<p class="ivg-q" id="ivQ"></p>
+<div class="ivg-probe" id="ivProbe"><div><span class="mono">Probe</span><p id="ivPr"></p></div></div>
+<div class="ivg-nav"><button type="button" class="ivg-pb" id="ivPb" aria-expanded="false">Probe deeper ↓</button><span class="ivg-arr"><button type="button" id="ivPrev" aria-label="Previous section">←</button><button type="button" id="ivNext" aria-label="Next section">→</button></span></div>
 </div>
-
+</div>
+<div class="ivg-sub">
+<div class="ivg-blind">
+<span class="mono">Blind by design</span>
+<p>Participants never heard the names <button type="button" class="rd" aria-label="Reveal redacted name"><span>Kona Village</span></button> or <button type="button" class="rd" aria-label="Reveal redacted name"><span>Four Seasons</span></button>. They reacted to unbranded photos, review excerpts and two ad concepts labeled <b>Resort A</b> and <b>Resort B</b>, with the order rotated each time.</p>
+<p class="ivg-tiny mono">Tap a black bar to see what stayed off the tape.</p>
+</div>
+<div class="ivg-rank" id="ivRank">
+<div class="ivg-rh"><span class="mono">Try exercise E1</span><button type="button" class="ivg-reset" id="ivReset">Reset</button></div>
+<p class="ivg-rq" id="ivRq">Tap the six cards in order of what matters most to you.</p>
+<div class="ivg-rcs"><button type="button" class="ivg-rc" data-c="0"><em aria-hidden="true"></em><span>Culinary excellence and fine dining</span></button><button type="button" class="ivg-rc" data-c="1"><em aria-hidden="true"></em><span>Personalized, intuitive service</span></button><button type="button" class="ivg-rc" data-c="2"><em aria-hidden="true"></em><span>Room space, layout and privacy</span></button><button type="button" class="ivg-rc" data-c="3"><em aria-hidden="true"></em><span>Photogenic aesthetics and atmosphere</span></button><button type="button" class="ivg-rc" data-c="4"><em aria-hidden="true"></em><span>Standalone accommodations and natural setting</span></button><button type="button" class="ivg-rc" data-c="5"><em aria-hidden="true"></em><span>On-property activities and cultural programming</span></button></div>
+</div>
+</div>
 </div>
 
 <div class="found reveal">
@@ -2593,13 +2697,13 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <div class="wrap">
 <div class="gm-hook reveal" id="gmHook">
 <div class="gmh-copy">
-<p class="gmh-kick mono">Before the case study · try the product</p>
-<h3 class="gmh-q">Frame your look.<br><em>Squeeze out the stress.</em></h3>
-<p class="gmh-ask">Pick a pastry charm, then press and hold it.</p>
+<p class="gmh-kick mono">GM Bakery Lab · test before the case study</p>
+<h3 class="gmh-q"><span class="gmh-chr">Frame your look.</span><em>Squeeze out the stress.</em></h3>
+<p class="gmh-ask">Pick a specimen, then press and hold the charm.</p>
 <div class="gmh-pick" role="group" aria-label="Pick your pastry">
-<button type="button" class="on" data-p="croissant" aria-pressed="true"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600"><span>Croissant</span></button>
-<button type="button" data-p="toast" aria-pressed="false"><img src="img/gm-charm-toast.png" alt="" width="280" height="562"><span>Toast</span></button>
-<button type="button" data-p="bun" aria-pressed="false"><img src="img/gm-charm-bun.png" alt="" width="338" height="588"><span>Brioche</span></button>
+<button type="button" class="on" data-p="croissant" aria-pressed="true"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600"><span><i>01</i> Croissant</span></button>
+<button type="button" data-p="toast" aria-pressed="false"><img src="img/gm-charm-toast.png" alt="" width="280" height="562"><span><i>02</i> Toast</span></button>
+<button type="button" data-p="bun" aria-pressed="false"><img src="img/gm-charm-bun.png" alt="" width="338" height="588"><span><i>03</i> Brioche</span></button>
 </div>
 <div class="gmh-reveal" aria-live="polite">
 <p class="gmh-big">Felt good? <em>That's the pitch.</em></p>
@@ -2613,15 +2717,18 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 </div>
 </div>
 <div class="gmh-stage">
+<span class="gmh-x a" aria-hidden="true"></span><span class="gmh-x b" aria-hidden="true"></span>
+<p class="gmh-spec" aria-hidden="true">Specimen <b id="gmSpec">01 / Croissant</b><br>Squishy PU · silver chain<br>Frame · chrome</p>
 <div class="gmh-glasses">
 <svg viewBox="0 0 600 220" aria-hidden="true">
 <defs>
 <linearGradient id="gmChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#C9CCD2"/><stop offset=".45" stop-color="#F6F7F9"/><stop offset=".62" stop-color="#80848C"/><stop offset=".8" stop-color="#E4E6EA"/><stop offset="1" stop-color="#9A9EA6"/></linearGradient>
-<linearGradient id="gmLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDBF" stop-opacity=".55"/><stop offset=".6" stop-color="#C98E57" stop-opacity=".28"/><stop offset="1" stop-color="#8A5527" stop-opacity=".42"/></linearGradient>
+<linearGradient id="gmLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3E46" stop-opacity=".9"/><stop offset=".5" stop-color="#121316" stop-opacity=".94"/><stop offset="1" stop-color="#050506" stop-opacity=".96"/></linearGradient>
 <radialGradient id="gmDrop" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3C7CE"/><stop offset=".8" stop-color="#6F737B"/><stop offset="1" stop-color="#D9DCE1"/></radialGradient>
 </defs>
 <path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" fill="url(#gmLens)"/>
 <path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" fill="url(#gmLens)"/>
+<g fill="#fff" opacity=".16"><path d="M96 70c20-26 70-32 110-26L120 150c-30-20-36-52-24-80z"/><path d="M366 70c20-26 70-32 110-26L390 150c-30-20-36-52-24-80z"/></g>
 <g fill="none" stroke="url(#gmChrome)" stroke-linecap="round" stroke-linejoin="round">
 <path d="M70 62C70 32 130 22 190 26c60 4 78 26 72 66-6 48-42 76-102 74-60-2-90-36-90-104z" stroke-width="15"/>
 <path d="M530 62c0-30-60-40-120-36-60 4-78 26-72 66 6 48 42 76 102 74 60-2 90-36 90-104z" stroke-width="15"/>
@@ -2638,9 +2745,9 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <button type="button" class="gmh-charm" id="gmCharm" aria-label="Squeeze the croissant charm (press and hold)"><img src="img/gm-charm-croissant.png" alt="" width="300" height="600" draggable="false"></button>
 </div>
 </div>
-<p class="gmh-meter mono" id="gmMeter" aria-live="polite"><span>Press &amp; hold</span></p>
+<p class="gmh-meter mono" id="gmMeter"><span>Pressure</span><span class="gmh-bar" aria-hidden="true"><i id="gmBar"></i></span><span id="gmRise" aria-live="polite">Press &amp; hold</span><span class="gmh-cnt" id="gmCnt"></span></p>
 </div>
-<p class="gmh-src mono">Charms: AI concept visuals from our deck · stats: Quad + The Harris Poll 2025 · JOOR 2025 · CivicScience 2026</p>
+<p class="gmh-src mono">Charms: AI concept visuals from our team deck · stats: Quad + The Harris Poll 2025 · JOOR 2025 · CivicScience 2026</p>
 </div>
 
 <div class="case-top reveal" id="gmCase">
@@ -2661,8 +2768,9 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
 <div class="ed-foot"><span class="ed-mark">— Avery</span><span class="ed-pg"><i>SC 03</i><i>TAKE 1</i><i>A. LIU</i></span></div>
 </div>
 
-<div class="gm-head reveal"><span class="mono">The campaign world · AI concept visuals</span><h4>Fresh from <em>the bakery</em></h4></div>
+<div class="gm-head reveal"><span class="mono">The campaign world · AI concept visuals</span><h4>Out of <em>the lab</em></h4></div>
 <div aria-label="AI concept visuals from the Gentle Monster campaign deck" class="rail-x film-rail kona-rail gm-rail" role="region" tabindex="0">
+<figure class="shot"><div class="frame"><img alt="Gentle Monster Bakery Squishy key visual" loading="lazy" src="img/gm-cover.jpg" width="1400" height="876"></div><figcaption><span>00</span>Key visual · Bakery Squishy</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Silver frames with pastry charms on a baking tray" loading="lazy" src="img/gm-tray.jpg" width="1400" height="788"></div><figcaption><span>01</span>The product · silver frames, pastry charms</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Brioche-shaped PR gift box holding frames, a chef's hat and four pastry charms" loading="lazy" src="img/gm-box.jpg" width="1400" height="933"></div><figcaption><span>02</span>PR gifting · the brioche box</figcaption></figure>
 <figure class="shot"><div class="frame"><img alt="Two creators laughing with croissant and melon-pan charms" loading="lazy" src="img/gm-workshop.jpg" width="505" height="372"></div><figcaption><span>03</span>In-store creator workshop</figcaption></figure>
@@ -4314,18 +4422,24 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
       hook.querySelectorAll('.gmh-pick button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
       const p = b.dataset.p; img.src = 'img/gm-charm-' + p + '.png';
       charm.setAttribute('aria-label', 'Squeeze the ' + NAMES[p] + ' charm (press and hold)');
+      spec.textContent = { croissant: '01 / Croissant', toast: '02 / Toast', bun: '03 / Brioche' }[p];
       replay(dangle, 'drop');
     });
-    function press() { if (down) return; down = performance.now(); cancelAnimationFrame(tick); charm.style.transitionDuration = ''; charm.classList.add('sq'); meter.innerHTML = '<span>Squeezing…</span>'; }
+    const bar = document.getElementById('gmBar'), riseEl = document.getElementById('gmRise'), cntEl = document.getElementById('gmCnt'), spec = document.getElementById('gmSpec');
+    const setP = v => bar.style.setProperty('--pr', v.toFixed(3));
+    function press() {
+      if (down) return; down = performance.now(); cancelAnimationFrame(tick); charm.style.transitionDuration = ''; charm.classList.add('sq'); hook.classList.add('sqz'); riseEl.textContent = 'Squeezing';
+      (function grow(now) { if (!down) return; setP(Math.min(1, .25 + (now - down) / 1600)); tick = requestAnimationFrame(grow); })(down);
+    }
     function release() {
-      if (!down) return; const held = (performance.now() - down) / 1000; down = 0;
-      const rise = still ? 0 : Math.min(3.6, 1.4 + held * 1.1);
+      if (!down) return; const held = (performance.now() - down) / 1000; down = 0; cancelAnimationFrame(tick); hook.classList.remove('sqz');
+      const rise = still ? 0 : Math.min(3.6, 1.4 + held * 1.1), p0 = Math.min(1, .25 + held / 1.6);
       charm.style.transitionDuration = rise ? rise + 's' : '0s'; charm.classList.remove('sq');
-      count++; hook.classList.add('squeezed');
-      if (!rise) { meter.innerHTML = '<span>Squeezes <b>' + count + '</b></span>'; return; }
+      count++; hook.classList.add('squeezed'); cntEl.innerHTML = 'No. <b>' + String(count).padStart(2, '0') + '</b>';
+      if (!rise) { setP(0); riseEl.innerHTML = 'Squeezed'; return; }
       replay(dangle, 'swing');
       const t0 = performance.now();
-      (function step(now) { const t = Math.min(rise, (now - t0) / 1000); meter.innerHTML = '<span>Slow rise <b>' + t.toFixed(1) + 's</b></span><span>Squeezes <b>' + count + '</b></span>'; if (t < rise) tick = requestAnimationFrame(step); })(t0);
+      (function step(now) { const t = Math.min(rise, (now - t0) / 1000), k = t / rise; setP(p0 * (1 - (1 - Math.pow(1 - k, 3)))); riseEl.innerHTML = 'Slow rise <b>' + t.toFixed(1) + 's</b>'; if (t < rise) tick = requestAnimationFrame(step); })(t0);
     }
     charm.addEventListener('pointerdown', e => { e.preventDefault(); charm.setPointerCapture(e.pointerId); press(); });
     charm.addEventListener('pointerup', release); charm.addEventListener('pointercancel', release); charm.addEventListener('lostpointercapture', release);
@@ -4333,6 +4447,52 @@ html.motion .gm-hook:not(.squeezed) .gmh-charm:not(.sq) { animation: gmNudge 3.2
     charm.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
     charm.addEventListener('contextmenu', e => e.preventDefault());
     new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { o.disconnect(); replay(dangle, 'drop'); } }), { threshold: .4 }).observe(hook);
+  }
+}
+</script>
+<script>
+{
+  const g = document.getElementById('ivGuide'); if (g) {
+    const Q = [{"n": "Warm-up", "m": 6, "part": "Part 1 · Beginning", "rq": "Rapport", "tech": "Icebreaker", "q": "If your ideal vacation were a movie, what would its title be, and who would be in the cast?", "pr": "Finish this sentence: “A resort that costs $2,000 a night should always…”"}, {"n": "Decision journey", "m": 4, "part": "Part 2 · Topic A", "rq": "RQ1", "tech": "Critical moment", "q": "Tell me about a moment when you almost didn’t book. What made you hesitate, and what got you past it?", "pr": "Describe a review that made you trust a place, and one that made you scroll right past it."}, {"n": "What matters", "m": 5, "part": "Part 2 · Topic B", "rq": "RQ1", "tech": "Imagined scenario", "q": "It’s day three at your dream resort and you text a friend, “This place is worth every dollar.” What just happened?", "pr": "Why that moment? What would have made it fall flat?"}, {"n": "Travel party", "m": 4, "part": "Part 2 · Topic C", "rq": "RQ2", "tech": "Projective", "q": "Imagine the last night of your next luxury trip. Describe the moment that tells you that you chose the right place.", "pr": "Who’s there, and what’s happening?"}, {"n": "Messaging", "m": 5, "part": "Part 2 · Topic D", "rq": "RQ2", "tech": "Concept test · order rotated", "q": "If you came across these two as Instagram ads, which one would make you stop scrolling, and why?", "pr": "In the ad you prefer, what could be added that would make you click “book” right away?"}, {"n": "Ranking & close", "m": 6, "part": "Part 3 · Winding down", "rq": "Synthesis", "tech": "Ranking exercise", "q": "Put these six in order, from most to least important when you choose a resort like this. Talk me through it as you go.", "pr": "What would have to change for the bottom card to move up? Try it yourself below."}];
+    const segs = [...g.querySelectorAll('.ivg-seg')], $ = id => document.getElementById(id);
+    const qEl = $('ivQ'), prEl = $('ivPr'), probe = $('ivProbe'), pb = $('ivPb'), head = $('ivHead'), clock = $('ivClock');
+    let cur = 0, tick = 0, shown = 0;
+    const starts = Q.reduce((a, x, i) => (a.push(i ? a[i - 1] + Q[i - 1].m : 0), a), []);
+    const fmt = m => String(Math.floor(m)).padStart(2, '0') + ':' + String(Math.round((m % 1) * 60)).padStart(2, '0');
+    function runClock(to) {
+      cancelAnimationFrame(tick); const from = shown, t0 = performance.now(), d = 700;
+      if (!document.documentElement.classList.contains('motion')) { shown = to; clock.textContent = fmt(to); return; }
+      (function step(n) { const k = Math.min(1, (n - t0) / d), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; clock.textContent = fmt(shown); if (k < 1) tick = requestAnimationFrame(step); })(t0);
+    }
+    function go(i, focus) {
+      cur = (i + Q.length) % Q.length; const x = Q[cur];
+      segs.forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur); b.tabIndex = k === cur ? 0 : -1; });
+      if (focus) segs[cur].focus();
+      $('ivPart').textContent = x.part + ' · ' + x.n + ' · ' + x.m + ' min · ' + x.rq;
+      $('ivTech').textContent = x.tech;
+      qEl.textContent = x.q; qEl.classList.remove('in'); void qEl.offsetWidth; qEl.classList.add('in');
+      prEl.textContent = x.pr; probe.classList.remove('open'); pb.setAttribute('aria-expanded', 'false'); pb.textContent = 'Probe deeper ↓';
+      head.parentNode.querySelector('span').style.setProperty('--x', ((starts[cur] + x.m / 2) / 30 * 100) + '%');
+      runClock(starts[cur]);
+    }
+    segs.forEach((b, k) => { b.addEventListener('click', () => go(k)); b.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, 1); } }); });
+    $('ivPrev').addEventListener('click', () => go(cur - 1)); $('ivNext').addEventListener('click', () => go(cur + 1));
+    pb.addEventListener('click', () => { const o = !probe.classList.contains('open'); probe.classList.toggle('open', o); pb.setAttribute('aria-expanded', o); pb.textContent = o ? 'Hide probe ↑' : 'Probe deeper ↓'; if (o) runClock(starts[cur] + Q[cur].m * .6); });
+    go(0);
+    g.querySelectorAll('.rd').forEach(r => r.addEventListener('click', () => { r.classList.toggle('show'); r.setAttribute('aria-label', r.classList.contains('show') ? 'Hide name' : 'Reveal redacted name'); }));
+    // E1 ranking
+    const rank = $('ivRank'), rq = $('ivRq'), rcs = [...rank.querySelectorAll('.ivg-rc')]; let order = [];
+    const name = c => c.querySelector('span').textContent;
+    function paint() {
+      rcs.forEach(c => { const r = order.indexOf(c) + 1; c.classList.toggle('r', r > 0); c.dataset.r = r || ''; c.querySelector('em').textContent = r || ''; c.setAttribute('aria-label', name(c) + (r ? ', ranked ' + r : ', not ranked')); });
+      rank.classList.toggle('done', order.length === rcs.length);
+      if (!order.length) rq.textContent = 'Tap the six cards in order of what matters most to you.';
+      else if (order.length < rcs.length) rq.innerHTML = 'Number ' + order.length + ' placed. Keep going: ' + (rcs.length - order.length) + ' left.';
+      else { rq.innerHTML = 'Now the probe we asked everyone: what would have to change for <b>' + name(order[order.length - 1]).toLowerCase() + '</b> to move up?'; }
+    }
+    rcs.forEach(c => c.addEventListener('click', () => { const i = order.indexOf(c); if (i > -1) order.splice(i, 1); else order.push(c); paint(); }));
+    $('ivReset').addEventListener('click', () => { order = []; paint(); });
+    paint();
   }
 }
 </script>
